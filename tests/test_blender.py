@@ -1,0 +1,46 @@
+"""Run a small offline integration test with a local Blender installation."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(os.environ.get("MODEL_SKILL_DIR", Path(__file__).resolve().parents[1]))
+BLENDER = shutil.which("blender")
+SETUP = """
+import bpy
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.mesh.primitive_cube_add(size=2, location=(2, 3, 4))
+ob = bpy.context.object
+ob.modifiers.new('Rounded edges', 'BEVEL').width = 0.2
+bpy.ops.mesh.primitive_plane_add(size=2, location=(2, 3, 1))
+"""
+
+
+@unittest.skipUnless(BLENDER, "Blender is optional")
+class InspectionTest(unittest.TestCase):
+    def test_evaluated_mesh_and_views(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "check"
+            result = subprocess.run(
+                [BLENDER, "-b", "-t", "2", "--factory-startup", "--disable-autoexec",
+                 "--python-exit-code", "1", "--python-expr", SETUP, "--python",
+                 str(ROOT / "scripts" / "blender_inspect.py"), "--", "--out", str(folder),
+                 "--views", "--pixels", "128"],
+                cwd=tmp, text=True, capture_output=True, timeout=120)
+            self.assertEqual(result.returncode, 0, result.stdout[-1000:] + result.stderr[-1000:])
+            data = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["dimensions"], [2, 2, 4])
+            self.assertEqual(data["framing"]["centre"], [2, 3, 3])
+            totals = data["totals_including_instances"]
+            self.assertGreater(totals["triangles"], 14)
+            self.assertEqual(totals["boundary_edges"], 4)
+            self.assertEqual(totals["non_manifold_edges_incl_boundary"], 4)
+            for name in ("top", "front", "right", "three-quarter"):
+                self.assertTrue((folder / (name + ".png")).read_bytes().startswith(b"\x89PNG"))
+
+
+if __name__ == "__main__":
+    unittest.main()

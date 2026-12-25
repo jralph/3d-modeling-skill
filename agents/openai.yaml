@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Modelling and Design"
+  short_description: "Design, model and refine 3D assets with independent reviews"
+  default_prompt: "Use $design-3d-models to model this object from my references, review it from several angles and validate the exported model."

@@ -1,0 +1,56 @@
+# 3D Modelling and Design
+
+An agent skill for taking a brief, drawing or existing model through construction, visual review and verified delivery. Use it with Blender, CAD or another modelling tool your agent can operate. It covers game assets, characters, product renders, assemblies, 3D printing and CNC work.
+
+## Get started
+
+Put this repository in the skills directory used by your agent, in a folder named `design-3d-models`. For example, for a project using `.agents/skills` run this from the project root.
+
+```sh
+git clone https://github.com/jralph/3d-modeling-skill.git .agents/skills/design-3d-models
+```
+
+You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `references` and `scripts` directories. The modelling tool runs in your own environment. Neither helper is required for the core workflow.
+
+### Example requests
+
+> Use $design-3d-models to make a side table for our reading room scene. Match the existing furniture and keep it under 600 triangles. Deliver an editable model and a GLB.
+
+> Design a printable charging cradle around the base in my drawing. Show me a rounded and an angular silhouette so I can choose. Handle the rest.
+
+> Review this character at gameplay distance. Compare the silhouette with my concept and check the shoulders at full reach. Report the highest-impact fixes without editing the file.
+
+## How the agent works
+
+The agent starts with the existing project. If its style and purpose settle a decision, work continues automatically. When you want to participate, the agent offers a small number of meaningful alternatives. If a missing measurement would change the fit, it asks about that measurement and continues independent work.
+
+The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Detailed builds normally receive at least three passes. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
+
+| Reviewer | Evidence | Typical finding |
+| --- | --- | --- |
+| Form | Matched reference and model views | An apparent width change comes from camera perspective |
+| Construction | Sections, joint poses and measurements | A lid collides with the rim at half travel |
+| Surface | Clay and finished renders | A highlight reveals a ripple in the underlying surface |
+| Delivery | Geometry reports and re-import tests | An exported mesh exceeds its vertex budget after UV splits |
+
+One modeller makes changes. Independent reviewers work from the same revision without seeing each other's conclusions. The modeller verifies each finding before acting on it and repeats the affected checks afterwards.
+
+## Optional tools
+
+- [Blender inspection](references/targets.md#blender-inspection) measures evaluated geometry, reports common topology issues and renders four clay views with reusable framing. It runs in a separate background process. Viewport statistics can differ from final exports.
+- [Review runner](references/review.md) prepares native subagent prompts or invokes an authorised installation of Claude Code or Antigravity CLI. Python 3.9+ with the standard library is sufficient. Without independent reviewers the agent performs separate self-checks.
+- External reviews require a configured CLI and the explicit `--send` flag. They may transmit the selected evidence to that provider and consume credits. Use an isolated, trusted runtime and only share material you are authorised to send. CLI settings and available models vary by installation.
+
+Preview a review request locally from the skill root.
+
+```sh
+python3 scripts/review.py --role form --brief brief.txt --view front.png --view top.png
+```
+
+## Tests
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+The offline tests exercise the CLI adapters with simulated provider responses. If Blender is on your path, the integration test measures a bevelled mesh and an open surface and produces four temporary renders. No provider account is needed for these tests.
