@@ -22,6 +22,8 @@ def main():
     parser.add_argument('directory', type=Path)
     parser.add_argument('stage', choices=['reference', 'grey', 'red', 'blue', 'green', 'engine', *diagnostics])
     parser.add_argument('title')
+    parser.add_argument('--state',choices=['base','equipped','equipment'],
+                        help='Choose base or equipped for character sheets. Bare equipment retains 33 views.')
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--link', type=Path, action='append', default=[])
     parser.add_argument('--details', nargs=4, default=regions[1:])
@@ -38,6 +40,26 @@ def main():
             shots[key] = dict(file=key+'.png', region=region, view=view,
                               yaw=yaw, elevation=elevation)
     plan = dict(title=args.title, stage=args.stage, labels=labels, shots=shots)
+    for project in (args.directory.resolve(), *args.directory.resolve().parents):
+        if not (project/'scope.json').is_file():
+            continue
+        scope = json.loads((project/'scope.json').read_text())
+        subject = args.directory.resolve().relative_to(project).as_posix()
+        if scope.get('subjects',{}).get(subject)=='sheet':
+            from poses import states
+            expected=states(scope).get(subject,'equipment')
+            if args.state and args.state!=expected:
+                parser.error('State differs from project pose pairs')
+            args.state=expected
+        break
+    if args.state in ('base','equipped'):
+        from poses import POSES
+        plan['state']=args.state
+        labels['poses']='Full-body poses · '+('modesty underwear' if args.state=='base' else 'clothed')
+        for key,(name,tilt) in POSES.items():
+            shots[key]=dict(file=key+'.png',region='poses',view=name,yaw=0,elevation=0,
+                            arms_below_horizontal=tilt,framing='shared-full-span',
+                            projection='orthographic',state=args.state,minimum_reference_px=4096)
     keys = dict(grey='studio', red='grazing left', blue='grazing right', green='overhead')
     if args.stage in keys:
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
@@ -77,6 +99,9 @@ def main():
             issues.append(str(err))
     if issues:
         parser.error('\n'.join(issues))
+    if 'poses' in labels:
+        from poses import POSES,distinct
+        distinct(root/shots[k]['file'] for k in ('full-front',*POSES))
     title = escape(args.title) + ' · ' + args.stage.upper()
     parts = [f'<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>',
              """<style>
@@ -84,7 +109,7 @@ body{margin:0;background:#abb6c0;color:#101820;font:15px system-ui}
 article{background:radial-gradient(ellipse,#dfe6ea,#95a1ae);padding:2vw;break-inside:avoid}
 h1,h2{margin:0 0 1rem;text-transform:uppercase;letter-spacing:.04em}
 section{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw}
-figure{margin:0;text-align:center;text-transform:uppercase;font-size:clamp(10px,1vw,18px)}
+article:last-of-type:has(figure:nth-child(2):last-child) section{grid-template-columns:1fr 1fr}figure{margin:0;text-align:center;text-transform:uppercase;font-size:clamp(10px,1vw,18px)}
 img{width:100%;aspect-ratio:2/3;object-fit:contain;display:block;margin-bottom:.6em}
 a{color:inherit;display:inline-block;margin:1em}
 figure a{margin:0;display:block}
@@ -94,7 +119,7 @@ figure a{margin:0;display:block}
 img{height:25vh}article:first-of-type img{height:55vh}}
 </style>"""]
     for name, keys in [('Overview', overview)] + [
-            (escape(labels[r]), [k for k, s in shots.items() if s['region'] == r]) for r in regions]:
+            (escape(labels[r]), [k for k, s in shots.items() if s['region'] == r]) for r in labels]:
         parts.append(f'<article><h1>{title}</h1><h2>{name}</h2><section>')
         for key in keys:
             src = shots[key]['file']

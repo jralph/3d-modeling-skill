@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 Coordinate reference and capture planning through [the sheet guide](../../references/sheets.md). Work with equipment-modeling for each connected fit. A connected project needs all planned references before modelling. Within grey, approve the base before fitting equipment. Keep the base free of removable gear.
@@ -13,7 +15,9 @@ Coordinate reference and capture planning through [the sheet guide](../../refere
 
 Infer style, scale, engine, skeleton, proportions and budgets from project material. Use the workflow's guidance for user involvement. Keep separate directories for each character, outfit, equipment asset, fit and revision. Record stable asset IDs, dependencies, body measurements, handedness, distinctive features, palette, materials and attachment points. Preserve existing approved work.
 
-Start each new character with the unequipped base. Use a relaxed symmetrical A-pose, separated fingers, feet planted, hair clear of landmarks and neutral expression. Keep minimal opaque modesty underwear throughout, including rear and low views. Use fitted briefs and appropriate chest coverage. A druid might wear an opaque wrap with overlapping leaves. Check coverage through movement. Keep the layer separate from removable gear. Build and validate this base before fitting items. Retain its own sheets when adding equipped variants.
+Start each new character with the unequipped base. Use a relaxed neutral turnaround stance, separated fingers, feet planted, hair clear of landmarks and neutral expression. Keep minimal opaque modesty underwear throughout, including rear and low views. Use fitted briefs and appropriate chest coverage. A druid might wear an opaque wrap with overlapping leaves. Check coverage through movement. Keep the layer separate from removable gear. Build and validate this base before fitting items. Retain its own sheets when adding equipped variants.
+
+Generate two additional full-body poses for the base and each clothed state. Check A and T poses from the front at reference, throughout grey and in the final engine captures. Use the [paired pose protocol](../../references/sheets.md#paired-poses). Check clothing and exposed anatomy together.
 
 ## Stage 2 · Grey model
 

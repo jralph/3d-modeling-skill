@@ -8,7 +8,7 @@ Apply [composition and revision review](composition.md) inside each stage. Read 
 
 ## Freeze the scope before construction
 
-Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids, smooth and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
+Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 35 character PNGs or 33 standalone equipment PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids, smooth and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
 
 ```json
 {
@@ -19,6 +19,7 @@ Create scope.json in the project root. List every subject before starting. For a
     "equipped":["head","face","hair","body","hands","feet","cloak","staff"],
     "kit/male":["cloak","staff"], "kit/female":["cloak","staff"]
   },
+  "pose_pairs":{"equipped":"base"},
   "neck": {
     "base":{"head":"head","body":"body","interface":"human-v1","lods":["L1-L1"]},
     "equipped":{"head":"head","body":"body","interface":"human-v1","lods":["L1-L1"]}
@@ -35,6 +36,8 @@ Create scope.json in the project root. List every subject before starting. For a
 ```
 
 Add the [native detail, construction and neck records](construction.md#ledger-update). Give each swappable pairing its own test. List only LOD pair IDs during planning. Create the reduced geometry after the textured gate.
+
+Every subject row at every stage needs [blind evidence](review.md#first-visual-verdict), even for a small repair. Full character rows at reference, grey and textured also need [paired pose evidence](sheets.md#paired-poses). Preserve failed attempts separately.
 
 ## Before each stage
 
@@ -154,7 +157,7 @@ Write PROJECT/STAGE.json. The example shows one subject only. Include every subj
       "revision":"grey-03",
       "reviewer":"form and construction reviewers",
       "comparison":"Front jaw taper and left profile now align with the reference. Rear plait crosses the right shoulder.",
-      "retest":"Repeated both profiles and the rear after reshaping the jaw. All 33 groups of eleven inspected.",
+      "retest":"Repeated both profiles and the rear after reshaping the jaw. All required views inspected across eleven passes.",
       "verdict":"PASS",
       "blockers":[],
       "evidence":["base/grey/source.blend","base/grey/findings.md"]

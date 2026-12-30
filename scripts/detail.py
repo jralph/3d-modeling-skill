@@ -2,7 +2,6 @@
 import hashlib
 import json
 import math
-from PIL import Image
 
 
 def need(test, message):
@@ -20,6 +19,7 @@ def sha(path):
 
 
 def native(path, minimum, item):
+    from PIL import Image
     with Image.open(path) as im:
         size = list(im.size)
         im.verify()
@@ -81,6 +81,7 @@ def library(root, row, views, hashes, sheet, portraits):
 
 
 def construction(root, row, hashes):
+    from PIL import Image
     check = row['construction']
     need(check['revision'] == row['revision'] and check['verdict'] == 'PASS'
          and check['blockers'] == [], 'Stale construction review')

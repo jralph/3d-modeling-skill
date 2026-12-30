@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 Use [the sheet guide](../../references/sheets.md) for camera plans, gallery links and the complete set of matched captures. Establish the interface to each approved base through character-modeling. Preserve item IDs and revision links. Record which body, pose, sockets and dimensions each variant uses.

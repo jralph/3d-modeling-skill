@@ -26,6 +26,8 @@ Every subject requires 3d-form-analysis before geometry, including reused refere
 
 ### Review loop at every stage
 
+Request a [fresh blind critic](review.md#first-visual-verdict) whenever possible at every review, including individual parts, trials and retries. Record their images-only judgement first. Then reveal the diagnostics and previous attempts to the technical reviewer. Preserve provisional findings if independent review is unavailable. The next steps describe the coordinator’s tasks.
+
 1. Freeze the brief, approved sources, target views, landmarks, style cues, permitted departures and intended viewing distances. Preserve user-approved references unchanged. Repair the model when it diverges. Never weaken the target, replace an approved image with a render, or adjust perspective to hide a mismatch.
 2. Open every required image at useful resolution. Pair it with the corresponding original reference and the last accepted stage, where available. Align pose, scale, projection and lighting. Use overlays for silhouettes and landmarks, side-by-side crops for form and finish, and a normal viewing-distance check. Resolve camera differences first. For grey, judge shape independently of colour.
 3. Use independent visual and technical reviews for substantial work at **each** stage. Give reviewers the original anchors, current evidence and intended use. Require a verdict with specific observations by subject, view and feature. When unavailable, perform separate visual and technical self-reviews and disclose this. Reproduce disagreements against the source before deciding.

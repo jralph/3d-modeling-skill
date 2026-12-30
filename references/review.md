@@ -2,6 +2,22 @@
 
 Give each reviewer a bounded question about one revision. Keep the lead modeller as the only writer. A reviewer returns evidence and proposed corrections and stops. Never spawn nested reviewers.
 
+## First visual verdict
+
+Whenever possible request a blind critic **before every visual review**. Include references, isolated studies, blockout, macro, meso, micro, masks and filters that affect the result, assembly, both poses and clothing states, grey, textured, LODs, delivery and all retests. Always start with fresh context and no inherited conversation. A critic who saw an earlier attempt may give follow-up advice but cannot supply the next blind verdict.
+
+Send only the authoritative original and the current unannotated candidate, paired under neutral names. Exclude project paths, creation history, author, previous versions, scores, heatmaps, diagnostics, technical briefs, known defects, desired answers and others' conclusions. For new designs compare against the original concept or an independent canonical anchor. Mark genuinely unsupported details as uncertain. At LOD compare to matched master frames and transitions. A motion sequence can be represented by matched frame pairs.
+
+```sh
+python3 scripts/review.py --packet-dir clean-set --reference anchor.png --view current.png > private-map.json
+```
+
+The default role is blind. Repeat the two flags in matching order. Use a fresh directory per packet. Give a native vision reviewer **only** that directory, including instructions.txt. The runner removes image metadata and stages neutral filenames. Keep private-map.json with the coordinator. A preview proves preparation only. If authorised, use --provider claude or --provider agy with --send and omit --packet-dir. Split large packets while covering every view. Never count an uninspected view as reviewed.
+
+Save the critic's original response before technical analysis. In each reference, grey, textured and lod subject record, blind contains stage, revision, reviewer, report, verdict, blockers, independent, fresh_context, images_only, before_feedback and views. The four flags must be true for a pass. Each view needs a unique packet-qualified pair_id, reference path, reference_sha256, candidate_sha256, finding and verdict. Bind the original image hashes from the private map. At grey and textured use the locked reference. Attach separate reports for component and assembly reviews to the history. Never claim independence based solely on a file record.
+
+If no independent critic is available, record available false, attempts and reason. Continue useful provisional work within the stage. Disclose the gap and retry with a fresh reviewer when possible. A self-review cannot certify the stage. Record disagreement, isolate camera or context differences, repair confirmed faults and repeat the blind pass with a new critic. Technical evidence follows the first verdict. Keep the dedicated final reconstruction and recognition checks in force.
+
 ## Choose the evidence
 
 | Role | Evidence | Question to answer |
@@ -13,18 +29,18 @@ Give each reviewer a bounded question about one revision. Keep the lead modeller
 
 Choose two complementary roles for substantial builds. A useful pairing at blockout is form and construction, then surface and delivery before export. Substitute a relevant role for a CAD or stylised project. For a narrowly scoped review use only the relevant role. Give a disputed issue to a fresh reviewer when an additional view or measurement cannot settle it.
 
-For grey, give fresh reviewers the registered reference, locked target maps and styled grey master first. Use the smooth override to diagnose structure. Follow with the normal, MatCap, wireframe, heatmaps and mesh evidence. Keep prior opinions hidden. Divide the views across labelled packets to respect file limits. Require every view to be covered, including separate assessments of identity, silhouette curvature and unwanted regularity. See [surface checks](stages.md#mandatory-surface-checks).
+After the blind verdict at grey, give technical reviewers the registered reference, locked target maps and styled grey master. Use the smooth override to diagnose structure. Follow with the normal, MatCap, wireframe, heatmaps and mesh evidence. Keep prior opinions hidden. Divide the views across labelled packets to respect file limits. Require every view to be covered, including separate assessments of identity, silhouette curvature and unwanted regularity. See [surface checks](stages.md#mandatory-surface-checks).
 
 ## Dispatch
 
-1. Stage a short UTF-8 brief with a neutral specimen ID, use, units, axes, dimensions with tolerances, key landmarks, constraints, intended departures and current stage. Include only relevant images, measurements and tests. Label angles and states. Hide chronology, revision numbers, effort and reviewer opinions. Leave out the builder's opinions and previous verdicts.
+1. For technical roles after blind review, stage a short UTF-8 brief with a neutral specimen ID, use, units, axes, dimensions with tolerances, key landmarks, constraints, intended departures and current stage. Include only relevant images, measurements and tests. Label angles and states. Hide chronology, revision numbers, effort and reviewer opinions. Leave out the builder's opinions and previous verdicts.
 2. Use native subagents for independent reviews by default where supported. Start fresh contexts without the parent history when possible. Assign different roles in parallel and provide the same revision. Request a distinct model family when permitted, available and useful. Check image capability for the visual roles. A second session alone establishes no model diversity.
 3. Use existing authorised CLI reviewers automatically when configured for the project and allowed for the selected data and usage cost. Honour a specific provider or model request. For example, a vision-capable Claude Code session could review form while Antigravity CLI checks fit against measured data, or swap the roles on a later pass. Prefer a different model from the builder. Keep any named provider's failure explicit. If external sharing or costs are outside scope, stay native.
 4. If parallel review is unavailable, run independent sessions sequentially. If no other reviewer is available, perform separate self-checks by role, label them honestly for provisional work. The final reconstruction check still needs an independent fresh reviewer. Never weaken tool permissions or install a CLI to obtain a critique. Keep within the agreed budget. Review every stage. Use native reviews or separate self-checks to cover stages without external calls.
 
 ## Reusable prompt and CLI runner
 
-Run `scripts/review.py` with Python 3.9+ from the tool root. Default mode prints a brief and a mapping of neutral names to local paths. For a native subagent, pass the resulting prompt and the mapped evidence directly, replacing the neutral names with the accessible paths or attaching the files. No CLI starts without `--send`.
+Run `scripts/review.py` with Python 3.9+ from the tool root. Default mode prints a brief and a mapping of neutral names to local paths. Use the isolated directory above for blind review. For technical roles supply the prompt and mapped evidence after the visual verdict is locked. No CLI starts without `--send`.
 
 ```sh
 python3 scripts/review.py --role form --brief brief.txt \

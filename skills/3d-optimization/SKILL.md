@@ -5,6 +5,8 @@ description: Derive LODs, evaluate transition distances and test runtime budgets
 
 # 3D optimisation
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 ## Stage 4 · LODs

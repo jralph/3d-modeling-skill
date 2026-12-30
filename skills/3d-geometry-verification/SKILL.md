@@ -5,6 +5,8 @@ description: Audit local source and evaluated mesh quality, shape changes, diagn
 
 # Geometry Verification
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Use the [production contract](../../references/production.md) and [construction guide](../../references/construction.md). Preserve the current stage and scope.
 
 Use scripts/blender_detail.py on named feature groups and the complete visible scene. Inspect source and evaluated edge distributions, coverage, modifier state, shape keys and bidirectional sampled distance. A count increase alone proves no improvement. Verify that the object and the measured region correspond to the rendered revision.

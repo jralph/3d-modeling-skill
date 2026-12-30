@@ -5,6 +5,8 @@ description: Plan, generate, organise or validate a complete reference library f
 
 # 3D reference generation
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Use the [specialist protocol](../../references/specialists.md). Generate and review target maps as soon as each reference is available, including reused art. Lock regions and facial landmarks before geometry. Compare blockout and each revision to these targets. Inspect facial displacement and facet distribution where applicable. Resolve disputed edges using other angles.
 
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
@@ -25,7 +27,7 @@ Generate each planned image separately with the model's image generation tool. E
 
 Compare landmarks, proportions, facial planes, seam paths, hair parting, asymmetric details and colour boundaries across views. Treat generated angles as targets, not measured geometry. Regenerate conflicting panels against the anchors. Assemble and visually inspect the complete reference before modelling. Preserve it as the comparison baseline. If generation is unavailable, retain the plan and flag missing images.
 
-Treat the base, each equipped state and each standalone fit as distinct subjects. Require every requested 33-view reference sheet before making any model. A single concept, a base-only sheet or a reused wearer image cannot cover the other subjects. Preserve approved generated studies as anchors. Supplement missing views in the same style. Check every panel against identity, anatomy, pose, outfit construction, handedness and material boundaries. Reject material composition changes, misframing or incomplete coverage. Document minor variations that preserve the design. Repair only the affected unapproved panels and review the whole set again.
+Treat the base, each equipped state and each standalone fit as distinct subjects. Require every 35-view character reference sheet including the additional base and clothed A and T views, and every 33-view standalone equipment sheet before making any model. A single concept, a base-only sheet or a reused wearer image cannot cover the other subjects. Preserve approved generated studies as anchors. Supplement missing views in the same style. Check every panel against identity, anatomy, pose, outfit construction, handedness and material boundaries. Reject material composition changes, misframing or incomplete coverage. Document minor variations that preserve the design. Repair only the affected unapproved panels and review the whole set again.
 
 Record originals, generated studies, inferred dimensions and unresolved conflicts separately. Return the frozen scope and reference verdict to the coordinator. Do not begin blockout before the reference gate passes.
 

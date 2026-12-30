@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import poses
 
 DIAGNOSTICS = ('matcap', 'normals', 'ao', 'wireframe', 'depth', 'ids', 'smooth')
 STAGES = ('reference', 'grey', 'textured', 'lod')
@@ -425,6 +426,9 @@ def check(root, stage, plan, previous):
     require(set(review['subjects']) == set(plan['subjects']), f'{stage}: incomplete scope')
     hashes = [previous, digest(report)]
     used = set()
+    states = poses.states(plan)
+    if stage!='lod':
+        poses.check(root,plan,review['subjects'],stage,FOLDERS[stage],hashes)
     for subject, views in plan['subjects'].items():
         row = review['subjects'][subject]
         label = f'{stage}/{subject}'
@@ -440,7 +444,8 @@ def check(root, stage, plan, previous):
         if stage == 'lod':
             views = plan['lod_views'][subject]
         elif views == 'sheet':
-            views = {key: f'{subject}/{FOLDERS[stage]}/{key}.png' for key in VIEWS}
+            names=VIEWS+list(poses.POSES) if subject in states else VIEWS
+            views = {key: f'{subject}/{FOLDERS[stage]}/{key}.png' for key in names}
         else:
             require(isinstance(views, list), label + ': expected view IDs or sheet')
         if stage == 'lod':
@@ -494,6 +499,8 @@ def check(root, stage, plan, previous):
                     label + ': every view requires 1:1 review')
             require(row.get('discrepancies') == [], label + ': unresolved design differences')
             hashes.append(digest(root / row['comparisons']))
+        from review import check_blind
+        check_blind(root,stage,subject,row,views,sheet,hashes)
         if stage == 'grey':
             from PIL import Image
             passes = {'grey': views}
@@ -571,8 +578,11 @@ def main():
         require(isinstance(plan.get('shape_fit',[]),list) and
                 set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
         require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')
+        states=poses.states(plan)
         for subject, keys in plan['subjects'].items():
-            face_views(plan, subject, VIEWS if keys == 'sheet' else keys)
+            facial=face_views(plan, subject, VIEWS if keys == 'sheet' else keys)
+            if keys=='sheet':
+                require(bool(facial)==(subject in states),subject+': declare full character and pose pair')
         if args.stage == 'lod':
             require(set(plan['lod_views']) == set(plan['subjects']) and
                     all(isinstance(v, list) and v for v in plan['lod_views'].values()),

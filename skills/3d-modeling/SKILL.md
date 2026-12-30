@@ -5,6 +5,8 @@ description: Orchestrate 3D modelling projects from a brief, reference or existi
 
 # 3D modelling process
 
+At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 Start by identifying the requested deliverable, active stage and existing evidence. Preserve narrower tasks. Read [involvement guidance](../../references/involvement.md) if the user's design decisions or constraints are unclear. Continue autonomously when project context resolves them.

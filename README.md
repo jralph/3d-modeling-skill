@@ -66,6 +66,10 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-procedural-construction](skills/3d-procedural-construction/SKILL.md) | Build reusable parametric anatomy, hair and clothing components with editable guides, surfaces and attachment rules |
 | [3d-geometry-verification](skills/3d-geometry-verification/SKILL.md) | Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility |
 
+## Changes in 3.1
+
+Add full-body A and T views for the modesty base and each clothed state. Use the [paired sheet planner](references/sheets.md) and declare pose_pairs. At every review, including small changes, request a [fresh blind critique](references/review.md) first. Keep the original and current views together. Record the verdict before sharing diagnostics or earlier work.
+
 ## Migration to 3.0
 
 Install into a clean directory. Keep approved artwork and previous ledgers as history. Earlier crop-only ledgers need new independent panel records and camera evidence. Full characters require a shared head and body interface. See the [construction guide](references/construction.md) for formats, Blender commands and the preflight checks.
@@ -87,7 +91,7 @@ The [coordinator's contract](references/production.md) controls one ledger acros
 3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
 4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
 
-For each character state or standalone equipment fit the [sheet requirements](references/sheets.md) retain 33 views, 54° obliques, eleven geometry passes and 429 images across thirteen sheets. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
+The [sheet requirements](references/sheets.md) cover 35 views per character state and 33 per standalone equipment fit. With eleven geometry passes, reference and engine sheets, this gives 455 and 429 images respectively. Both retain the 54° obliques. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
 
 ## Migration and maintenance
 

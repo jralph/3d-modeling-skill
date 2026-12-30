@@ -142,9 +142,17 @@ class Suite(unittest.TestCase):
             history(d/'records',dict(subject='tile',revision='v1',stage=stage,method='test',
                 outcome='PASS',observation='flat',next='check',evidence='../findings.md'))
         row['history']='records/00000.json'
+        from detail import sha
+        def blind(stage,origin,current):
+            row['blind']=dict(passed,stage=stage,reviewer='test-critic',independent=True,
+                 images_only=True,before_feedback=True,fresh_context=True,
+                 views=dict(front=dict(pair_id='1',reference=origin,reference_sha256=sha(d/origin),
+                     candidate_sha256=sha(d/current),finding='tile visible',verdict='PASS')))
+        blind('reference','mask.png','ref.png')
         write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
         parent = gate('reference','--pass-review')
         row['history']='records/00001.json'
+        blind('grey','ref.png','grey.png')
         row['regional_review']=dict(revision='v1',report='findings.md',retested=['plane'],
             regions=dict(plane=dict(status='accepted',basis='measured',finding='level',changed=True,neighbours=[])),
             sections=dict(reason='plane'),optimisation=dict(reason='fixed camera'))
