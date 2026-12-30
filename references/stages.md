@@ -4,11 +4,19 @@ Use one project ledger across both skills. Keep it beside the work. The agent wr
 
 ## Freeze the scope before construction
 
-Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green and engine. Include each connected state and fit. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
+Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
 
 ```json
 {
   "subjects": {"base":"sheet", "equipped":"sheet", "kit/male":"sheet", "kit/female":"sheet"},
+  "character": true,
+  "components": {
+    "base":["face","hair","body","hands","feet","wrap"],
+    "equipped":["face","hair","body","hands","feet","cloak","staff"],
+    "kit/male":["cloak","staff"], "kit/female":["cloak","staff"]
+  },
+  "unfitted":{"base":"Body without removable equipment"},
+  "fits":{"base":[], "kit/male":["male"],"kit/female":["female"],"equipped":["female"]},
   "lod_views": {
     "base":["L1-front","L1-side","transition"],
     "equipped":["L1-front","L1-side","transition"],
@@ -20,13 +28,13 @@ Create scope.json in the project root. List every subject before starting. For a
 
 ## Before each stage
 
-Run `python3 scripts/gate.py PROJECT STAGE` from either skill folder. Use reference, grey, textured or lod, in order. A zero exit verifies prior stages and prints the parent fingerprint for the new record. A failure blocks entry. Restore missing evidence or repeat the earliest invalid review. Never copy a new fingerprint into an old decision.
+Run `python3 scripts/gate.py PROJECT STAGE` from either skill folder. Use reference, grey, textured or lod, in order. After a successful --pass-review the checker writes STAGE.approved. Preserve each file with the ledger. Only rerun --pass-review after a fresh review. A zero exit on entry verifies prior stages and prints the parent fingerprint for the new record. A failure blocks entry. Restore missing evidence or repeat the earliest invalid review. Never copy a new fingerprint into an old decision.
 
 ## Geometry and textured evidence
 
-Keep the four existing stage names. The grey stage includes grey, red, blue and green PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with red, blue and green maps keyed like views. Each quartet needs four distinct renders of equal dimensions.
+Keep the four existing stage names. The grey stage includes grey, red, blue, green, matcap, normals, ao, wireframe, depth and ids PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with the other nine pass maps keyed like views. Use equal dimensions and distinct native outputs for all ten modes.
 
-For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey judge form and construction across all four passes. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Record each mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
+For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey judge form and construction across all ten passes. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
 
 ```json
 {
@@ -36,7 +44,37 @@ For BOTH grey and textured, include the following fields in each subject record 
 }
 ```
 
-The comparisons file must record reference and capture IDs, overlay and crop paths, observed feature differences and retests per view. Include the actual comparison images and capture metadata in evidence. The checker verifies records and detects duplicate pixels within a quartet. Reviewers verify lighting, camera alignment and likeness. Old grey-only reviews require fresh inspection before continuing.
+The comparisons file must record reference and capture IDs, overlay and crop paths, observed feature differences and retests per view. Include the actual comparison images and capture metadata in evidence. The checker verifies records and detects duplicate pixels within each ten-pass group. Reviewers verify lighting, camera alignment and likeness. Old grey-only reviews require fresh inspection before continuing.
+
+## Comparison protocol
+
+Use Pillow, NumPy and SciPy with scripts/compare.py. For every grey and textured view, preserve the originals and record one global camera, scale and translation registration on a common pixel grid. Keep the entire subject visible. Never warp features, crop away defects or rescale parts independently. Verify white foreground masks against black backgrounds including holes. Use actual object mattes or reviewed reference outlines. A colour threshold alone can misclassify clothing or shadows.
+
+Provide points.json with named reference and candidate pixel coordinates measured from top left, for example `{"chin":[[91,210],[94,212]],"left_eye":[[75,96],[73,94]]}`. Use structural landmarks for non-character objects. Include points independent of registration. Run from the skill directory with actual project paths, using a fresh output directory per view. Add --finish only for matched-light textured comparisons.
+
+```sh
+python3 scripts/compare.py ref.png model.png ref-mask.png model-mask.png points.json review/front
+```
+
+Inspect pair.png, overlay.png (50%), silhouette.png (orange missing, cyan excess), measurements.json and heat.png. Black through purple, red and yellow to white means increasing distance to the other silhouette or nearest internal edge. White saturates at 3% of frame height by default. Keep --white fixed across comparisons. The separate finish.png measures mean absolute RGB difference within the shared foreground. Inspect landmarks, folds and thin boundaries even in dark areas. Lighting and edge density can mislead. Trace bright regions back to the native images before diagnosing geometry. Never set a universal pixel cutoff.
+
+## Required review records
+
+In both grey and textured subject records add analysis mapping every view ID to its comparison output directory. Keep all inputs inside the project. Measurements store relative input paths and fingerprints. Include the registered inputs, masks, points and native logs in evidence. Provide components keyed exactly as planned, assembly for the whole subject, and fit_checks for every required fitted body. Use the same review object format for each. The revision must match the subject. Sheet subjects require native_engine true and a capture_log path. Record actual engine backend, mesh ID, camera transforms and output paths. For textured only, include reconstruction with independent and fresh_context true after the blind assessment. These fields attest to actual checks. The validator cannot detect a false attestation.
+
+```json
+{
+  "analysis":{"front":"review/front"},
+  "components":{"cloak":{"revision":"r3","reviewer":"form reviewer","verdict":"PASS","report":"reports/cloak.md"}},
+  "assembly":{"revision":"r3","reviewer":"assembly reviewer","verdict":"PASS","report":"reports/assembly.md"},
+  "fit_checks":{"male":{"revision":"r3","reviewer":"fit reviewer","verdict":"PASS","report":"reports/male.md","actual_body":true}},
+  "native_engine":true,
+  "capture_log":"captures/native.json",
+  "reconstruction":{"revision":"r3","reviewer":"fresh reviewer","verdict":"PASS","report":"reports/blind.md","independent":true,"fresh_context":true}
+}
+```
+
+Each report must identify actual evidence, verdict, observed differences, change attempted and regression checks. For fit reports include the body revision, worn views and attachment checks. After two ineffective repairs name the replacement technique and compare it against the original baseline. Old approvals without these records require reinspection.
 
 ## After each review
 
@@ -50,7 +88,7 @@ Write PROJECT/STAGE.json. The example shows one subject only. Include every subj
       "revision":"grey-03",
       "reviewer":"form and construction reviewers",
       "comparison":"Front jaw taper and left profile now align with the reference. Rear plait crosses the right shoulder.",
-      "retest":"Repeated both profiles and the rear after reshaping the jaw. All 33 quartets inspected.",
+      "retest":"Repeated both profiles and the rear after reshaping the jaw. All 33 groups of ten inspected.",
       "verdict":"PASS",
       "blockers":[],
       "evidence":["base/grey/source.blend","base/grey/findings.md"]
