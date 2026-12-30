@@ -52,6 +52,35 @@ def check(root, stage, plan, previous):
             require(views and set(row['views']) == set(views), label + ': incomplete views')
             views = row['views']
         require(isinstance(views, dict) and views, label + ': missing view list')
+        if stage in ('grey', 'textured'):
+            matches = row.get('matches')
+            require(isinstance(matches, dict) and set(matches) == set(views)
+                    and all(value == '1:1' for value in matches.values()),
+                    label + ': every view requires 1:1 review')
+            require(row.get('discrepancies') == [], label + ': unresolved design differences')
+            hashes.append(digest(root / row['comparisons']))
+        if stage == 'grey':
+            from PIL import Image
+            passes = {'grey': views}
+            for colour in ('red', 'blue', 'green'):
+                extra = ({key: f'{subject}/{colour}/{key}.png' for key in views}
+                         if plan['subjects'][subject] == 'sheet' else row['passes'][colour])
+                require(isinstance(extra, dict) and set(extra) == set(views),
+                        label + ': incomplete ' + colour)
+                passes[colour] = extra
+            for key in sorted(views):
+                size, seen = None, set()
+                for colour, files in passes.items():
+                    path = root / files[key]
+                    hashes.extend([key, colour, digest(path)])
+                    with Image.open(path) as im:
+                        require(im.format == 'PNG' and size in (None, im.size),
+                                f'{label}/{key}: inconsistent image dimensions or format')
+                        size = im.size
+                        pixels = hashlib.sha256(im.convert('RGB').tobytes()).digest()
+                        require(pixels not in seen, f'{label}/{key}: duplicate {colour} pass')
+                        seen.add(pixels)
+            continue
         for key, file in sorted(views.items()):
             if plan['subjects'][subject] == 'sheet' and stage != 'lod':
                 from PIL import Image
