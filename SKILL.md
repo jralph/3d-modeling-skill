@@ -23,20 +23,38 @@ For a full build, follow [the review ledger](references/stages.md) and run `pyth
 2. Open every required image at useful resolution. Pair it with the corresponding original reference and the last accepted stage, where available. Align pose, scale, projection and lighting. Use overlays for silhouettes and landmarks, side-by-side crops for form and finish, and a normal viewing-distance check. Resolve camera differences first. For grey, judge shape independently of colour.
 3. Use independent visual and technical reviews for substantial work at **each** stage. Give reviewers the original anchors, current evidence and intended use. Require a verdict with specific observations by subject, view and feature. When unavailable, perform separate visual and technical self-reviews and disclose this. Reproduce disagreements against the source before deciding.
 4. **REJECT** if the result reads as a different design, loses a defining feature, materially changes proportions, construction, likeness or style, or fails a required technical check. One failed critical view fails the stage. Never average it away. **BLOCKED** if evidence is missing, unreadable or unresolved. Counts, file checks and a recognisable silhouette alone cannot establish a pass.
-5. Record expected versus observed, evidence, severity, cause and intended fix. Correct at source. Recapture identical views, inspect neighbouring views for regressions and repeat the full affected review. Change technique if progress stalls. No attempt limit turns a failure into a pass. Continue autonomously while a fix is possible. If blocked, report the failed stage and preserve the last passing revision.
+5. Record expected versus observed, evidence, severity, cause and intended fix. Correct at source. Recapture identical views, inspect neighbouring views for regressions and repeat the full affected review. After two consecutive attempts without meaningful improvement on the same defect, stop tuning that method. Log the failed hypothesis, switch construction or measurement technique and retest against the same baseline. For example, replace a parametric face with a sculpt followed by deliberate planar simplification. No attempt limit turns a failure into a pass. Continue autonomously while a fix is possible. If blocked, report the failed stage and preserve the last passing revision.
 6. **PASS** only with complete evidence, a 1:1 visual match for the features under review and no unresolved blockers. Record imaging differences separately. Never waive visible design drift as stylisation. Any upstream change reopens that stage and invalidates dependent passes. Stop later work, repair and repeat reviews in order. Never silently carry forward stale sheets or LODs.
 
 ## 1:1 recreation before reduction
 
 Use the approved original as the target. Check derived studies against it before relying on them. For original designs, freeze the approved design sheet first. Match the visible design at full resolution. Pixel equality across lighting or media is unnecessary. Document unseen details as inferred. Conflicting references or missing evidence needed to judge a feature mean BLOCKED. Never silently narrow the scope or edit the checker to obtain a pass.
 
-At grey, register the neutral view against the reference with a single camera, scale and position adjustment. Inspect overlays and paired crops without local warping. For each required view record the reference ID, observed contours, landmark positions, spacing and construction. At textured repeat against the original at native size including colour, surface finish and style. Independently reject any visible design discrepancy, even if it disappears at gameplay distance. Preserve the comparisons. A failed form check returns the whole affected revision to grey. Only the accepted 1:1 textured master unlocks LODs.
+At grey, register the neutral view against the reference with a single camera, scale and position adjustment. Inspect overlays and paired crops without local warping. For each required view record the reference ID, observed contours, landmark positions, spacing and construction. At textured repeat against the original at native size including colour, surface finish and style. Aim for 1:1 design fidelity. Allow small, explained variations that preserve identity, proportions, construction and style. Reject large errors and subtle but conspicuous ones, even if hidden at gameplay distance. Preserve the comparisons. A failed form check returns the whole affected revision to grey. Only the accepted 1:1 textured master with a fresh final reconstruction review unlocks LODs.
 
-### Four geometry passes within grey
+### Four colour passes and six diagnostic passes within grey
 
 Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, background, exposure and mesh across passes. Change only the specified override and key. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
 
-Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all four sets and repeat review before material work.
+Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all ten sets and repeat review before material work.
+
+For every planned camera also capture **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
+
+### Component and assembly reviews
+
+Prioritise the master’s shape and finish. Soulbound uses **high-resolution low-poly** art direction. Preserve deliberate planes and faceted light breaks using as much geometry as needed. Never impose an inferred triangle budget or simplify the master to meet a future LOD target. Honour explicit master constraints and flag genuine conflicts.
+
+Freeze components and dependencies in the ledger. After a whole-object blockout, build each component in isolation and in place. Compare, reject, repair and retest before dependent detail. For characters use separate decisions for facial anatomy, hair, body proportions, hands, feet, each garment, armour piece, weapon and accessory. For other assets use functional parts. Inspect gear both empty and fitted to each actual intended body. Record attachment, grip, clearance and movement evidence where applicable. Proxy fits remain provisional.
+
+After all parts pass, review the complete full-resolution assembly at the end of grey and again after texturing, before LOD work. Check proportions, occlusion, layering, connections, shadows, pose, contact and silhouette in the actual use case. Reopen the responsible part and all affected assemblies on failure. A successful part cannot compensate for another failed part. Preserve partial progress honestly.
+
+### Evidence and blind review
+
+Follow [the comparison protocol](references/stages.md) for matched pairs, 50% overlays, silhouette differences, landmark offsets and thermal maps. Inspect bright regions and subtle local defects. Never use a score as approval. Never weaken checks, substitute missing views, pass a proxy fit or label a custom rasteriser as native engine output. Capture native engine frames and logs where required. Treat unsupported evidence as BLOCKED.
+
+Use fresh-context visual subagents from the current harness where possible. Alternatives include authorised vision-capable Gemini via agy or Claude via Claude Code. Use a clean session per reviewer. Supply neutrally labelled current evidence and approved targets. Withhold time, attempt counts, builder opinions, previous verdicts and other reviewers’ findings until independent decisions are recorded. Compare revisions separately afterwards.
+
+Before reduction, a fresh independent reviewer must see the original references and complete textured master without metrics or annotations first. Ask “Is this a faithful 3D recreation or a recognisably similar interpretation?” Require specific evidence and PASS for faithful recreation only. Self-review may guide repairs but cannot certify this final check. If unavailable, preserve the master and report the outstanding review.
 
 ## Decide when to involve the user
 
@@ -73,7 +91,7 @@ Before creating geometry, assemble every required source, view, detail, dimensio
 
 ## Stage 2 · Grey model
 
-Use the four uniform matte overrides above in turn. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
+Use all four matte overrides and six diagnostic modes above in turn. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
 
 1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.
 2. **Primary forms.** Resolve curvature, transitions, cross-sections, weight, proportion and support. Shape the geometry deliberately. Keep simple primitives where the finished design genuinely calls for them.
