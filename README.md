@@ -4,6 +4,8 @@ Fifty-four agent skills share one production workflow. Start with [3d-modeling](
 
 ## What's new in 3.10
 
+Version 3.10.2 adds an optional [fold visibility check](references/fold-visibility.md). Test a closed mouth in section and from above and below, then compare the result with whole-mesh intersections.
+
 Version 3.10.1 adds a [Blender contact comparison](references/reference-comparison.md#static-socket-contacts-in-blender) for joined heads. Trace individual triangle pairs across revisions and separate globe crossings from folded socket walls and other inherited contacts.
 
 [Compare a single view and multiple views](references/reference-comparison.md) with native component masks, recorded camera assumptions and a CPU depth test. Optionally test an existing local Pixal3D installation. SAM, external generators and GPU work are optional. The original acceptance criteria and project records are unchanged.

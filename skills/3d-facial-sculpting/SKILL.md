@@ -11,6 +11,8 @@ Use the [rotation protocol](../../references/rotation.md) for the bald sculpt. T
 
 Read the [production contract](../../references/production.md), [head study](../../references/head-study.md) and [portrait protocol](../../references/portrait.md). Coordinate with 3d-facial-modeling and the chosen art direction. Never change stages through a local review.
 
+For resting lips and similar folds, optionally [test sight lines in section](../../references/fold-visibility.md). Check whole-mesh intersections separately. Preserve the junctions and review the visible profile after changing the inner surfaces.
+
 For a reusable head preserve the native cage, levels, masks and rigid parts. Use [bounded transfer and local reconstruction](../../references/blender-humanoid.md#transfer-and-refine) and check the uncovered neck against the body before adding hair.
 
 1. Lock the reference library and classify observed, inferred and contradictory features. For a fresh rebuild, start empty. Keep old controls, prior meshes and derived volumes outside construction. Open prior output only for a separate retrospective after independent review.

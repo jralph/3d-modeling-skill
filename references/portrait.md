@@ -18,6 +18,8 @@ Register bare and fitted contours on the same pose, origin and scale without res
 
 Use 3d-facial-sculpting for the connected surface. Carry the plane design and region-specific facet scale through the first blockout. Save this evidence before detail. Check smooth and intended shading together. Inspect the bare head before constructing hair, and the assembled head again afterwards.
 
+For a mouth that should read as closed, inspect both corners and the centre in section. Use the optional [fold visibility check](fold-visibility.md) to find gaps exposed by separating overlapping surfaces. Verify the same cuts after shaping the lip profile.
+
 Use a fresh reviewer where available. Initially show only the original and current matched images, with no previous iteration, metrics or modeller commentary. Ask whether the same identity is recognisable from each view, and require a specific verdict and differences. Record the result before revealing technical measurements. Give the technical reviewer the sources, sections, camera checks, local errors, surface diagnostics and numerical evidence. Either rejection blocks advancement. If independent review is unavailable, record the limitation and a separate self-review as provisional. Never invent reviewer identities. Fix the cause, recapture the affected and adjacent angles and repeat both reviews. Two ineffective attempts require a change in technique.
 
 ## Required ledger
