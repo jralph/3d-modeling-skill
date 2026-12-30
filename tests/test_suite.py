@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 30)
+        self.assertEqual(len(install.MODULES), 31)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
                 d = base / name
                 self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
                 self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
-                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 29)
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 30)
                 for script in (ROOT/'scripts').glob('*.py'):
                     self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
             with self.assertRaises(FileExistsError):

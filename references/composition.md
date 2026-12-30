@@ -99,3 +99,5 @@ In event.json use the exact stage, subject and revision. Evidence resolves from 
 ```json
 {"subject":"base","stage":"grey","revision":"v3","method":"Paired section comparison","observation":"The jaw is closer but the lip seam moved","outcome":"REJECT","next":"Restore the seam and repeat both profiles","evidence":"../v3-review.md"}
 ```
+
+Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey review. Keep composition locked through fitting. Separate skull, hair and assembly findings. Reject regressions even when average landmark error falls.

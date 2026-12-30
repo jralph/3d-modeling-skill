@@ -16,3 +16,13 @@ Follow the [production contract](../../references/production.md) and [specialist
 Compare the bare skull and fitted result using the same camera. Return root boundaries, movement clearances and any obscured facial anchors.
 
 For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.
+
+## Independent head review
+
+Keep scalp hair, plait, loose strands and head independently switchable on one rig. Preserve the original reference library. Follow the [capture and evidence protocol](../../references/shape-fitting.md) in every grey revision.
+
+* **Bare.** Hide scalp hair and its shadows, keeping agreed brows and facial features. Inspect the cranial vault from brow to occiput, ear roots, forehead slope and temple width in section. Record inferred regions as uncertain. Never shrink the skull to fix a lock. A deliberately bald design ends here.
+* **Hair only.** Hide skin, clothes, proxies and shadow casters. Keep the assembled transform. Check parting direction, root coverage, thickness, negative spaces, overlaps and changes in lock width. Trace the three bundles through the plait. Reject evenly spaced beads, identical tubes or a cap of parallel channels. Use compressed contact faces, broad planes supported by multiple polygons and selective sharp transitions where the art shows them.
+* **Fitted.** Restore the exact grey assembly. Check eyebrow clearance, exposed forehead, temple contact, ear occlusion, silhouette, shoulder compression and collision under motion. Compare shape changes in the bare and fitted states before assigning the issue to face or hair. Verify both profiles, both 54° views, front and back. Supplement with crown, nape and parting sections.
+
+Route local fitting to 3d-constrained-optimisation only when the correct underlying structure exists. Freeze the reviewed skull while fitting hair. Reopen both reviews after skull changes.

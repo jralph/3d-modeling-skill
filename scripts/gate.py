@@ -238,6 +238,63 @@ def volumetric(root,subject,row,hashes):
     hashes.extend([digest(folder/'report.json'),digest(root/review['report'])])
 
 
+def head_checks(root,plan,subject,row,views,hashes):
+    """Identical framing across independent bare, hair-only and fitted captures."""
+    import re
+    from PIL import Image
+    portraits=face_views(plan,subject,views)
+    hair=any(re.search(r'(^|[^a-z])(hair|hairstyle|braid|plait|wig|scalp)([^a-z]|$)',k.lower())
+             for k in plan['components'][subject])
+    if not (portraits or hair):
+        return
+    record=row['head_review']
+    require(record['revision']==row['revision'] and record['verdict']=='PASS'
+            and record['blockers']==[] and record['state'] in ('bald','haired'),
+            'Missing or stale head review')
+    require(not hair or record['state']=='haired','Hair component requires isolated captures')
+    hashes.append(digest(root/record['report']))
+    if plan['subjects'][subject]=='sheet':
+        portraits.update(k for k in VIEWS if k.startswith('head-'))
+    if not portraits:
+        portraits=set(views)
+    require(set(record['views'])==portraits,'Incomplete bare head review')
+    modes=['bare','hair','fitted'] if record['state']=='haired' else ['bare']
+    for k,shot in record['views'].items():
+        require(shot['finding'].strip() and shot['verdict']=='PASS','Missing head finding')
+        seen=set()
+        for mode in modes:
+            entry=shot[mode]
+            path=root/entry['image']
+            camera=root/entry['camera']
+            with Image.open(path) as im:
+                require(im.format=='PNG','Use PNG head evidence')
+                pixels=hashlib.sha256(im.convert('RGB').tobytes()).hexdigest()
+                require(pixels not in seen,'Duplicate head state')
+                seen.add(pixels)
+                signature=(im.size,json.loads(camera.read_text()))
+                require(signature[1] and (mode=='bare' or signature==original),'Unmatched head camera')
+                if mode=='bare':
+                    original=signature
+            hashes.extend([digest(path),digest(camera)])
+        require(digest(path)==digest(root/views[k]),'Use actual grey capture as final head state')
+
+
+def shape_checks(root,plan,subject,row,hashes):
+    from shape_fit import verify
+    if subject not in plan.get('shape_fit',[]) and 'shape_fit' not in row:
+        return
+    review=row['shape_fit']
+    require(review['revision']==row['revision'] and review['verdict']=='PASS' and
+            review['blockers']==[] and review['reviewer'].strip() and review['retest'].strip(),
+            'Unresolved shape fit')
+    require(review['evaluated_obj']==digest(root/row['surface']['obj']),'Stale fitted master')
+    hashes.append(digest(root/review['report']))
+    config=root/review['config']
+    folder=root/review['bundle']
+    verify(config,folder)
+    hashes.append(digest(folder/'report.json'))
+
+
 def specialist_checks(root, plan, subject, row, views, hashes):
     from form_review import execute, STYLE_STEPS, FACE_STEPS
     portraits = face_views(plan, subject, views)
@@ -341,6 +398,8 @@ def check(root, stage, plan, previous):
                         label + ': single-triangle or disconnected visual facets')
             specialist_checks(root, plan, subject, row, views, hashes)
             volumetric(root,subject,row,hashes)
+            head_checks(root,plan,subject,row,views,hashes)
+            shape_checks(root,plan,subject,row,hashes)
             for key in sorted(views):
                 size, seen = None, set()
                 for colour, files in passes.items():
@@ -390,6 +449,8 @@ def main():
                 require(isinstance(fits, list) and (fits or name in plan.get('unfitted', {})),
                         name + ': specify body fits or justify non-wearable status')
         require(set(plan['components']) == set(plan['subjects']), 'Plan components for every subject')
+        require(isinstance(plan.get('shape_fit',[]),list) and
+                set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
         require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')
         for subject, keys in plan['subjects'].items():
             face_views(plan, subject, VIEWS if keys == 'sheet' else keys)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Constrained geometry optimisation"
+  short_description: "Fit local forms against multiple locked views"
+  default_prompt: "Use $3d-constrained-optimisation to fit bounded shape controls and test the result in withheld views."

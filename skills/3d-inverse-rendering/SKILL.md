@@ -14,3 +14,5 @@ Follow the [production contract](../../references/production.md) and [compositio
 5. Restore the prior revision on regressions. Save parameters, bounds and solver evidence. Require an external differentiable renderer for full image-to-geometry optimisation. The bundled camera solver does not train meshes or infer hidden structure.
 
 Return the observations, limitations, decision and evidence paths to the shared ledger.
+
+For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.

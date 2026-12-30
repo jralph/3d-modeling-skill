@@ -14,3 +14,5 @@ Follow the [production contract](../../references/production.md) and [compositio
 5. Complete the regional record at grey, textured and LOD review. Carry forward accepted areas only with fresh evidence. Missing or stale reviews block progression.
 
 Return the observations, limitations, decision and evidence paths to the shared ledger.
+
+For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.

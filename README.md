@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Thirty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Thirty-one agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -56,6 +56,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-inverse-rendering](skills/3d-inverse-rendering/SKILL.md) | Fit bounded camera and shape parameters |
 | [3d-regression-review](skills/3d-regression-review/SKILL.md) | Protect accepted regions across revisions |
 | [3d-modelling-history](skills/3d-modelling-history/SKILL.md) | Record attempts, evidence and lessons across revisions |
+| [3d-constrained-optimisation](skills/3d-constrained-optimisation/SKILL.md) | Fit bounded full-resolution geometry and check withheld views |
 
 ## Example requests
 
@@ -89,6 +90,10 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
+
+## Upgrading to 2.5
+
+Reinstall the suite. Revisit grey head reviews with matched bare, isolated hair and fitted captures. Bald designs need only the bare state. Declare fitted subjects in scope and preserve solver inputs for replay. See [geometry fitting and head evidence](references/shape-fitting.md).
 
 ## Upgrading to 2.4
 

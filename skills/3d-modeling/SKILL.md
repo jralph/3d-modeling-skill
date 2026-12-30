@@ -13,6 +13,7 @@ Start by identifying the requested deliverable, active stage and existing eviden
 
 | Work | Load when relevant |
 | --- | --- |
+| Bounded local grey edits after camera lock | 3d-constrained-optimisation |
 | All reference sets, including reused views | 3d-form-analysis |
 | Camera and target assessment | 3d-reference-reconstruction |
 | Signed fields and Gaussian appearance | 3d-sdf-modeling, 3d-gaussian-splatting |
@@ -45,3 +46,5 @@ Keep one writer responsible for the asset. Give independent reviewers clean evid
 Check the exact delivered revision against the brief and target tests. Reopen or re-import requested exports in a clean context where possible. Check dimensions, orientation, components and relevant materials, motion, fit or budgets again. Distinguish editor counts from exported counts. Keep camera rigs, guides and review data out of asset exports unless required.
 
 Deliver the requested editable source, exports and useful views. Summarise verified dimensions or budgets, material assumptions, consequential changes and unresolved checks. State which review routes actually ran when relevant. Call out unfinished forms, failed hard constraints, missing files and unverified claims explicitly. Label a draft or partial result accurately.
+
+For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.
