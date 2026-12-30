@@ -13,7 +13,7 @@ For character bases, turnarounds, fitted gear or equipped characters, load [mode
 
 ## Mandatory production order
 
-**Full reference library → full-resolution geometry (grey, red, blue, green) → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
+**Full reference library → full-resolution geometry and mandatory surface review → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
 
 For a full build, follow [the review ledger](references/stages.md) and run `python3 scripts/gate.py PROJECT STAGE` **before** starting each stage. Use one ledger for both skills. Validate the stage with `--pass-review` after visual review. For a scoped request, stop at the requested depth. Review-only work may inspect existing assets without rebuilding them. Reuse an existing stage only after verifying its evidence against the current brief and revision. Omit genuinely irrelevant deliverables such as LODs for a printed part. Never skip a required predecessor.
 
@@ -32,13 +32,23 @@ Use the approved original as the target. Check derived studies against it before
 
 At grey, register the neutral view against the reference with a single camera, scale and position adjustment. Inspect overlays and paired crops without local warping. For each required view record the reference ID, observed contours, landmark positions, spacing and construction. At textured repeat against the original at native size including colour, surface finish and style. Aim for 1:1 design fidelity. Allow small, explained variations that preserve identity, proportions, construction and style. Reject large errors and subtle but conspicuous ones, even if hidden at gameplay distance. Preserve the comparisons. A failed form check returns the whole affected revision to grey. Only the accepted 1:1 textured master with a fresh final reconstruction review unlocks LODs.
 
-### Four colour passes and six diagnostic passes within grey
+### Four colour passes and seven diagnostic passes within grey
 
 Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, exposure and mesh across passes. Change only the specified override, key and inspection background. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
 
-Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all ten sets and repeat review before material work.
+Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all eleven sets and repeat review before material work.
 
-For every planned camera also capture **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
+For every planned camera also capture **smooth** (neutral smooth shading), **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
+
+### Required organic form and surface review
+
+For organic work, sculpt continuous volumes first. Inspect smooth silhouettes and curvature against the approved design before introducing facets. Record this early decision and its renders. Resolve bone landmarks, muscle transitions, folds, compression and weight. Shape facial loops around the orbits, lips and jaw. Vary density where anatomical complexity changes. Follow the cheek planes through the temples and the neck into the shoulders. Group plait strands and locks according to flow, tension and taper. Reject visible construction rings, rigid cylinders and mechanical repetition unless the reference calls for them.
+
+Only after the underlying form passes, design facet size and direction around that form. Preserve its silhouette. A clean quad layout is valid. Neither random vertex jitter, subdivision alone nor smooth shading excuses a visible grid. For hard surfaces preserve engineered straightness, planar regions and intentional repeats.
+
+**Every grey review requires the [surface checks](references/stages.md#mandatory-surface-checks) before texturing.** Capture smooth shading on the final unreduced mesh alongside its intended grey finish with identical framing and neutral lighting. This diagnostic cannot replace the earlier smooth sculpt review. Run scripts/surface.py on the evaluated mesh and every planned view, including separate equipment fits. Inspect the normal-derived straight-line map first, then vertical, horizontal, oblique, grid, repetition and curvature evidence against the original, smooth, grey and MatCap views. Inspect silhouette curvature separately along the reference overlay, particularly the jaw, calves, fingers and garment edges.
+
+Trace unexpected patterns across adjoining camera angles, topology and the mesh maps. A bright feature calls for inspection. Reject conspicuous grids, abrupt curvature changes or uniform segmentation absent from the reference. Record why intentional features pass. Correct underlying anatomy or topology before shading, regenerate affected evidence and repeat the review. No missing view, unresolved defect or failed surface decision can advance to textures or LODs.
 
 ### Background contrast for every capture
 
@@ -99,7 +109,7 @@ Before creating geometry, assemble every required source, view, detail, dimensio
 
 ## Stage 2 · Grey model
 
-Use all four matte overrides and six diagnostic modes above in turn. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
+Use all four matte overrides and seven diagnostic modes above in turn. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
 
 1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.
 2. **Primary forms.** Resolve curvature, transitions, cross-sections, weight, proportion and support. Shape the geometry deliberately. Keep simple primitives where the finished design genuinely calls for them.
