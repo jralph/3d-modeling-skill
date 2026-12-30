@@ -46,3 +46,5 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 ## Head studies
 
 Preserve the original portraits. Review a bare head independently before any hair fitting. Follow the [head study protocol](../../references/head-study.md).
+
+Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.

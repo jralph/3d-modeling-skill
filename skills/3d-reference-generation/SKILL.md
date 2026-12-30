@@ -42,3 +42,5 @@ Read [composition and revision review](../../references/composition.md) and the 
 ## Head studies
 
 Derive individual bare and isolated hair references for every approved portrait angle. Follow the [head study protocol](../../references/head-study.md).
+
+Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.

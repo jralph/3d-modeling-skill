@@ -36,3 +36,5 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 ## Head studies
 
 Construct complete globes first. Wrap lid margins over each globe and inspect canthi and orbital support in section. Compare signed contour errors from crown to chin. Follow the [head study protocol](../../references/head-study.md).
+
+Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.

@@ -238,6 +238,47 @@ def volumetric(root,subject,row,hashes):
     hashes.extend([digest(folder/'report.json'),digest(root/review['report'])])
 
 
+def eye_checks(root,plan,subject,row,views,hashes,stage):
+    """Verify exact crops and separate orbital evidence for visible angles."""
+    from PIL import Image
+    keys=face_views(plan,subject,views)
+    if not keys:
+        return
+    reference=stage=='reference'
+    record=row['head_library'] if reference else row['head_review']['bare_review']
+    front=record['front'] if reference else json.loads((root/'reference.json').read_text())['subjects'][subject]['head_library']['front']
+    entries=record['eyes']
+    require(set(entries)==keys,'Missing eye angle or unexpected view')
+    for k,e in entries.items():
+        require(e['finding'].strip() and e['verdict']=='PASS','Unresolved eye review')
+        if e.get('occluded'):
+            require(k!=front and e['occluded'].strip(),'Explain eye occlusion')
+            continue
+        src=views[k] if reference else row['head_review']['views'][k]['bare']['image']
+        with Image.open(root/src) as im:
+            size=im.size
+            for name in (('pair','image_left','image_right') if k==front else ('visible',)):
+                item=e[name]
+                x,y,w,h=item['box']
+                require(all(type(n)==int for n in (x,y,w,h)) and w>0 and h>0 and
+                        0<=x<=im.width-w and 0<=y<=im.height-h,'Invalid eye box')
+                path=root/item['image']
+                with Image.open(path) as crop:
+                    require(crop.size==(w,h) and crop.convert('RGB').tobytes()==
+                            im.convert('RGB').crop((x,y,x+w,y+h)).tobytes(),'Eye crop does not match source')
+                hashes.append(digest(path))
+        if not reference:
+            shot=row['head_review']['views'][k]['bare']
+            with Image.open(root/e['isolated']) as iso:
+                require(iso.size==size and digest(root/e['isolated'])!=digest(root/src),
+                        'Missing isolated eye assembly')
+            require(json.loads((root/e['camera']).read_text())==json.loads((root/shot['camera']).read_text()),
+                    'Eye assembly camera mismatch')
+            hashes.extend(digest(root/e[n]) for n in ('isolated','camera'))
+    if not reference:
+        hashes.append(digest(root/record['eye_section']))
+
+
 def anatomy_checks(root,plan,subject,row,views,hashes,stage):
     from head_width import compare
     from PIL import Image
@@ -416,6 +457,7 @@ def check(root, stage, plan, previous):
         require(isinstance(views, dict) and views, label + ': missing view list')
         if stage in ("reference","grey"):
             anatomy_checks(root,plan,subject,row,views,hashes,stage)
+            eye_checks(root,plan,subject,row,views,hashes,stage)
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
             reconstruction(root,subject,row,views,hashes)

@@ -57,3 +57,22 @@ class HeadTest(unittest.TestCase):
         bare['heatmap']='c.png'
         with self.assertRaisesRegex(ValueError,'heatmap'):
             check('grey')
+
+    def test_eye_crops(self):
+        from gate import eye_checks
+        plan=dict(subjects={'A':['front']},components={'A':['face']})
+        entry=dict(finding='spacing',verdict='PASS')
+        for key,x,w in [('pair',0,10),('image_left',0,5),('image_right',5,5)]:
+            entry[key]=dict(box=[x,0,w,10],image=key+'.png')
+            with Image.open(self.d/'a.png') as im:
+                im.crop((x,0,x+w,10)).save(self.d/(key+'.png'))
+        row=dict(head_library=dict(front='front',eyes=dict(front=entry)))
+        def check():
+            eye_checks(self.d,plan,'A',row,{'front':'a.png'},[],'reference')
+        check()
+        entry['image_left']['image']='image_right.png'
+        with self.assertRaisesRegex(ValueError,'crop'):
+            check()
+        entry['occluded']='hidden'
+        with self.assertRaisesRegex(ValueError,'occlusion'):
+            check()

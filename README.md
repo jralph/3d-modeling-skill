@@ -91,9 +91,9 @@ python3 -B -m unittest discover -s tests -v
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
 
-## Upgrading to 2.6
+## Upgrading to 2.6.1
 
-Reinstall the suite. Facial subjects now require [head libraries, a bare review and width heatmaps](references/head-study.md). Retain original portraits. Add missing bare and hair-only angles and revalidate the head before fitting hair. The new evidence changes reference and grey records.
+Reinstall the suite. Facial subjects now require [head libraries, a bare review width heatmaps and standalone eye evidence](references/head-study.md). Retain original portraits. Add missing bare and hair-only angles and revalidate the head before fitting hair. The new evidence changes reference and grey records.
 
 ## Upgrading to 2.5
 
