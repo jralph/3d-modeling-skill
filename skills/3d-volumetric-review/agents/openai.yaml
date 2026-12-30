@@ -1,0 +1,4 @@
+interface:
+  display_name: "Volumetric review"
+  short_description: "Review signed distances, normals and local curvature"
+  default_prompt: "Use $3d-volumetric-review to review signed distances, normals and local curvature and verify the result."

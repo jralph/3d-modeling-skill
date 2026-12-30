@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signed distance fields"
+  short_description: "Construct and validate signed distance fields"
+  default_prompt: "Use $3d-sdf-modeling to construct and validate signed distance fields and verify the result."

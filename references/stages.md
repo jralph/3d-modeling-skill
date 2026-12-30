@@ -2,6 +2,8 @@
 
 Use one project ledger across all modules. Keep it beside the work. The agent writes these records. No manual sign-off is implied. The checker verifies recorded decisions, coverage and file fingerprints. Only direct visual inspection can establish fidelity.
 
+Apply the [reconstruction protocol](reconstruction.md) inside the four existing stages. Assess every reference subject after the 2D studies. Verify approved spatial targets against the grey master. Keep diagnostic proxies separate from requested final exports.
+
 ## Freeze the scope before construction
 
 Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids, smooth and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.

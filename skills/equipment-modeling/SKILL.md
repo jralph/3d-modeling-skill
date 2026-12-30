@@ -23,3 +23,7 @@ For sets, keep pieces in their equipped positions. For isolated items remap the 
 4. Recheck each affected item and the complete assembly after a correction. Include worn evidence under fit_checks and keep the standalone sheets body-free. For a genuinely non-wearable object document the unfitted reason. Check sockets, trims and item silhouette again after material work and at each LOD transition.
 
 Route garments to 3d-clothing-modeling and props to 3d-item-modeling. Combine 3d-cloth, 3d-leather, 3d-metal and 3d-wood by physical behaviour during grey. Follow the [specialist protocol](../../references/specialists.md) for each fit and state.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

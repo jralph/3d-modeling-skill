@@ -14,3 +14,7 @@ Follow the [production contract](../../references/production.md). This is part o
 3. For a face identify the forehead, temples, brow, orbital rims, cheekbone, cheek hollow, nose sidewall, muzzle, lips, chin and jaw angle. Mark the turn below the outer eye and its path towards the mouth. Determine where the reference calls for a flat plane, ridge, gradual falloff or recess. For an object use seams, mating faces, radii, folds and construction axes instead.
 4. Record the annotated study as form_study on each reference subject and include supporting files in evidence. Before changing a surface name the reference cue, predicted effect and neighbouring views that should remain stable. Recheck after geometry, shading, material and LOD changes.
 5. Use [relative diagnostics](../../references/stages.md#reference-relative-review) to check hypotheses. Red and blue are candidate discrepancies. Never bend a straight edge, erase a plane or add noise to improve a score. Gate on reference fidelity.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

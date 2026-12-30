@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference reconstruction"
+  short_description: "Assess camera registration and reconstruct 3D targets"
+  default_prompt: "Use $3d-reference-reconstruction to assess camera registration and reconstruct 3D targets and verify the result."

@@ -54,3 +54,7 @@ Use [the ledger](../../references/stages.md) and [reviewer instructions](../../r
 ### Compare features to the reference
 
 Require both [relative maps](../../references/stages.md#reference-relative-review) alongside all absolute views. Review added and missing lines, orientation, strength, span, edge density, silhouette, proportion, apparent curvature, planar breaks and transition hardness. Check for over-smoothing. For each alert document whether anatomy, construction, paint, lighting, registration or uncertainty explains it. Confirm geometry against adjacent views. No automatic quality score or smoothing pass.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

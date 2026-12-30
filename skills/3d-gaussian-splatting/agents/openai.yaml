@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaussian splatting"
+  short_description: "Build and inspect Gaussian appearance proxies"
+  default_prompt: "Use $3d-gaussian-splatting to build and inspect Gaussian appearance proxies and verify the result."

@@ -21,3 +21,7 @@ Only after the full textured review passes may any LOD work begin. Preserve the 
 ## Character and equipment checks
 
 Only after every textured subject passes may reduction, automatic generation, impostors or LOD tuning start. Keep all thirteen sheets intact. For each level capture separate matched evidence against the original references and accepted textured master at the intended screen size. Check face and hair silhouette, fingers and grips, straps, weapons, garment edges, contact, shading and animation where applicable. Test transitions in both directions. Reject distracting pops, vanishing identifiers or clipping even when budgets pass. Revise failing levels and repeat adjacent transitions and the full chain review.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

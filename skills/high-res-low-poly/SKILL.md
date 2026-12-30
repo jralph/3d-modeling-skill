@@ -31,3 +31,7 @@ Choose tools for the observed problem. There is no compulsory modifier stack.
 - Use Triangulate to check actual export diagonals and their effect on normals. Changing triangle orientation alone cannot establish an artistic plane. Compare evaluated results before baking and after reimport.
 
 At textured and LOD reviews preserve the design through motion, lighting changes and actual viewing distances. Reopen grey if material work exposes construction defects.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

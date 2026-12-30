@@ -30,3 +30,7 @@ Treat the base, each equipped state and each standalone fit as distinct subjects
 Record originals, generated studies, inferred dimensions and unresolved conflicts separately. Return the frozen scope and reference verdict to the coordinator. Do not begin blockout before the reference gate passes.
 
 Run 3d-form-analysis on original and reused references. Record the annotated form_study and supporting evidence before approving coverage.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

@@ -180,6 +180,64 @@ def target_checks(root, plan, subject, row, views, hashes):
         hashes.append(execute('target',folder,verify=True))
 
 
+def reconstruction(root, subject, row, views, hashes):
+    from reconstruct import cameras, load, evidence
+    rec = row['reconstruction_assessment']
+    for field in ('registration','coverage','decision'):
+        require(isinstance(rec.get(field),str) and rec[field].strip(),subject+': missing '+field)
+    mode = rec['mode']
+    require(mode in ('2d-only','diagnostic','target'),subject+': reconstruction mode')
+    hashes.append(digest(root/rec['report']))
+    if mode=='2d-only':
+        require(rec.get('reason','').strip(),subject+': justify omission')
+        return
+    path = root/rec['config']
+    folder = root/rec['bundle']
+    _,cams = cameras(path)
+    report = load(folder/'report.json')
+    require(report['kind']=='reference' and report['config']==digest(path)
+            and set(report['views'])==set(cams)<=set(views),subject+': changed cameras')
+    required = {'field.npz','support.npz','support.ply','gaussians.ply','surface.obj'}
+    for key,v in cams.items():
+        item = report['views'][key]
+        base,spec = locked_target(root,subject,key)
+        require(item['image']==v['image']==digest(root/views[key]) and
+                item['mask']==v['mask']==digest(base/spec['mask']) and
+                item['role']==v['role'] and 0<=item['iou']<=1, key+': unregistered input')
+        required.update({key+'-overlap.png',key+'-splat.png'})
+    require(required<=set(report['outputs']) and report['outputs']==evidence(folder),
+            subject+': changed reconstruction outputs')
+    require(rec['holdout_review'].strip() and rec['uncertainty'].strip(),subject+': incomplete review')
+    if mode=='target':
+        require(rec['verdict']=='PASS' and rec['blockers']==[] and report['irregular_edges']==0,
+                subject+': unapproved target')
+    else:
+        require(rec['verdict']=='REJECT' and rec['blockers'],subject+': explain diagnostic limits')
+    hashes.extend([digest(path),digest(folder/'report.json')])
+
+
+def volumetric(root,subject,row,hashes):
+    from reconstruct import load,evidence
+    rec = load(root/'reference.json')['subjects'][subject]['reconstruction_assessment']
+    if rec['mode']!='target' and 'volume_review' not in row:
+        return
+    require(rec['mode']!='2d-only',subject+': missing volume target')
+    review = row['volume_review']
+    folder = root/review['bundle']
+    report = load(folder/'report.json')
+    required = {'distance.ply','normal_deg.ply','curvature_proxy.ply','samples.npz'}
+    require(report['kind']=='review' and report['reference']==digest(root/rec['bundle']/'report.json')
+            and report['mesh']==digest(root/row['surface']['obj']) and
+            required<=set(report['outputs']) and report['outputs']==evidence(folder),
+            subject+': stale volume review')
+    require(review['revision']==row['revision'] and review['observation'].strip()
+            and review['verdict']=='PASS' and review['blockers']==[],subject+': volume review blocked')
+    if rec['mode']=='target':
+        require(report['outside_grid']==0 and all(report['metrics'][k]['eligible']>0 for k in
+                ('distance','normal_deg','curvature_proxy')),subject+': insufficient volume coverage')
+    hashes.extend([digest(folder/'report.json'),digest(root/review['report'])])
+
+
 def specialist_checks(root, plan, subject, row, views, hashes):
     from form_review import execute, STYLE_STEPS, FACE_STEPS
     portraits = face_views(plan, subject, views)
@@ -241,6 +299,7 @@ def check(root, stage, plan, previous):
         require(isinstance(views, dict) and views, label + ': missing view list')
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
+            reconstruction(root,subject,row,views,hashes)
         if stage in ('grey', 'textured'):
             for directory in row['analysis'].values():
                 resolved = (root / directory).resolve()
@@ -275,6 +334,7 @@ def check(root, stage, plan, previous):
                 require(all(g['connected'] and g['triangles'] > 1 for g in result['groups'].values()),
                         label + ': single-triangle or disconnected visual facets')
             specialist_checks(root, plan, subject, row, views, hashes)
+            volumetric(root,subject,row,hashes)
             for key in sorted(views):
                 size, seen = None, set()
                 for colour, files in passes.items():

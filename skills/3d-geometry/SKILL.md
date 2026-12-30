@@ -36,3 +36,7 @@ After all parts pass, review the complete full-resolution assembly at the end of
 ## Before grey approval
 
 Use the style module only when applicable. For intentional faceting preserve the smooth source. Record exploratory modifiers on disposable copies. Keep all production simplification disabled. For characters and equipment follow [the sheet guide](../../references/sheets.md). Reimport the evaluated export. Run the complete 3d-visual-review protocol, including [surface diagnostics](../../references/stages.md#mandatory-surface-checks), [target checks](../../references/targets.md) and full assembly review. Return the approved full-resolution revision or an explicit failed or blocked verdict.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

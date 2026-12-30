@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 19)
+        self.assertEqual(len(install.MODULES), 24)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
                 d = base / name
                 self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
                 self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
-                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 18)
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 23)
                 for script in (ROOT/'scripts').glob('*.py'):
                     self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
             with self.assertRaises(FileExistsError):
@@ -126,6 +126,10 @@ class Suite(unittest.TestCase):
         row['targets']={'front':'.'}
         write('target.json',dict(reference='ref.png',mask='mask.png',regions={'tile':[0,0,80,80]}))
         run('form_review.py','target','.')
+        write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
+        gate('reference','--pass-review',fail='reconstruction_assessment')
+        row['reconstruction_assessment']=dict(mode='2d-only',registration='front',coverage='one view',
+            decision='keep silhouette',reason='no second baseline',report='findings.md')
         write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
         parent = gate('reference','--pass-review')
         (d/"findings.md").write_text("Changed plane evidence")

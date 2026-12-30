@@ -14,6 +14,9 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | Work | Load when relevant |
 | --- | --- |
 | All reference sets, including reused views | 3d-form-analysis |
+| Camera and target assessment | 3d-reference-reconstruction |
+| Signed fields and Gaussian appearance | 3d-sdf-modeling, 3d-gaussian-splatting |
+| Spatial comparison and exchange | 3d-volumetric-review, 3d-representation-conversion |
 | People and identity | character-modeling, 3d-facial-modeling, 3d-body-modeling, 3d-hair-modeling |
 | Garments and props | 3d-clothing-modeling, 3d-item-modeling |
 | Physical construction | 3d-cloth, 3d-leather, 3d-metal, 3d-wood |

@@ -32,3 +32,7 @@ At the textured stage check expression, gaze, skin, eye contrast, hair definitio
 ### Facial planes
 
 Use 3d-form-analysis on frontal, both obliques and profiles. Compare the cheekbone, infraorbital plane, cheek hollow, muzzle and jaw as connected surfaces. Preserve the reference's angular changes. Check for inflated cheeks, flattened lips, invented hollows and erased brow definition under grazing lights. Do not assume every face needs a hollow or every cheek a smooth arc.
+
+## Spatial evidence
+
+Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.

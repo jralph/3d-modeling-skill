@@ -1,0 +1,4 @@
+interface:
+  display_name: "Representation conversion"
+  short_description: "Convert meshes, fields and Gaussian point data"
+  default_prompt: "Use $3d-representation-conversion to convert meshes, fields and Gaussian point data and verify the result."

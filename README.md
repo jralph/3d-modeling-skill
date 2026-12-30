@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Nineteen agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Twenty-four agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -45,6 +45,11 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-leather](skills/3d-leather/SKILL.md) | Panel thickness, edge turns, straps and flex |
 | [3d-metal](skills/3d-metal/SKILL.md) | Plate construction, highlight breaks and articulating fittings |
 | [3d-wood](skills/3d-wood/SKILL.md) | Grain direction, growth, carved forms and joins |
+| [3d-reference-reconstruction](skills/3d-reference-reconstruction/SKILL.md) | Assess camera registration and reconstruct 3D targets |
+| [3d-gaussian-splatting](skills/3d-gaussian-splatting/SKILL.md) | Build and inspect Gaussian appearance proxies |
+| [3d-sdf-modeling](skills/3d-sdf-modeling/SKILL.md) | Construct and validate signed distance fields |
+| [3d-volumetric-review](skills/3d-volumetric-review/SKILL.md) | Review signed distances, normals and local curvature |
+| [3d-representation-conversion](skills/3d-representation-conversion/SKILL.md) | Convert meshes, fields and Gaussian point data |
 
 ## Example requests
 
@@ -78,6 +83,10 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
+
+## Upgrading to 2.3
+
+Add a [reconstruction assessment](references/reconstruction.md) for each reference subject. Revalidate old references and downstream reviews. The CPU tools produce an approximate signed distance field, a triangle mesh, projected Gaussian PLY and confidence diagnostics. They support independent conversions. Trained reconstruction needs a separate backend. Reference proxies carry no authority outside validated regions.
 
 ## Upgrading to 2.2
 
