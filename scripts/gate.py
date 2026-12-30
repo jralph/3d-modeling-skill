@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+DIAGNOSTICS = ('matcap', 'normals', 'ao', 'wireframe', 'depth', 'ids')
 STAGES = ('reference', 'grey', 'textured', 'lod')
 FOLDERS = dict(reference='reference', grey='grey', textured='engine')
 VIEWS = [region + '-' + view for region in ('full', 'shins-feet', 'legs', 'torso', 'head')
@@ -25,12 +26,55 @@ def digest(path):
     return h.hexdigest()
 
 
+def inspect_reviews(root, stage, subject, plan, row, views, hashes):
+    label = f'{stage}/{subject}'
+    parts = plan['components'][subject]
+    require(isinstance(parts, list) and parts and len(set(parts)) == len(parts)
+            and set(parts) == set(row['components']), label + ': component coverage')
+    reviews = list(row['components'].values()) + [row['assembly']]
+    fits = plan.get('fits', {}).get(subject, [])
+    checks = row.get('fit_checks', {})
+    require(set(checks) == set(fits), label + ': incomplete fit reviews')
+    for fit in checks.values():
+        require(fit['actual_body'] is True, label + ': proxy fit')
+        reviews.append(fit)
+    if stage == 'textured':
+        final = row['reconstruction']
+        require(final['fresh_context'] is True and final['independent'] is True,
+                label + ': fresh independent reconstruction review required')
+        reviews.append(final)
+    if plan['subjects'][subject] == 'sheet':
+        require(row['native_engine'] is True, label + ': native engine evidence required')
+        hashes.append(digest(root / row['capture_log']))
+    for item in reviews:
+        require(item['verdict'] == 'PASS' and item['revision'] == row['revision']
+                and isinstance(item['reviewer'], str) and item['reviewer'].strip(),
+                label + ': failed or stale review')
+        hashes.append(digest(root / item['report']))
+    require(set(row['analysis']) == set(views), label + ': missing view comparisons')
+    require(len(set(row['analysis'].values())) == len(views), label + ': reused comparison folder')
+    for key, directory in sorted(row['analysis'].items()):
+        folder = root / directory
+        files = ['pair.png', 'overlay.png', 'silhouette.png', 'heat.png', 'measurements.json']
+        if stage == 'textured':
+            files.append('finish.png')
+        for name in files:
+            hashes.append(digest(folder / name))
+        metrics = json.loads((folder / 'measurements.json').read_text('utf8'))
+        require(len(metrics['paths']) == 5 and metrics['inputs'] ==
+                [digest(folder / path) for path in metrics['paths']],
+                f'{label}/{key}: changed comparison inputs')
+        require(metrics['finish'] is (stage == 'textured'), label + ': wrong comparison mode')
+        require(metrics['landmarks'], f'{label}/{key}: missing landmarks')
+
+
 def check(root, stage, plan, previous):
     report = root / (stage + '.json')
     review = json.loads(report.read_text('utf8'))
     require(review['parent'] == previous, f'{stage}: stale parent revision')
     require(set(review['subjects']) == set(plan['subjects']), f'{stage}: incomplete scope')
     hashes = [previous, digest(report)]
+    used = set()
     for subject, views in plan['subjects'].items():
         row = review['subjects'][subject]
         label = f'{stage}/{subject}'
@@ -53,6 +97,11 @@ def check(root, stage, plan, previous):
             views = row['views']
         require(isinstance(views, dict) and views, label + ': missing view list')
         if stage in ('grey', 'textured'):
+            for directory in row['analysis'].values():
+                resolved = (root / directory).resolve()
+                require(resolved not in used, label + ': reused comparison folder')
+                used.add(resolved)
+            inspect_reviews(root, stage, subject, plan, row, views, hashes)
             matches = row.get('matches')
             require(isinstance(matches, dict) and set(matches) == set(views)
                     and all(value == '1:1' for value in matches.values()),
@@ -62,7 +111,7 @@ def check(root, stage, plan, previous):
         if stage == 'grey':
             from PIL import Image
             passes = {'grey': views}
-            for colour in ('red', 'blue', 'green'):
+            for colour in ('red', 'blue', 'green') + DIAGNOSTICS:
                 extra = ({key: f'{subject}/{colour}/{key}.png' for key in views}
                          if plan['subjects'][subject] == 'sheet' else row['passes'][colour])
                 require(isinstance(extra, dict) and set(extra) == set(views),
@@ -102,9 +151,26 @@ def main():
         source = args.project / 'scope.json'
         plan = json.loads(source.read_text('utf8'))
         require(isinstance(plan['subjects'], dict) and plan['subjects'], 'Empty scope')
+        if 'sheet' in plan['subjects'].values() or plan.get('character'):
+            require(all(v == 'sheet' for v in plan['subjects'].values()),
+                    'Use complete character and equipment sheets. Keep generic assets separate.')
+            require(set(plan['fits']) == set(plan['subjects']), 'Declare fits for every subject')
+            for name, fits in plan['fits'].items():
+                require(isinstance(fits, list) and (fits or name in plan.get('unfitted', {})),
+                        name + ': specify body fits or justify non-wearable status')
+        require(set(plan['components']) == set(plan['subjects']), 'Plan components for every subject')
+        if args.stage == 'lod':
+            require(set(plan['lod_views']) == set(plan['subjects']) and
+                    all(isinstance(v, list) and v for v in plan['lod_views'].values()),
+                    'Plan all LOD views before reduction')
         previous = digest(source)
         for stage in STAGES[:STAGES.index(args.stage) + int(args.pass_review)]:
             previous = check(args.project, stage, plan, previous)
+            seal = args.project / (stage + '.approved')
+            if stage == args.stage and args.pass_review:
+                seal.write_text(previous, encoding='ascii')
+            else:
+                require(seal.read_text('ascii').strip() == previous, stage + ': evidence changed since approval')
         print(previous)
     except (KeyError, OSError, TypeError, ValueError) as exc:
         p.error(f'BLOCKED: {exc}')
