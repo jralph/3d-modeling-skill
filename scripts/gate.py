@@ -26,8 +26,31 @@ def digest(path):
     return h.hexdigest()
 
 
+def check_contrast(root, row, views, stage, label, hashes):
+    modes = ('grey', 'red', 'blue', 'green') + DIAGNOSTICS if stage == 'grey' else ('engine',)
+    source = root / row['contrast']
+    hashes.append(digest(source))
+    checks = json.loads(source.read_text('utf8'))
+    require(set(checks) == set(modes), label + ': incomplete contrast passes')
+    for mode in modes:
+        require(set(checks[mode]) == set(views), label + ': incomplete contrast views')
+        for key, item in checks[mode].items():
+            where = f'{label}/{mode}/{key}'
+            require(item['colour'] is True and item['greyscale'] is True
+                    and item['coverage'] == 'complete', where + ': lost silhouette')
+            require(isinstance(item['backdrop'], str) and item['backdrop'].strip(),
+                    where + ': missing background')
+            if item['paired'] is True:
+                light, dark = (digest(root / item[name]) for name in ('light', 'dark'))
+                require(light != dark, where + ': duplicate backdrops')
+                hashes.extend([light, dark])
+            else:
+                require(item['paired'] is False, where + ': invalid backdrop mode')
+
+
 def inspect_reviews(root, stage, subject, plan, row, views, hashes):
     label = f'{stage}/{subject}'
+    check_contrast(root, row, views, stage, label, hashes)
     parts = plan['components'][subject]
     require(isinstance(parts, list) and parts and len(set(parts)) == len(parts)
             and set(parts) == set(row['components']), label + ': component coverage')
