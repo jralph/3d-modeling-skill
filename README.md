@@ -1,8 +1,14 @@
 # 3D modelling skills
 
-Forty-eight agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Forty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.6
+## What's new in 3.7
+
+[Reconcile the reference library](references/reconciliation.md) before modelling. Keep the first artwork, guide a new set with an independent neutral camera rig, then test both without showing critics the candidate. Review the skull silhouette alongside individual facial features. Distinguish changes in framing from changes in anatomy. Retain supported asymmetry.
+
+Existing sets keep their originals. Add the missing 35° and 72° pairs in a fresh revision, or record the gap if generation is excluded. Supply the new reconciliation record and paired head evidence, then recheck dependent stages. No changes to the four-stage order.
+
+## Added in 3.6
 
 [Review a full rotation](references/rotation.md) before comparing a character to its drawings. Define authority per region, test uncertain camera angles with withheld landmarks and inspect 72 frames at 5° intervals in grey and textured review. Give the rotation to a fresh critic first. A second critic checks the original design. Full characters need a head turn and an assembly turn. Keep both exact 54° views and the other sheet requirements.
 
@@ -76,6 +82,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-sdf-modeling](skills/3d-sdf-modeling/SKILL.md) | Construct and validate signed distance fields |
 | [3d-volumetric-review](skills/3d-volumetric-review/SKILL.md) | Review signed distances, normals and local curvature |
 | [3d-representation-conversion](skills/3d-representation-conversion/SKILL.md) | Convert meshes, fields and Gaussian point data |
+| [3d-reference-reconciliation](skills/3d-reference-reconciliation/SKILL.md) | Capture independent guides and validate both reference passes |
 | [3d-reference-consistency](skills/3d-reference-consistency/SKILL.md) | Compare composition across reference views |
 | [3d-reference-decomposition](skills/3d-reference-decomposition/SKILL.md) | Separate likely lighting, colour and form cues |
 | [3d-cross-section-analysis](skills/3d-cross-section-analysis/SKILL.md) | Compare section contours with a reference envelope |
@@ -128,7 +135,7 @@ The [coordinator's contract](references/production.md) controls one ledger acros
 3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
 4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
 
-The [sheet requirements](references/sheets.md) cover 35 views per character state and 33 per standalone equipment fit. With eleven geometry passes, reference and engine sheets, this gives 455 and 429 images respectively. Both retain the 54° obliques. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
+The [sheet requirements](references/sheets.md) cover 55 views per character state and 53 per standalone equipment fit. With eleven geometry passes, reference and engine sheets, this gives 715 and 689 selected images respectively, excluding extra trials and guides. Both include the 35°, 54° and 72° pairs. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
 
 ## Migration and maintenance
 

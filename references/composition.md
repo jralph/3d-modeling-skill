@@ -7,7 +7,7 @@ Keep the four [production stages](production.md). Work on the object and its rel
 ## Reference order and authority
 
 1. Record original artwork and design intent. List invariant relationships and acceptable variation before fitting. Preserve approved imagery, including inconsistent secondary studies.
-2. When generating, establish front and profile anchors. Inspect scale, contact points, facing, feature spacing and major masses. Then add both 54° views and the rear. Validate the early volume before generating other views and detail crops. Repair individual unapproved views. When reusing approved references, perform these checks in the same order without regenerating.
+2. When generating, establish front and profile anchors. Inspect scale, contact points, facing, feature spacing and major masses. Then add both sides at 35°, 54° and 72° and the rear. Validate the early volume before generating other views and detail crops. Repair individual unapproved views. When reusing approved references, perform these checks in the same order without regenerating.
 3. Name the authority for each disputed feature. A profile often governs projection. A front view may govern spacing. Use obliques for plane turns and rear or overhead studies for attachment and occlusion. Evidence specific to the feature takes precedence over a blanket view ranking. An estimated volume has the lowest authority.
 4. Record the evidence basis for decisions. **measured** means directly observed values with source and units. **generated** means supplied by synthesis. **inferred** means derived under stated assumptions. **artistic** means a deliberate design judgement. A measurement on a generated illustration remains an image measurement. Document secondary sources and uncertainty in the review.
 5. For every view assign match, minor, conflict or unknown with a concrete reason. Resolve material conflicts before approval. Record harmless differences and the permitted use of uncertain regions. An unreliable reconstruction can remain rejected alongside a passing reference library.
@@ -81,7 +81,7 @@ Add regional_review to each grey, textured and LOD subject. Cover all components
 ```json
 {"revision":"v3","report":"regions.md","retested":["jaw","mouth"],
  "regions":{
-   "jaw":{"basis":"measured","status":"accepted","changed":true,"neighbours":["mouth"],"finding":"Profile and both obliques agree"},
+   "jaw":{"basis":"measured","status":"accepted","changed":true,"neighbours":["mouth"],"finding":"Profile and both 54° views agree"},
    "mouth":{"basis":"artistic","status":"accepted","changed":false,"neighbours":["jaw"],"finding":"Expression preserved"}
  },
  "sections":{"report":"sections/report.json"},"optimisation":{"reason":"Fixed calibrated cameras"}}

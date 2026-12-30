@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 48)
+        self.assertEqual(len(install.MODULES), 49)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -60,11 +60,14 @@ class Suite(unittest.TestCase):
                            stdout=subprocess.PIPE,check=True)
             shots = json.loads((self.root/stage/'plan.json').read_text())['shots']
             self.assertEqual(set(shots), set(VIEWS))
-            self.assertEqual(len(shots), 33)
+            self.assertEqual(len(shots), 53)
             if baseline is None:
                 baseline = shots
             self.assertEqual(shots, baseline)
-            self.assertEqual(shots['full-left54']['yaw'], -54)
+            for region in ('full', 'head', 'torso', 'legs', 'shins-feet'):
+                for yaw in (35, 54, 72):
+                    for side, sign in [('left', -1), ('right', 1)]:
+                        self.assertEqual(shots[f'{region}-{side}{yaw}']['yaw'], sign*yaw)
             self.assertEqual(shots['full-up54']['elevation'], -54)
 
     def test_facets(self):

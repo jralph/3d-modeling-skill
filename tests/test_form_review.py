@@ -67,7 +67,7 @@ class Evidence(unittest.TestCase):
 
     def test_face_workflow(self):
         plan = dict(components={'a':['face']},subjects={'a':'sheet'})
-        self.assertEqual(len(gate.face_views(plan,'a',gate.VIEWS)),5)
+        self.assertEqual(len(gate.face_views(plan,'a',gate.VIEWS)),9)
         plan['subjects']['a']=['front']
         views = {'front':'ref.png'}
         row = dict(targets={'front':'.'},analysis={'front':'.'},revision='v1',

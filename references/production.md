@@ -22,6 +22,8 @@ For character and equipment work mark character true in scope.json and use sheet
 
 ## Reference fidelity
 
+Run [spatial reference review](reconciliation.md) on sheet and rotation subjects. Separate camera framing from identity. Reconcile views before fitting a head. Compare major left and right forms while preserving supported asymmetry.
+
 Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. Prepare and inspect [fixed targets](specialists.md#reference-targets) as each view arrives. Use them for blockout and every correction. The editable foundation and smooth override diagnose structure. Judge visual fidelity on the intended styled grey master.
 
 For high-fidelity or reusable humanoids, suggest the [optional base mesh routes](humanoid-bases.md) when useful. Direct construction remains valid. Assess available sources in planning. Perform all anatomical edits in grey and keep the same review requirements for every route.

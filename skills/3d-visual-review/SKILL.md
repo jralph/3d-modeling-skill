@@ -77,7 +77,7 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 
 Review the bare head, eye contact and per-row width errors separately before fitted appearance. Follow the [head study protocol](../../references/head-study.md).
 
-Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
+Include source-matched standalone eye studies, the front pair and individual eyes, all six oblique views and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
 Obtain a separate images-only likeness verdict before revealing technical scores. Follow the [portrait protocol](../../references/portrait.md).
 

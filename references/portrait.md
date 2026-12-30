@@ -4,7 +4,7 @@ Extend the [head study](head-study.md). Keep the original full portraits, bare s
 
 ## Reference work before geometry
 
-Use the same unmodified originals as eye review. Generate fresh native nose and mouth studies for the front, each 54° angle and each profile. Include bridge, tip, wings and base, and both mouth corners, philtrum and chin break where visible. Capture both ears independently. Identify anatomical left and right on the subject. Use the bare source when covered. Include both profile and oblique attachment views, lobe and upper helix. Inspect the back for insertion. Record each occlusion. Never mirror an ear. Generate only missing evidence, bind to the original identity and mark inferred shapes.
+Use the same unmodified originals as eye review. Generate fresh native nose and mouth studies for the front, each 35°, 54° and 72° angle and each profile. Include bridge, tip, wings and base, and both mouth corners, philtrum and chin break where visible. Capture both ears independently. Identify anatomical left and right on the subject. Use the bare source when covered. Include both profile and oblique attachment views, lobe and upper helix. Inspect the back for insertion. Record each occlusion. Never mirror an ear. Generate only missing evidence, bind to the original identity and mark inferred shapes.
 
 Draw named plane polygons over the visible forehead, orbital bowls, nasal bridge, malar turn, muzzle, jaw and chin. Anchor relative depths using matched landmarks in calibrated views or silhouette and section constraints. Inconsistencies require a confidence note and owner view. Colour boundaries and painted highlights alone are weak shape cues. Never transfer inferred normal noise directly to mesh displacement.
 
@@ -30,7 +30,7 @@ Grey portrait also contains blockout, sections and surface evidence paths and se
 
 ## Incremental feature work
 
-Establish a full bare skull and neck from the complete turn before judging likeness. Check front, both 54° views, profiles and back. Record unknown depth instead of inventing a hidden contour. Keep the globes in the working assembly while checking the empty sockets separately. A proxy may support a construction study, never an identity approval.
+Establish a full bare skull and neck from the complete turn before judging likeness. Check front, both sides at 35°, 54° and 72°, profiles and back. Record unknown depth instead of inventing a hidden contour. Keep the globes in the working assembly while checking the empty sockets separately. A proxy may support a construction study, never an identity approval.
 
 Choose one anatomical change per repair. Name the failing view, intended visual correction, protected adjacent landmarks and a camera withheld from fitting. Preserve an editable checkpoint. If handing off to a fresh modeller, give them those constraints, the current head and approved views. Keep the blind critic separate from the modeller.
 

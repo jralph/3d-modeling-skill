@@ -19,7 +19,7 @@ Keep source and authoring copies separate. Inspect the native cage, evaluated su
 ## Before editing
 
 1. Write a short fitting plan with subject, authoring mesh, registration, corrections in physical units, protected regions, tolerances, holdout angles and a rejection condition. Give each modeller a region. Keep one assembly owner. Send only clean pairs to a [fresh critic](review.md#first-visual-verdict).
-2. Register once using a similarity transform. Freeze units, handedness, eye line, neutral pose and cameras. Separate camera error, conflicting artwork and actual anatomy. Record reference planes and silhouette at front, both 54° views, profiles and back. Reserve at least one view outside the fit.
+2. Register once using a similarity transform. Freeze units, handedness, eye line, neutral pose and cameras. Separate camera error, conflicting artwork and actual anatomy. Record reference planes and silhouette at front, both sides at 35°, 54° and 72°, profiles and back. Reserve at least one view outside the fit.
 3. Capture a rigid baseline for each approved eye design, including its iris and rigid attachments. Keep lids, lashes and deforming tissue out of this set. For intentional changes of eye design, reopen the design decision and recapture the baseline before fitting. Never reset the baseline to the failed fit.
 
 ## Transfer and refine

@@ -41,6 +41,7 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | Outfits, tools, weapons and fitting | equipment-modeling |
 | Deliberate planar styling | high-res-low-poly |
 | Reference library and sheet plans | 3d-reference-generation |
+| Sheet and rotation targets before any grey work | 3d-reference-reconciliation |
 | Full-resolution construction | 3d-geometry |
 | Independent review, comparisons and surface maps | 3d-visual-review |
 | Materials and finished master | 3d-texturing |

@@ -58,7 +58,7 @@ def check(root,row,views,keys,stage,hashes,library):
             if item.get('occluded'):
                 required_side = feature.replace('_ear','')
                 if feature.endswith('_ear'):
-                    need(k not in ('head-'+required_side,'head-'+required_side+'54'),
+                    need(k not in {'head-'+required_side+suffix for suffix in ('','35','54','72')},
                          'Use the bare angle to recover the near ear')
                 need(item['occluded'].strip() and (k!=library['front'] or feature.endswith('_ear')),
                      'Unexplained feature omission')

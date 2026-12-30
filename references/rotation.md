@@ -45,7 +45,7 @@ python3 scripts/view_fit.py anchors.json fitted.json
 
 The input maps view IDs to records with nominal and bounds arrays in the order yaw, pitch, roll in degrees, pixels per world unit, image centre x and y in pixels. Bounds are positive symmetric search distances. At zero yaw the camera looks from −Y with +Z up. Pixels run right and down. Each points entry maps a name to [X,Y,Z,u,v]. Reserve feature names in held_out. Use at least six other well spread, non-coplanar anchors with redundant depth. The estimator reports individual errors in pixels, near-bound parameter indices and the range of yaw estimates when dropping one training point at a time.
 
-Compare errors on withheld points and vary landmark choices. Treat unstable results, poor coverage, bounds hits or a fit that only helps training points as inconclusive. Even a good fit is an estimate conditional on that shape. Inspect the nominal and diagnostic projections side by side. Preserve exact ±54° captures. Never warp an image, change a label or average conflicting facial features to satisfy an error metric.
+Compare errors on withheld points and vary landmark choices. Treat unstable results, poor coverage, bounds hits or a fit that only helps training points as inconclusive. Even a good fit is an estimate conditional on that shape. Inspect the nominal and diagnostic projections side by side. Preserve exact ±35°, ±54° and ±72° captures. Never warp an image, change a label or average conflicting facial features to satisfy an error metric.
 
 ## Render the turn
 

@@ -85,7 +85,7 @@ Inspect disconnected components, axis swaps and foreground clipping. The visual 
 Supply a positively indexed, triangulated OBJ in the recorded world frame. For target mode add volume_review to the grey subject. Diagnostic mode may include the same record documenting the limits of the comparison. Its verdict concerns the current model review. Never promote a rejected proxy implicitly.
 
 ```json
-{"bundle":"base/volume","revision":"r7","report":"base/spatial-review.md","observation":"Confirmed shoulder profile against both obliques. Excluded masked recesses.","verdict":"PASS","blockers":[]}
+{"bundle":"base/volume","revision":"r7","report":"base/spatial-review.md","observation":"Confirmed shoulder profile against both 54° views. Excluded masked recesses.","verdict":"PASS","blockers":[]}
 ```
 
 Open distance.ply, normal_deg.ply and curvature_proxy.ply with vertex colours. Use samples.npz for exact arrays and masks in OBJ vertex order. Grey means excluded. The nearest target sample must have multiple visible fit views and no holdout conflict. Distance is signed in scene units. Green indicates near zero, warm colours positive and blue to purple negative. Colour saturates at five cells. A negative value may be an intended concavity. Points outside the grid are invalid.

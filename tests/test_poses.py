@@ -36,7 +36,7 @@ class Poses(unittest.TestCase):
                 out=self.d/sub/stage
                 shots=json.loads((out/'plan.json').read_text())['shots']
                 self.assertEqual(set(shots),set(VIEWS)|set(POSES))
-                self.assertEqual(len(shots),35)
+                self.assertEqual(len(shots),55)
                 self.assertEqual(shots,baseline.setdefault(sub,shots))
                 self.assertEqual(shots['full-a-pose']['arms_below_horizontal'],54)
                 self.assertEqual(shots['full-t-pose']['arms_below_horizontal'],0)

@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.
+
 Use [separate quality decisions](../../references/findings.md) for standalone and fitted views. Distinguish plate thickness, overlap and contact shadows from painted trim and wear. Retest deferred appearance against every affected fit.
 
 At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
@@ -17,7 +19,7 @@ Use [the sheet guide](../../references/sheets.md) for camera plans, gallery link
 
 ## Standalone equipment
 
-Create separate male and female fit sub-sheets per item or set, each with the same 33 views and all thirteen sheets for new designs. Verify the fit on each corresponding body. A scaled variant without fit evidence remains unverified. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
+Create separate male and female fit sub-sheets per item or set, each with the same 53 views and all thirteen sheets for new designs. Verify the fit on each corresponding body. A scaled variant without fit evidence remains unverified. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
 
 For sets, keep pieces in their equipped positions. For isolated items remap the four region keys in order to meaningful details. For a sword use tip, blade, guard and grip. Pass --details Tip Blade Guard Grip during planning and assembly to label the four groups. For an overview use identifying and construction details in the portrait and torso slots. Record the mapping. Link equipped sheets to the exact item revisions and fits and link each fit back to its equipped examples where available.
 

@@ -4,13 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 import poses
+from cameras import HORIZONTAL, VIEWS
 
 DIAGNOSTICS = ('matcap', 'normals', 'ao', 'wireframe', 'depth', 'ids', 'smooth')
 STAGES = ('reference', 'grey', 'textured', 'lod')
 FOLDERS = dict(reference='reference', grey='grey', textured='engine')
-VIEWS = [region + '-' + view for region in ('full', 'shins-feet', 'legs', 'torso', 'head')
-         for view in (['front', 'left54', 'right54', 'left', 'right', 'back']
-                      + (['top', 'down54', 'up54'] if region == 'full' else []))]
 
 
 def require(condition, message):
@@ -162,7 +160,7 @@ def face_views(plan, subject, keys):
     extra = plan.get('face_views', {}).get(subject, [])
     require(isinstance(extra, list) and set(extra) <= set(keys), 'Invalid facial view list')
     if plan['subjects'][subject] == 'sheet' and (named or extra):
-        return {'head-'+side for side in ('front','left54','right54','left','right')} | set(extra)
+        return {'head-'+side for side in HORIZONTAL if side != 'back'} | set(extra)
     return set(extra) or (set(keys) if named else set())
 
 
@@ -462,6 +460,15 @@ def check(root, stage, plan, previous):
         faces=face_views(plan,subject,views) if stage!='lod' else face_views(plan,subject,
               VIEWS if plan['subjects'][subject]=='sheet' else plan['subjects'][subject])
         sheet=plan['subjects'][subject]=='sheet'
+        if faces and stage in ('reference','grey'):
+            import bilateral
+            names = {v: ('head-' if sheet else '') + v for pair in bilateral.PAIRS.values() for v in pair}
+            if sheet or set(names.values()) <= set(faces):
+                if stage == 'reference':
+                    bare = {v: row['head_library']['views'][key]['bare'] for v,key in names.items()}
+                else:
+                    bare = {v: row['head_review']['views'][key]['bare']['image'] for v,key in names.items()}
+                bilateral.check(root, row['bilateral'], bare, hashes)
         evidence_detail.modular(root,plan,subject,row,stage,hashes,faces)
         if stage=='grey' and (sheet or faces or plan.get('construction_audit')):
             evidence_detail.construction(root,row,hashes)
@@ -505,6 +512,9 @@ def check(root, stage, plan, previous):
             hashes.append(digest(root / row['comparisons']))
         import turntable
         required = turntable.scopes(plan, subject, faces, subject in states)
+        if stage == 'reference' and (required or sheet or 'reconciliation' in row):
+            import reconcile
+            reconcile.check(root, row, views, hashes, subject in states)
         turntable.check(root, stage, subject, row, views, required, hashes, used)
         import findings
         findings.check(root, stage, subject, row, views, hashes)

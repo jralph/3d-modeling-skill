@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.
+
 Review a [full turn of the head and assembled figure](../../references/rotation.md) at grey and textured stages. Preserve the original artwork as identity authority when accepting a more coherent geometric baseline.
 
 Use [separate quality decisions](../../references/findings.md) for the base, hair, clothing, equipment and assembly. Judge the lid opening independently of iris contrast, facial planes independently of blush and cloth volume independently of printed decoration.
@@ -43,7 +45,7 @@ At the textured stage check expression, gaze, skin, eye contrast, hair definitio
 
 ### Facial planes
 
-Use 3d-form-analysis on frontal, both obliques and profiles. Compare the cheekbone, infraorbital plane, cheek hollow, muzzle and jaw as connected surfaces. Preserve the reference's angular changes. Check for inflated cheeks, flattened lips, invented hollows and erased brow definition under grazing lights. Do not assume every face needs a hollow or every cheek a smooth arc.
+Use 3d-form-analysis on frontal, all six oblique views and profiles. Compare the cheekbone, infraorbital plane, cheek hollow, muzzle and jaw as connected surfaces. Preserve the reference's angular changes. Check for inflated cheeks, flattened lips, invented hollows and erased brow definition under grazing lights. Do not assume every face needs a hollow or every cheek a smooth arc.
 
 ## Spatial evidence
 
@@ -59,7 +61,7 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 
 Preserve the original portraits. Review a bare head independently before any hair fitting. Follow the [head study protocol](../../references/head-study.md).
 
-Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
+Include source-matched standalone eye studies, the front pair and individual eyes, all six oblique views and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
 Require independent nose, mouth and anatomical ear studies. Route the bare head to 3d-facial-sculpting. Use [one repair at a time](../../references/portrait.md#incremental-feature-work) on the integrated head. Follow the [portrait protocol](../../references/portrait.md).
 

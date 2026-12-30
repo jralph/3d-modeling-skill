@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconcile character references"
+  short_description: "Check multi-view identity against a neutral spatial rig"
+  default_prompt: "Use $3d-reference-reconciliation to reconcile these views, inspect mirrored skull outlines and report the evidence before modelling."

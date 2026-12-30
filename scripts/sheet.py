@@ -5,14 +5,12 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from cameras import ANGLES as angles, REGIONS as regions, label as view_label
+
 diagnostics = dict(smooth='same master and neutral grey lighting with smooth shading',
                    matcap='procedural curvature shading', normals='view-space unit normal RGB',
                    ao='geometry-only ambient occlusion', wireframe='visible topology on clay',
                    depth='linear camera depth, fixed range per group', ids='flat stable component IDs')
-angles = dict(front=(0, 0), left54=(-54, 0), right54=(54, 0),
-              left=(-90, 0), right=(90, 0), back=(180, 0),
-              top=(0, 90), down54=(0, 54), up54=(0, -54))
-regions = ['full', 'shins-feet', 'legs', 'torso', 'head']
 overview = ['head-front', 'head-left', 'full-front', 'full-left54',
             'full-back', 'torso-front']
 
@@ -23,12 +21,12 @@ def main():
     parser.add_argument('stage', choices=['reference', 'grey', 'red', 'blue', 'green', 'engine', *diagnostics])
     parser.add_argument('title')
     parser.add_argument('--state',choices=['base','equipped','equipment'],
-                        help='Choose base or equipped for character sheets. Bare equipment retains 33 views.')
+                        help='Choose base or equipped for character sheets. Bare equipment retains 53 views.')
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--link', type=Path, action='append', default=[])
     parser.add_argument('--details', nargs=4, default=regions[1:])
     args = parser.parse_args()
-    labels = dict(zip(regions, ['full'] + args.details))
+    labels = dict(zip(regions, ['full', *args.details]))
     root = args.directory / args.stage
     root.mkdir(exist_ok=True, parents=True)
     shots = {}
@@ -108,12 +106,13 @@ def main():
 body{margin:0;background:#abb6c0;color:#101820;font:15px system-ui}
 article{background:radial-gradient(ellipse,#dfe6ea,#95a1ae);padding:2vw;break-inside:avoid}
 h1,h2{margin:0 0 1rem;text-transform:uppercase;letter-spacing:.04em}
-section{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw}
+section{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+article:first-of-type section{grid-template-columns:repeat(6,1fr)}
 article:last-of-type:has(figure:nth-child(2):last-child) section{grid-template-columns:1fr 1fr}figure{margin:0;text-align:center;text-transform:uppercase;font-size:clamp(10px,1vw,18px)}
 img{width:100%;aspect-ratio:2/3;object-fit:contain;display:block;margin-bottom:.6em}
 a{color:inherit;display:inline-block;margin:1em}
 figure a{margin:0;display:block}
-@media screen and (max-width:850px){section{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media screen and (max-width:850px){article:first-of-type section,section{grid-template-columns:repeat(2,1fr);gap:14px}}
 @page{size:landscape;margin:6mm}
 @media print{article{break-before:page;padding:1vw}article:first-of-type{break-before:auto}
 img{height:25vh}article:first-of-type img{height:55vh}}
@@ -124,7 +123,7 @@ img{height:25vh}article:first-of-type img{height:55vh}}
         for key in keys:
             src = shots[key]['file']
             shot = shots[key]
-            label = escape(labels[shot['region']]) + ' ' + shot['view'].replace('54', ' 54°')
+            label = escape(labels[shot['region']]) + ' ' + view_label(shot['view'])
             parts.append(f'<figure><a href="{src}"><img src="{src}" alt="{label}"></a><figcaption>{label}</figcaption></figure>')
         parts.append('</section></article>')
     for link in args.link:

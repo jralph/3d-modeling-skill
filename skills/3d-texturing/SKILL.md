@@ -26,7 +26,7 @@ Start material creation only after grey passes for the entire set. Use the accep
 
 Follow [the sheet guide](../../references/sheets.md).
 
-Only after all grey reviews pass, create and apply materials and textures. Keep all LOD work disabled. Capture all 35 engine views per character state, including the paired A and T panels, and all 33 views per standalone item at full resolution using the grey cameras. Compare every panel to its corresponding approved reference and grey render. Check facial identity and expression, hair definition, skin tones, palette, edge treatment, surface response, seams, ornament, fabric folds and readability at gameplay scale. Reject a colour match that loses the reference's craftsmanship or likeness. Correct and repeat. Return shape defects to grey and rebuild dependent sheets. Reimport and review the textured master before recording a pass.
+Only after all grey reviews pass, create and apply materials and textures. Keep all LOD work disabled. Capture all 55 engine views per character state, including the paired A and T panels, and all 53 views per standalone item at full resolution using the grey cameras. Compare every panel to its corresponding approved reference and grey render. Check facial identity and expression, hair definition, skin tones, palette, edge treatment, surface response, seams, ornament, fabric folds and readability at gameplay scale. Reject a colour match that loses the reference's craftsmanship or likeness. Correct and repeat. Return shape defects to grey and rebuild dependent sheets. Reimport and review the textured master before recording a pass.
 
 ## Spatial evidence
 

@@ -74,12 +74,12 @@ For faces use face_steps in the following order. Apply style while constructing 
 Each array contains review objects shaped like this example. Use the actual subject revision. Keep chronological captures and reasons for rejections in the report. An ordered array checks recorded coverage, not the real time at which an operation ran.
 
 ```json
-{"step":"primary_planes","revision":"r3","verdict":"PASS","blockers":[],"observation":"The orbital rim turns into a broad cheek plane in both obliques.","report":"base/planes-review.md"}
+{"step":"primary_planes","revision":"r3","verdict":"PASS","blockers":[],"observation":"The orbital rim turns into a broad cheek plane in both 54° views.","report":"base/planes-review.md"}
 ```
 
 ## Facial evidence
 
-List the component as face for a modelled face. Face, head or facial tokens automatically trigger the portrait checks. For generic assets with a named face the default is all views. Set face_views in scope.json to map subject IDs to applicable view IDs for unusual names or custom views. Sheet faces always require head-front, head-left54, head-right54, head-left and head-right. Do not tag a helmet alone as a head. For a fully concealed equipped head provide a matched unobstructed inspection of the same component or keep the review blocked. Never invent hidden landmarks.
+List the component as face for a modelled face. Face, head or facial tokens automatically trigger the portrait checks. For generic assets with a named face the default is all views. Set face_views in scope.json to map subject IDs to applicable view IDs for unusual names or custom views. Sheet faces always require head-front, head-left35, head-right35, head-left54, head-right54, head-left72, head-right72, head-left and head-right. Do not tag a helmet alone as a head. For a fully concealed equipped head provide a matched unobstructed inspection of the same component or keep the review blocked. Never invent hidden landmarks.
 
 For each checked grey view use its existing registered comparison folder D. Save D/face.json as below. Name left and right consistently by anatomical side. Add as many suffixed coordinates as needed to trace both lid margins, brow peaks, forehead widths and temple contours. Each pair is [reference, model] in registered top-left pixel coordinates. Use a fixed reference scale per camera such as visible hairline to chin height. Explain scale, uncertainty and pose in the report. Annotate every visible family. Use hidden only with a concrete occlusion reason. Missing features on the model are failures. Never label them as occluded to obtain a pass.
 
