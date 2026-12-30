@@ -7,6 +7,8 @@ description: Build character anatomy, skeletal proportions, hands, feet and defo
 
 Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.
 
+For demanding or reusable humanoids, consider the [optional starting mesh routes](../../references/humanoid-bases.md). Recheck the donor's stance, shoulder height, neck length and deformation against this character. A direct build follows the same anatomical checks.
+
 1. Freeze scale, stance, floor, camera and the character's minimal opaque base garments. Mark crown, chin, sternum, iliac crests, joint centres, palms, heels and toe tips. Compare segment lengths to the actual design.
 2. Pose an internal skeleton. Check the ribcage and pelvis tilt, spinal balance and load through each foot in front, profile and top views. Resolve pose discrepancies before changing limb length.
 3. Build articulated masses. Trace the clavicle into the shoulder cap, upper arm into elbow, forearm rotation into wrist, and thigh into knee, calf and ankle. Place planes where muscle, bone or the reference calls for a directional change. Check sections above and below each joint.

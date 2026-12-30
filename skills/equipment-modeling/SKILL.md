@@ -19,6 +19,8 @@ For sets, keep pieces in their equipped positions. For isolated items remap the 
 
 ## Construction and fit
 
+For moving assemblies, follow the [movement check](../../references/construction.md#movement-after-an-edit). Define pivots and test poses during blockout. Replay the same motions after changing proportions, thickness, attachments or weights.
+
 1. Establish attachment and load paths, scale, pivot, handedness and intended motion. Check ergonomics, grips, sheaths, obstructions and clearance against the reference.
 2. Work from inner layers outwards. Establish seam paths, hems, thickness, lining, closures, fastener placement, strap routing and weight-bearing folds. Build rigid shell planes and flexible transitions deliberately. Preserve gaps between layers.
 3. Review each item alone before fitting it to each required body. Include hidden construction views. Check the assembled outfit with adjacent equipment at rest and across intended movement. A proxy can guide construction but cannot verify a fit.

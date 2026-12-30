@@ -27,3 +27,11 @@ Add portrait with revision, verdict, blockers and views to the reference and gre
 Reference angles also contain config and bundle paths plus registration notes. The front uses plane names containing forehead, orbit, cheek, muzzle, jaw and chin. Use image paths relative to the configuration and evidence paths relative to the project. Grey angles contain depth, normals and planes findings. For haired subjects set portrait.reference_configs to the original configuration paths by view. Save angles, bare_radii, fitted_radii, delta (fitted minus bare extension minus reference extension, rounded to three decimals) and hair_finding per angle. Radii must use the same units as the source.
 
 Grey portrait also contains blockout, sections and surface evidence paths and separate likeness and technical records with revision, reviewer, report path, finding, verdict and blockers. Mark likeness.images_only true only after the blinded read. PASS requires a distinct reviewer and report for each. The gate checks file integrity and recomputes evidence. It cannot establish artistic accuracy or reviewer independence by itself.
+
+## Incremental feature work
+
+Establish a full bare skull and neck from the complete turn before judging likeness. Check front, both 54° views, profiles and back. Record unknown depth instead of inventing a hidden contour. Keep the globes in the working assembly while checking the empty sockets separately. A proxy may support a construction study, never an identity approval.
+
+Choose one anatomical change per repair. Name the failing view, intended visual correction, protected adjacent landmarks and a camera withheld from fitting. Preserve an editable checkpoint. If handing off to a fresh modeller, give them those constraints, the current head and approved views. Keep the blind critic separate from the modeller.
+
+Render the local detail and the whole head again. Check far-eye occlusion after changing the bridge, cheek and philtrum after changing the mouth, and the jaw and temple after adjusting the ear. Compare first against the reference, then against the checkpoint. Revert any regression. If the same failure persists after two ineffective corrections, change the construction method. An attractive isolated patch or a single good camera cannot pass the assembly.

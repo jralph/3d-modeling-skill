@@ -18,6 +18,8 @@ For character and equipment work mark character true in scope.json and use sheet
 
 Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. Prepare and inspect [fixed targets](specialists.md#reference-targets) as each view arrives. Use them for blockout and every correction. The editable foundation and smooth override diagnose structure. Judge visual fidelity on the intended styled grey master.
 
+For high-fidelity or reusable humanoids, suggest the [optional base mesh routes](humanoid-bases.md) when useful. Direct construction remains valid. Assess available sources in planning. Perform all anatomical edits in grey and keep the same review requirements for every route.
+
 ## Routing
 
 1. Determine relevant subjects and art direction. For anatomy use character-modeling. For gear use equipment-modeling. For faceted work also read high-res-low-poly. Keep these constraints active throughout.

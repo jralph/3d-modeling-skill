@@ -9,6 +9,8 @@ Follow the [production contract](../../references/production.md) and [specialist
 
 Keep one facial revision in the character ledger. Start from the approved front, left and right 54° views and profiles. Mark occlusion and expression differences first. Preserve the neutral head without hair for comparison. When reconstructing, keep the previous head as a baseline. Change the construction method if isolated edits keep shifting neighbouring features.
 
+For a demanding likeness or a repeated anatomical failure, suggest [an optional reusable foundation](../../references/humanoid-bases.md). Fit on a complete bald skull with the neck and shoulders present. Render isolated studies from that same revision and verify the nose bridge occludes the far eye appropriately. A detached experiment can guide a repair but cannot establish the integrated likeness.
+
 ## Ordered construction and review
 
 For each step capture the same angles, record the expected changes, inspect a smooth override and the intended planes, check neighbouring landmarks and reject structural regressions before continuing. Introduce primary design planes with each anatomical mass. Reserve final refinement for the last check.

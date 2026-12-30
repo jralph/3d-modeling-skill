@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Thirty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Forty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -28,6 +28,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | --- | --- |
 | [3d-modeling](skills/3d-modeling/SKILL.md) | Coordinate stages, project scope, decisions and delivery |
 | [character-modeling](skills/character-modeling/SKILL.md) | Identity, anatomy, base garments, poses and equipped states |
+| [3d-humanoid-base-mesh](skills/3d-humanoid-base-mesh/SKILL.md) | Suggest, compare or build optional reusable humanoid foundations |
 | [equipment-modeling](skills/equipment-modeling/SKILL.md) | Clothing, armour, weapons, attachments and fit |
 | [high-res-low-poly](skills/high-res-low-poly/SKILL.md) | Shape visual planes across many underlying polygons |
 | [3d-reference-generation](skills/3d-reference-generation/SKILL.md) | Plan cameras, generate or reuse references and check coverage |
@@ -65,6 +66,10 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-anatomical-assembly](skills/3d-anatomical-assembly/SKILL.md) | Build and verify interchangeable heads and bodies, anatomical proportions, neck joins, collar fit and deformation |
 | [3d-procedural-construction](skills/3d-procedural-construction/SKILL.md) | Build reusable parametric anatomy, hair and clothing components with editable guides, surfaces and attachment rules |
 | [3d-geometry-verification](skills/3d-geometry-verification/SKILL.md) | Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility |
+
+## Changes in 3.2
+
+For high-fidelity humanoids, suggest a [reusable starting mesh](references/humanoid-bases.md) where it may help. Direct modelling stays available without any new files or checks. Compare a project mesh, an openly licensed source or a new in-house foundation against the same reference. The suite contains no meshes and downloads nothing.
 
 ## Changes in 3.1
 

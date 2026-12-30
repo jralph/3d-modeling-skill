@@ -13,6 +13,8 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 ## Stage 2 · Grey model
 
+For moving assemblies, follow the [movement check](../../references/construction.md#movement-after-an-edit). Define pivots and test poses during blockout. Replay the same motions after changing proportions, thickness, attachments or weights.
+
 Read the annotated form study first. Preserve straight sections and angular changes justified by the design. Inspect geometric cross-sections and smooth normals separately. Never round a form to hide a grid. Repair spacing or normals if the geometry already matches.
 
 Use all four matte overrides and seven diagnostic modes specified by 3d-visual-review. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.

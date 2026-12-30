@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Humanoid Base Mesh"
+  short_description: "Compare, adapt or build optional humanoid starting meshes"
+  default_prompt: "Use $3d-humanoid-base-mesh to assess whether this character would benefit from a reusable mesh, compare suitable sources and preserve the direct modelling option."

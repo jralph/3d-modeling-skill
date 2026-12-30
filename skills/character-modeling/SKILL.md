@@ -15,6 +15,8 @@ Coordinate reference and capture planning through [the sheet guide](../../refere
 
 Infer style, scale, engine, skeleton, proportions and budgets from project material. Use the workflow's guidance for user involvement. Keep separate directories for each character, outfit, equipment asset, fit and revision. Record stable asset IDs, dependencies, body measurements, handedness, distinctive features, palette, materials and attachment points. Preserve existing approved work.
 
+When higher fidelity, shared rigs or repeated anatomy problems justify it, suggest [an optional humanoid base mesh](../../references/humanoid-bases.md) and use 3d-humanoid-base-mesh for selection. Continue directly for from-scratch work. The unequipped character can be built either way. Preserve the existing character as a control when testing alternatives.
+
 Start each new character with the unequipped base. Use a relaxed neutral turnaround stance, separated fingers, feet planted, hair clear of landmarks and neutral expression. Keep minimal opaque modesty underwear throughout, including rear and low views. Use fitted briefs and appropriate chest coverage. A druid might wear an opaque wrap with overlapping leaves. Check coverage through movement. Keep the layer separate from removable gear. Build and validate this base before fitting items. Retain its own sheets when adding equipped variants.
 
 Generate two additional full-body poses for the base and each clothed state. Check A and T poses from the front at reference, throughout grey and in the final engine captures. Use the [paired pose protocol](../../references/sheets.md#paired-poses). Check clothing and exposed anatomy together.
@@ -53,6 +55,6 @@ Preserve the original portraits. Review a bare head independently before any hai
 
 Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
-Require independent nose, mouth and anatomical ear studies. Route the bare head to 3d-facial-sculpting. Follow the [portrait protocol](../../references/portrait.md).
+Require independent nose, mouth and anatomical ear studies. Route the bare head to 3d-facial-sculpting. Use [one repair at a time](../../references/portrait.md#incremental-feature-work) on the integrated head. Follow the [portrait protocol](../../references/portrait.md).
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.

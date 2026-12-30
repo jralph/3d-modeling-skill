@@ -17,6 +17,7 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | --- | --- |
 | Whole, assembly and feature scale | 3d-hierarchical-modeling, 3d-detail-refinement |
 | Blender geometry | 3d-blender-modeling, 3d-sculpt-refinement, 3d-procedural-construction |
+| Optional high-fidelity humanoid starts, reuse and comparisons | 3d-humanoid-base-mesh |
 | Head and body interchange | 3d-anatomical-assembly |
 | Geometry audit and export | 3d-geometry-verification |
 | Bounded local grey edits after camera lock | 3d-constrained-optimisation |
