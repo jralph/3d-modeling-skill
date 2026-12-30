@@ -9,7 +9,7 @@ Own the modelling, inspection, correction and verification. Preserve the request
 
 ## Character and equipment work
 
-For character bases, turnarounds, fitted gear or equipped characters, load [model-characters](https://github.com/jralph/character-modeling-skill) by installed name or sibling folder when available. Let it direct the base-first sequence, separate ImageGen references, fit variants and matched in-engine sheets. Apply the modelling and review stages below within that sequence. If it is already active, continue the current stage without calling it again. Preserve narrower requests and continue with this workflow if the companion is unavailable.
+For character bases, turnarounds, fitted gear or equipped characters, load [model-characters](https://github.com/jralph/character-modeling-skill) by installed name or sibling folder when available. Let it direct the base-first sequence, separate ImageGen references, fit variants and matched in-engine sheets of the full-resolution grey mesh followed by the textured asset. Review the raw geometry with textures and LOD switching disabled before material work. Apply the modelling and review stages below within that sequence. If it is already active, continue the current stage without calling it again. Preserve narrower requests and continue with this workflow if the companion is unavailable.
 
 ## Decide when to involve the user
 
