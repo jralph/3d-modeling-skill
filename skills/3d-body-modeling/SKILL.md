@@ -5,6 +5,8 @@ description: Build character anatomy, skeletal proportions, hands, feet and defo
 
 # Body modelling
 
+Test the assembled [body in rotation](../../references/rotation.md). Check how the neck, shoulder girdle, pelvis and joints read between the standard views.
+
 Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.
 
 For demanding or reusable humanoids, consider the [optional starting mesh routes](../../references/humanoid-bases.md). Recheck the donor's stance, shoulder height, neck length and deformation against this character. A direct build follows the same anatomical checks.

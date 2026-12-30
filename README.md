@@ -1,8 +1,14 @@
 # 3D modelling skills
 
-Forty-seven agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Forty-eight agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.5
+## What's new in 3.6
+
+[Review a full rotation](references/rotation.md) before comparing a character to its drawings. Define authority per region, test uncertain camera angles with withheld landmarks and inspect 72 frames at 5° intervals in grey and textured review. Give the rotation to a fresh critic first. A second critic checks the original design. Full characters need a head turn and an assembly turn. Keep both exact 54° views and the other sheet requirements.
+
+For existing projects, keep the artwork and revision history. Add the identity record at reference, then the turntable evidence at grey and textured. Validate and seal the affected stages again in order. No artwork is bundled.
+
+## Added in 3.5
 
 [Visual review](references/findings.md) now separates design fidelity, geometric quality and artistic quality. Classify each finding, resolve contradictory drawings against a canonical view and carry genuine material questions into a required textured retest. Geometry and shading defects still block grey. A separate material experiment cannot advance production.
 
@@ -51,6 +57,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-reference-generation](skills/3d-reference-generation/SKILL.md) | Plan cameras, generate or reuse references and check coverage |
 | [3d-form-analysis](skills/3d-form-analysis/SKILL.md) | Annotate planes, curvature, landmarks and uncertain evidence before construction |
 | [3d-geometry](skills/3d-geometry/SKILL.md) | Sculpt, construct, inspect and assemble unreduced masters |
+| [3d-turntable-review](skills/3d-turntable-review/SKILL.md) | Independent rotation, anatomical continuity and camera checks |
 | [3d-visual-review](skills/3d-visual-review/SKILL.md) | Independent critique, heatmaps, surface checks and technical evidence |
 | [3d-texturing](skills/3d-texturing/SKILL.md) | UVs, materials, baking, final appearance and reimport |
 | [3d-optimization](skills/3d-optimization/SKILL.md) | LODs, transition tests and measured runtime budgets |

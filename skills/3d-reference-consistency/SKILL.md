@@ -5,6 +5,8 @@ description: Compare composition across reference views. Use for camera disagree
 
 # Reference consistency
 
+For anatomical work, record [regional authority and camera uncertainty](../../references/rotation.md) before modelling. Check withheld landmarks. A diagnostic angle never changes a required sheet view.
+
 Follow the [production contract](../../references/production.md) and [composition and revision protocol](../../references/composition.md). Stay within the active stage. A scoped experiment provides evidence only.
 
 1. Start with a written hierarchy. Preserve the brief and original design, then name canonical views for distinct questions. A front view can govern spacing while the profile governs projection. Record intentional asymmetry. Never average conflicting identity cues.

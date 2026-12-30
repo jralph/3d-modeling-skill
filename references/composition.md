@@ -1,5 +1,7 @@
 # Composition and revision review
 
+At reference, [assign regional authority](rotation.md) for anatomical subjects. Record how certain each camera is. An estimated camera is diagnostic and cannot silently relabel a required view.
+
 Keep the four [production stages](production.md). Work on the object and its relationships first. A 1:1 design verdict means fidelity to the intended composition at the specified views and distances. Explain minor differences such as a shifted loose strand, a small fold or a change in highlight. Reject a small but conspicuous change to identity, proportion, construction, attachment, expression, negative space or silhouette. Several individually harmless changes may alter the whole. A photographer's crop and a character's pose are different variables.
 
 ## Reference order and authority

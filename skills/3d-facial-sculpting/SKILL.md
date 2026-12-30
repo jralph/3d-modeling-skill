@@ -5,6 +5,8 @@ description: Sculpt a continuous high-resolution head from portrait references. 
 
 # Facial sculpting
 
+Use the [rotation protocol](../../references/rotation.md) for the bald sculpt. Test actual lid clearance, contact and gaze. Keep sculpt fixes local and inspect adjacent angles before accepting a change.
+
 Read the [production contract](../../references/production.md), [head study](../../references/head-study.md) and [portrait protocol](../../references/portrait.md). Coordinate with 3d-facial-modeling and the chosen art direction. Never change stages through a local review.
 
 For a reusable head preserve the native cage, levels, masks and rigid parts. Use [bounded transfer and local reconstruction](../../references/blender-humanoid.md#transfer-and-refine) and check the uncovered neck against the body before adding hair.

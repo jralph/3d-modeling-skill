@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Turntable Review"
+  short_description: "Check anatomy and identity through a full turn"
+  default_prompt: "Use $3d-turntable-review to inspect a full rotation before checking likeness against the original artwork."

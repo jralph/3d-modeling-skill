@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+Review a [full turn of the head and assembled figure](../../references/rotation.md) at grey and textured stages. Preserve the original artwork as identity authority when accepting a more coherent geometric baseline.
+
 Use [separate quality decisions](../../references/findings.md) for the base, hair, clothing, equipment and assembly. Judge the lid opening independently of iris contrast, facial planes independently of blush and cloth volume independently of printed decoration.
 
 At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.

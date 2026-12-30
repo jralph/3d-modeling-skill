@@ -1,5 +1,7 @@
 # Record visual reviews
 
+Apply the [rotation evidence rules](rotation.md) for anatomical subjects. Include identity in reference.json and turntables in grey.json and textured.json. Keep the required stills, poses, heatmaps and matched reviews.
+
 For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
 
 Use one project ledger across all modules. Keep it beside the work. The agent writes these records. No manual sign-off is implied. The checker verifies recorded decisions, coverage and file fingerprints. Only direct visual inspection can establish fidelity.

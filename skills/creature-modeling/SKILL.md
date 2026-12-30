@@ -5,6 +5,8 @@ description: Plan, sculpt, articulate and verify non-human animals, monsters and
 
 # Creature Modelling
 
+Check [anatomy through a full turn](../../references/rotation.md), including the rear, silhouette overlaps and joint attachments. Review the assembled creature and any separately planned facial close-up.
+
 Use [separate quality decisions](../../references/findings.md) for anatomy, shell, features and assembly. Test joint clearances without surface colour. Retest any deferred pattern, contrast or material question on the unreduced textured creature.
 
 Follow the [production contract](../../references/production.md) in the active stage. Request a [fresh blind critic](../../references/review.md#first-visual-verdict) for every review and retest when possible.

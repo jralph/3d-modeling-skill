@@ -5,6 +5,8 @@ description: Independently evaluate references, models, materials and LODs. Use 
 
 # 3D visual review
 
+For [rotation review](../../references/rotation.md), give a fresh critic the anonymous 72-frame sequence alone before another fresh critic sees reference pairs. Preserve both verdicts.
+
 After the blind verdict, [classify each finding](../../references/findings.md) and assess design fidelity, geometric quality and artistic quality independently. Record controls, uncertainty and the smallest test that could change the verdict.
 
 At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.

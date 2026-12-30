@@ -5,6 +5,8 @@ description: Construct skulls, eye sockets, eyelids and facial planes. Use for f
 
 # Facial modelling
 
+Protect the skull, expression and eye pivots. Test eyelid wrap, sockets, cheek planes, jaw and ear attachment in [continuous rotation](../../references/rotation.md). Check the actual skin against each globe before judging a contour.
+
 Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.
 
 Keep one facial revision in the character ledger. Start from the approved front, left and right 54° views and profiles. Mark occlusion and expression differences first. Preserve the neutral head without hair for comparison. When reconstructing, keep the previous head as a baseline. Change the construction method if isolated edits keep shifting neighbouring features.

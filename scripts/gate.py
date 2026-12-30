@@ -503,6 +503,9 @@ def check(root, stage, plan, previous):
                     label + ': every view requires 1:1 review')
             require(row.get('discrepancies') == [], label + ': unresolved design differences')
             hashes.append(digest(root / row['comparisons']))
+        import turntable
+        required = turntable.scopes(plan, subject, faces, subject in states)
+        turntable.check(root, stage, subject, row, views, required, hashes, used)
         import findings
         findings.check(root, stage, subject, row, views, hashes)
         from review import check_blind
@@ -584,7 +587,7 @@ def main():
         require(isinstance(plan.get('shape_fit',[]),list) and
                 set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
         require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')
-        for family in ('moving', 'creatures'):
+        for family in ('moving', 'creatures', 'turntables'):
             require(isinstance(plan.get(family, []), list) and
                     set(plan.get(family, [])) <= set(plan['subjects']), 'Unknown ' + family + ' subject')
         states=poses.states(plan)
