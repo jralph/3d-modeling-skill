@@ -13,6 +13,8 @@ Give each reviewer a bounded question about one revision. Keep the lead modeller
 
 Choose two complementary roles for substantial builds. A useful pairing at blockout is form and construction, then surface and delivery before export. Substitute a relevant role for a CAD or stylised project. For a narrowly scoped review use only the relevant role. Give a disputed issue to a fresh reviewer when an additional view or measurement cannot settle it.
 
+For grey, give fresh reviewers the registered reference and smooth versus faceted form first. Follow with the normal, MatCap, wireframe, heatmaps and mesh evidence. Keep prior opinions hidden. Divide the views across labelled packets to respect file limits. Require every view to be covered, including separate assessments of identity, silhouette curvature and unwanted regularity. See [surface checks](stages.md#mandatory-surface-checks).
+
 ## Dispatch
 
 1. Stage a short UTF-8 brief with a neutral specimen ID, use, units, axes, dimensions with tolerances, key landmarks, constraints, intended departures and current stage. Include only relevant images, measurements and tests. Label angles and states. Hide chronology, revision numbers, effort and reviewer opinions. Leave out the builder's opinions and previous verdicts.
