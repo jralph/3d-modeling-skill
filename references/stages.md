@@ -58,12 +58,23 @@ python3 scripts/compare.py ref.png model.png ref-mask.png model-mask.png points.
 
 Inspect pair.png, overlay.png (50%), silhouette.png (orange missing, cyan excess), measurements.json and heat.png. Black through purple, red and yellow to white means increasing distance to the other silhouette or nearest internal edge. White saturates at 3% of frame height by default. Keep --white fixed across comparisons. The separate finish.png measures mean absolute RGB difference within the shared foreground. Inspect landmarks, folds and thin boundaries even in dark areas. Lighting and edge density can mislead. Trace bright regions back to the native images before diagnosing geometry. Never set a universal pixel cutoff.
 
+## Background checks
+
+In each grey and textured subject record set contrast to a project-relative JSON file. Key it by all ten geometry pass names for grey or by engine for textured. Include every view under each pass. Example of a single entry inside one pass below.
+
+```json
+{"head-front":{"backdrop":"charcoal and ivory","colour":true,"greyscale":true,"coverage":"complete","paired":true,"light":"checks/light.png","dark":"checks/dark.png"}}
+```
+
+For a single sufficient background set paired to false and omit light and dark. For paired checks record the two distinct project-relative captures. Coverage means every edge remains distinguishable in colour and greyscale across the pair. Include inspection previews, masks and findings in evidence. Reviewers check actual contrast. The checker verifies recorded coverage and file integrity. Record reference and LOD contrast observations in their findings logs.
+
 ## Required review records
 
 In both grey and textured subject records add analysis mapping every view ID to its comparison output directory. Keep all inputs inside the project. Measurements store relative input paths and fingerprints. Include the registered inputs, masks, points and native logs in evidence. Provide components keyed exactly as planned, assembly for the whole subject, and fit_checks for every required fitted body. Use the same review object format for each. The revision must match the subject. Sheet subjects require native_engine true and a capture_log path. Record actual engine backend, mesh ID, camera transforms and output paths. For textured only, include reconstruction with independent and fresh_context true after the blind assessment. These fields attest to actual checks. The validator cannot detect a false attestation.
 
 ```json
 {
+  "contrast":"review/contrast.json",
   "analysis":{"front":"review/front"},
   "components":{"cloak":{"revision":"r3","reviewer":"form reviewer","verdict":"PASS","report":"reports/cloak.md"}},
   "assembly":{"revision":"r3","reviewer":"assembly reviewer","verdict":"PASS","report":"reports/assembly.md"},
