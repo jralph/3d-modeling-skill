@@ -4,7 +4,7 @@ from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from gate import anatomy_checks,digest
 from reconstruct import save
-from head_width import compare
+from head_width import compare, opposed
 
 class HeadTest(unittest.TestCase):
     def setUp(self):
@@ -26,6 +26,15 @@ class HeadTest(unittest.TestCase):
         self.assertEqual(r['mean_absolute_width_px'],0)
         with self.assertRaisesRegex(ValueError,'Missing contour'):
             compare(self.d/'a.png',self.d/'c.png',0,9,1,4)
+
+    def test_opposed_bound(self):
+        test = opposed(self.report)
+        self.assertEqual(test['minimum_pair_mean_error_px'], 1)
+        self.assertEqual(test['incompatible_rows'], [])
+        exact = opposed(dict(self.report, tolerance=0))
+        self.assertEqual(exact['incompatible_rows'], list(range(1, 9)))
+        shifted, _ = compare(self.d/'a.png', self.d/'c.png', 1, 9, 0, 4)
+        self.assertEqual(opposed(shifted)['minimum_pair_mean_error_px'], 0)
 
     def test_review(self):
         d=self.d

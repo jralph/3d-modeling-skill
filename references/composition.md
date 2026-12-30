@@ -101,3 +101,17 @@ In event.json use the exact stage, subject and revision. Evidence resolves from 
 ```
 
 Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey review. Keep composition locked through fitting. Separate skull, hair and assembly findings. Reject regressions even when average landmark error falls.
+
+## Opposite views
+
+Before fitting, compare front with back and left profile with right profile where available. An orthographic camera rotated exactly 180° about the same vertical axis, at zero elevation and zero roll, with scale, pose, included components and crop fixed, sees the same outer width on each horizontal row. This holds for asymmetric meshes. Occlusion, painted outlines or uncertain segmentation still require inspection. Left and right 54° cameras are **not** opposite.
+
+Use registered, isolated black and white PNG masks in the same frame. Run the following for each relevant pair, with the row interval, tolerance and heat scale chosen in the project. The first row is included and the last excluded.
+
+~~~sh
+python3 scripts/head_width.py left.png right.png pair-check --top 88 --bottom 557 --tolerance 8 --scale 24 --opposed
+~~~
+
+Read the width column and the pair summary. The heat image also includes translation and asymmetric side differences. For widths A and B and one fixed orthographic width W, the two absolute errors sum to at least |A−B|. Their minimum possible average is |A−B| / 2. A difference above twice the tolerance means that no single row width meets both bands. This bound tests a proposed shared projection. It cannot calibrate unknown art or prove an anatomy error.
+
+Inspect the cause before sculpting. Keep the originals. Correct a registration error once using independent anchors and record the transform. When the art genuinely differs, name a primary source per feature and retain secondary views with limitations. Keep raw errors visible. Never subtract the bound from scores, adjust a camera to favour a candidate, or excuse an incorrect feature. Verify the same test on opposite renders to detect pipeline drift.

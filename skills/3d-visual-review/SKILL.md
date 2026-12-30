@@ -21,6 +21,8 @@ Before reduction, a fresh independent reviewer must see the original references 
 
 ## Review techniques
 
+When a cheek, shell or other plane shows a staircase, inspect the same region on the smooth surface, geometric normals and shading normals. Compare adjacent face normals with split loop normals along the same edge. A large shading jump on a continuous surface can be a misplaced shading boundary. Correct its support or normal interpolation and retest at full size, including a grazing view. A defect that remains in the smooth mesh needs a geometry or camera check.
+
 Apply the mandatory review loop in the production contract to each stage. Use small, rerunnable changes and save recoverable revisions.
 
 1. Measure bounds and relevant counts or solid properties on evaluated geometry. Capture matched front, side, three-quarter and any revealing top, rear, underside, section, wireframe or posed views. Use [the Blender helper](../../references/targets.md#blender-inspection) when useful. Keep a consistent field of view and scale. Use orthographic views for proportion and match perspective for photographic comparisons.
