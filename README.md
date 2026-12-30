@@ -10,7 +10,7 @@ Put this repository in the skills directory used by your agent, in a folder name
 git clone https://github.com/jralph/3d-modeling-skill.git .agents/skills/design-3d-models
 ```
 
-You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `references` and `scripts` directories. The modelling tool runs in your own environment. Neither helper is required for the core workflow.
+You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `references` and `scripts` directories. The modelling tool runs in your own environment. The [review ledger](references/stages.md) tracks stage order and evidence.
 
 ### Example requests
 
@@ -24,7 +24,7 @@ You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `
 
 The agent starts with the existing project. If its style and purpose settle a decision, work continues automatically. When you want to participate, the agent offers a small number of meaningful alternatives. If a missing measurement would change the fit, it asks about that measurement and continues independent work.
 
-The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Detailed builds normally receive at least three passes. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
+The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → grey model → textured model → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
 
 | Reviewer | Evidence | Typical finding |
 | --- | --- | --- |
