@@ -53,10 +53,13 @@ def check(root,row,views,keys,stage,hashes,library):
                 got=envelope(e['bare_radii'],e['fitted_radii'])
                 need(len(got)==len(ref_ext) and e['delta']==[round(a-b,3) for a,b in zip(got,ref_ext)],
                      'Stale projected hair comparison')
-        boxes=set()
         for feature in ('nose','mouth','left_ear','right_ear'):
             item=e[feature]
             if item.get('occluded'):
+                required_side = feature.replace('_ear','')
+                if feature.endswith('_ear'):
+                    need(k not in ('head-'+required_side,'head-'+required_side+'54'),
+                         'Use the bare angle to recover the near ear')
                 need(item['occluded'].strip() and (k!=library['front'] or feature.endswith('_ear')),
                      'Unexplained feature omission')
                 continue
@@ -64,10 +67,8 @@ def check(root,row,views,keys,stage,hashes,library):
             source=root/views[k]
             if item.get('bare'):
                 source=root/(library['views'][k]['bare'] if ref else row['head_review']['views'][k]['bare']['image'])
-            ident=(str(source),tuple(item['box']))
-            need(ident not in boxes,'Identical crops for different features')
-            boxes.add(ident)
-            hashes.append(check_crop(root,source,item))
+            from detail import feature as study_image
+            study_image(root,source,item,hashes,row['revision'],ref)
     need(len(seen)==4,'Need both ears, nose and mouth')
     if ref:
         return

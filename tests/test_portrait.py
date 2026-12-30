@@ -5,6 +5,7 @@ from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from portrait_targets import run,fields,envelope,save
 from portrait_review import check,check_crop
+from test_detail import study
 
 
 class Portrait(unittest.TestCase):
@@ -23,7 +24,7 @@ class Portrait(unittest.TestCase):
             x=i*3
             with Image.open(d/'front.png') as im:
                 im.crop((x,0,x+3,5)).save(d/(name+'.png'))
-            self.entry[name]=dict(box=[x,0,3,5],image=name+'.png')
+            self.entry[name]=study(d,'front.png',name+'Native')
         self.row=dict(revision='r',portrait=dict(revision='r',verdict='PASS',blockers=[],views={'front':self.entry}))
         self.lib=dict(front='front',state='haired')
         run(d/'prior.json',d/'target')
@@ -48,11 +49,15 @@ class Portrait(unittest.TestCase):
             self.review()
 
     def test_swapped_ear(self):
-        self.entry['left_ear']['image']='right_ear.png'
         with self.assertRaisesRegex(ValueError,'differs'):
+            check_crop(self.d,self.d/'front.png',dict(image='right_ear.png',box=[6,0,3,5]))
+        self.entry['left_ear']['image']='right_ear.png'
+        with self.assertRaisesRegex(ValueError,'native'):
             self.review()
 
     def test_independent(self):
+        for k in ['nose','mouth','left_ear','right_ear']:
+            self.entry[k]=study(self.d,'front.png',k+'Render',True)
         p=self.row['portrait']
         p.update(blockout='front.png',sections='nose.png',surface='mouth.png',reference_configs=dict(front='prior.json'))
         self.entry.update(depth='profile',planes='cheek',normals='orbit',angles=[0,30,60],

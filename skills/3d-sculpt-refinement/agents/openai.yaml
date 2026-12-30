@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Sculpt Refinement"
+  short_description: "Sculpt Refinement for editable 3D assets"
+  default_prompt: "Use $3d-sculpt-refinement to review this model and carry out the relevant construction checks."

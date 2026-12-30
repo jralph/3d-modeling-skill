@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Hierarchical Modelling"
+  short_description: "Hierarchical Modelling for editable 3D assets"
+  default_prompt: "Use $3d-hierarchical-modeling to review this model and carry out the relevant construction checks."

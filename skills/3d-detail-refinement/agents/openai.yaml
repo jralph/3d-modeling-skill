@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Detail Refinement"
+  short_description: "Detail Refinement for editable 3D assets"
+  default_prompt: "Use $3d-detail-refinement to review this model and carry out the relevant construction checks."

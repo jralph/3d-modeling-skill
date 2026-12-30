@@ -72,3 +72,5 @@ Review the bare head, eye contact and per-row width errors separately before fit
 Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
 Obtain a separate images-only likeness verdict before revealing technical scores. Follow the [portrait protocol](../../references/portrait.md).
+
+Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.

@@ -44,3 +44,7 @@ Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey r
 For facial work apply the [head study protocol](head-study.md) at both reference and grey review. Lock reference evidence before modelling. Require a bare head verdict before fitting hair.
 
 Apply the [portrait protocol](portrait.md) to facial subjects from reference capture through grey review.
+
+## Construction within each stage
+
+Apply [construction and evidence](construction.md) to reference generation, hierarchical construction, Blender editing, detail inspection and assembly. For full characters split the head and body from a common master neck. Do not advance a stage from an isolated trial. Reject incomplete native studies and uncovered seam failures. Check revision-specific evidence through reimport and every permitted LOD pairing.

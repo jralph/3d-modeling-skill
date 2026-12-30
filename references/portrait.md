@@ -4,7 +4,7 @@ Extend the [head study](head-study.md). Keep the original full portraits, bare s
 
 ## Reference work before geometry
 
-Use the same unmodified originals as eye review. Make lossless nose and mouth crops for the front, each 54° angle and each profile. Include bridge, tip, wings and base, and both mouth corners, philtrum and chin break where visible. Capture both ears independently. Identify anatomical left and right on the subject. Use the bare source when covered. Include both profile and oblique attachment views, lobe and upper helix. Inspect the back for insertion. Record each occlusion. Never mirror an ear. Generate only missing evidence, bind to the original identity and mark inferred shapes.
+Use the same unmodified originals as eye review. Generate fresh native nose and mouth studies for the front, each 54° angle and each profile. Include bridge, tip, wings and base, and both mouth corners, philtrum and chin break where visible. Capture both ears independently. Identify anatomical left and right on the subject. Use the bare source when covered. Include both profile and oblique attachment views, lobe and upper helix. Inspect the back for insertion. Record each occlusion. Never mirror an ear. Generate only missing evidence, bind to the original identity and mark inferred shapes.
 
 Draw named plane polygons over the visible forehead, orbital bowls, nasal bridge, malar turn, muzzle, jaw and chin. Anchor relative depths using matched landmarks in calibrated views or silhouette and section constraints. Inconsistencies require a confidence note and owner view. Colour boundaries and painted highlights alone are weak shape cues. Never transfer inferred normal noise directly to mesh displacement.
 
@@ -22,7 +22,7 @@ Use a fresh reviewer where available. Initially show only the original and curre
 
 ## Required ledger
 
-Add portrait with revision, verdict, blockers and views to the reference and grey subject rows. Use face view keys and include head-back for sheets. Every angle contains nose, mouth, left_ear and right_ear. Each holds image and box [x,y,width,height] as in eye review, with optional bare set true for bare source crops, or occluded with an explicit reason. Supply both ears somewhere in the set. On the front both nose and mouth are mandatory.
+Add portrait with revision, verdict, blockers and views to the reference and grey subject rows. Use face view keys and include head-back for sheets. Every angle contains nose, mouth, left_ear and right_ear. Each holds a [native generation or direct camera record](construction.md#ledger-update) with optional bare set true for the bare anchor, or occluded with an explicit reason. Supply both ears somewhere in the set. On the front both nose and mouth are mandatory.
 
 Reference angles also contain config and bundle paths plus registration notes. The front uses plane names containing forehead, orbit, cheek, muzzle, jaw and chin. Use image paths relative to the configuration and evidence paths relative to the project. Grey angles contain depth, normals and planes findings. For haired subjects set portrait.reference_configs to the original configuration paths by view. Save angles, bare_radii, fitted_radii, delta (fitted minus bare extension minus reference extension, rounded to three decimals) and hair_finding per angle. Radii must use the same units as the source.
 

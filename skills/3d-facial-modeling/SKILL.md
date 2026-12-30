@@ -39,4 +39,6 @@ Construct complete globes first. Wrap lid margins over each globe and inspect ca
 
 Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
-Use 3d-facial-sculpting to build a connected face and examine each feature crop in context. Follow the [portrait protocol](../../references/portrait.md).
+Use 3d-facial-sculpting to build a connected face and check every dedicated close-up in context. Follow the [portrait protocol](../../references/portrait.md).
+
+Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.

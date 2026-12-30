@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Blender Modelling"
+  short_description: "Blender Modelling for editable 3D assets"
+  default_prompt: "Use $3d-blender-modeling to review this model and carry out the relevant construction checks."

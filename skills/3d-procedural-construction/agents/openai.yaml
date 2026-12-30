@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Procedural Construction"
+  short_description: "Procedural Construction for editable 3D assets"
+  default_prompt: "Use $3d-procedural-construction to review this model and carry out the relevant construction checks."

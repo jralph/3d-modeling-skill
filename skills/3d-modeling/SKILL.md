@@ -13,6 +13,10 @@ Start by identifying the requested deliverable, active stage and existing eviden
 
 | Work | Load when relevant |
 | --- | --- |
+| Whole, assembly and feature scale | 3d-hierarchical-modeling, 3d-detail-refinement |
+| Blender geometry | 3d-blender-modeling, 3d-sculpt-refinement, 3d-procedural-construction |
+| Head and body interchange | 3d-anatomical-assembly |
+| Geometry audit and export | 3d-geometry-verification |
 | Bounded local grey edits after camera lock | 3d-constrained-optimisation |
 | All reference sets, including reused views | 3d-form-analysis |
 | Camera and target assessment | 3d-reference-reconstruction |

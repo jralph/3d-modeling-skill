@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Geometry Verification"
+  short_description: "Geometry Verification for editable 3D assets"
+  default_prompt: "Use $3d-geometry-verification to review this model and carry out the relevant construction checks."

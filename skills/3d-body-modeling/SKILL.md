@@ -16,3 +16,5 @@ Follow the [production contract](../../references/production.md) and [specialist
 Reject cylindrical sections, copied joint bands or distorted proportions unsupported by the reference. Retest both the uncluttered base and each affected garment fit. Return named joint and attachment positions, scale, body revision and failed views to character-modeling.
 
 For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.
+
+Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.

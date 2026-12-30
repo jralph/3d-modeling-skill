@@ -239,7 +239,7 @@ def volumetric(root,subject,row,hashes):
 
 
 def eye_checks(root,plan,subject,row,views,hashes,stage):
-    """Verify exact crops and separate orbital evidence for visible angles."""
+    """Verify standalone eye studies and isolated assemblies across visible angles."""
     from PIL import Image
     keys=face_views(plan,subject,views)
     if not keys:
@@ -259,14 +259,8 @@ def eye_checks(root,plan,subject,row,views,hashes,stage):
             size=im.size
             for name in (('pair','image_left','image_right') if k==front else ('visible',)):
                 item=e[name]
-                x,y,w,h=item['box']
-                require(all(type(n)==int for n in (x,y,w,h)) and w>0 and h>0 and
-                        0<=x<=im.width-w and 0<=y<=im.height-h,'Invalid eye box')
-                path=root/item['image']
-                with Image.open(path) as crop:
-                    require(crop.size==(w,h) and crop.convert('RGB').tobytes()==
-                            im.convert('RGB').crop((x,y,x+w,y+h)).tobytes(),'Eye crop does not match source')
-                hashes.append(digest(path))
+                from detail import feature
+                feature(root,root/src,item,hashes,row['revision'],reference)
         if not reference:
             shot=row['head_review']['views'][k]['bare']
             with Image.open(root/e['isolated']) as iso:
@@ -455,9 +449,19 @@ def check(root, stage, plan, previous):
             require(views and set(row['views']) == set(views), label + ': incomplete views')
             views = row['views']
         require(isinstance(views, dict) and views, label + ': missing view list')
+        import detail as evidence_detail
+        faces=face_views(plan,subject,views) if stage!='lod' else face_views(plan,subject,
+              VIEWS if plan['subjects'][subject]=='sheet' else plan['subjects'][subject])
+        sheet=plan['subjects'][subject]=='sheet'
+        evidence_detail.modular(root,plan,subject,row,stage,hashes,faces)
+        if stage=='grey' and (sheet or faces or plan.get('construction_audit')):
+            evidence_detail.construction(root,row,hashes)
         if stage in ("reference","grey"):
+            captures=[]
+            if stage=='reference':
+                evidence_detail.library(root,row,views,captures,sheet,faces)
             anatomy_checks(root,plan,subject,row,views,hashes,stage)
-            eye_checks(root,plan,subject,row,views,hashes,stage)
+            eye_checks(root,plan,subject,row,views,captures,stage)
             detail=face_views(plan,subject,views)
             if detail:
                 from portrait_review import check as portrait_check
@@ -467,7 +471,8 @@ def check(root, stage, plan, previous):
                 if stage=='grey' and source['head_library']['state']=='haired':
                     require(row['portrait']['reference_configs']=={k:source['portrait']['views'][k]['config'] for k in detail},
                             'Changed hair target configuration')
-                portrait_check(root,row,views,detail,stage,hashes,source['head_library'])
+                portrait_check(root,row,views,detail,stage,captures,source['head_library'])
+            hashes.extend(captures)
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
             reconstruction(root,subject,row,views,hashes)

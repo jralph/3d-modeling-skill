@@ -1,0 +1,16 @@
+---
+name: 3d-geometry-verification
+description: Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility.
+---
+
+# Geometry Verification
+
+Use the [production contract](../../references/production.md) and [construction guide](../../references/construction.md). Preserve the current stage and scope.
+
+Use scripts/blender_detail.py on named feature groups and the complete visible scene. Inspect source and evaluated edge distributions, coverage, modifier state, shape keys and bidirectional sampled distance. A count increase alone proves no improvement. Verify that the object and the measured region correspond to the rendered revision.
+
+Render flat, smooth without custom normals and intended style in the same projection. Inspect true geometric and shading normals separately, curvature, ambient occlusion, depth, wireframe, silhouette and moving light. Save linear float EXR evidence. Compare straight-line heatmaps against the frozen reference. Distinguish painted strokes, real creases, silhouette changes and renderer artefacts.
+
+Check thickness, non-manifold edges, folds and deformation. Export a disposable copy and reimport into a clean scene. Compare scale, transforms, topology, sections and joins. Inspect the same poses in engine. Run scripts/neck.py on each modular interface. Record a specific verdict and remaining mismatches for both visual and technical review.
+
+Return the revision, evidence paths, findings, verdict, dependencies and next correction to the coordinator.

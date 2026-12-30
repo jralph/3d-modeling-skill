@@ -45,4 +45,6 @@ Derive individual bare and isolated hair references for every approved portrait 
 
 Include source-matched standalone eye studies, the front pair and individual eyes, both obliques and profiles. At grey review require isolated globe and lid renders and bilateral section evidence as described in the head study protocol.
 
-Extract nose, mouth and both ears independently across angles, using approved art before generating missing views. Follow the [portrait protocol](../../references/portrait.md).
+Generate separate native studies of the nose, mouth and both ears at every visible angle. Retain approved artwork for identity. Follow the [portrait protocol](../../references/portrait.md).
+
+Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.

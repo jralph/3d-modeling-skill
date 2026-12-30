@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Anatomical Assembly"
+  short_description: "Anatomical Assembly for editable 3D assets"
+  default_prompt: "Use $3d-anatomical-assembly to review this model and carry out the relevant construction checks."

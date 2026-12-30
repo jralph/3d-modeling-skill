@@ -15,9 +15,13 @@ Create scope.json in the project root. List every subject before starting. For a
   "subjects": {"base":"sheet", "equipped":"sheet", "kit/male":"sheet", "kit/female":"sheet"},
   "character": true,
   "components": {
-    "base":["face","hair","body","hands","feet","wrap"],
-    "equipped":["face","hair","body","hands","feet","cloak","staff"],
+    "base":["head","face","hair","body","hands","feet","wrap"],
+    "equipped":["head","face","hair","body","hands","feet","cloak","staff"],
     "kit/male":["cloak","staff"], "kit/female":["cloak","staff"]
+  },
+  "neck": {
+    "base":{"head":"head","body":"body","interface":"human-v1","lods":["L1-L1"]},
+    "equipped":{"head":"head","body":"body","interface":"human-v1","lods":["L1-L1"]}
   },
   "unfitted":{"base":"Body without removable equipment"},
   "fits":{"base":[], "kit/male":["male"],"kit/female":["female"],"equipped":["female"]},
@@ -29,6 +33,8 @@ Create scope.json in the project root. List every subject before starting. For a
   }
 }
 ```
+
+Add the [native detail, construction and neck records](construction.md#ledger-update). Give each swappable pairing its own test. List only LOD pair IDs during planning. Create the reduced geometry after the textured gate.
 
 ## Before each stage
 

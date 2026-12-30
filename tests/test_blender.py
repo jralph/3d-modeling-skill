@@ -21,6 +21,19 @@ bpy.ops.mesh.primitive_plane_add(size=2, location=(2, 3, 1))
 
 @unittest.skipUnless(BLENDER, "Blender is optional")
 class InspectionTest(unittest.TestCase):
+    def test_seam_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)/'rig'
+            result = subprocess.run([BLENDER,'-b','-t','2','--factory-startup','--disable-autoexec',
+                 '--python-exit-code','1','-P',str(ROOT/'scripts'/'neck_fixture.py'),'--',str(dest)],
+                cwd=tmp,text=True,capture_output=True,timeout=120)
+            self.assertEqual(result.returncode,0,result.stdout[-1000:] + result.stderr[-1000:])
+            summary=json.loads((dest/'results.json').read_text())
+            self.assertIn('xyz_mm mismatch',summary.pop('deliberate_gap_rejected'))
+            self.assertEqual(len(summary),6)
+            for pose in summary.values():
+                self.assertLessEqual(pose['reimport']['xyz_mm'],.01)
+
     def test_evaluated_mesh_and_views(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "check"

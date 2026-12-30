@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Thirty-two agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Thirty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -58,6 +58,17 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-regression-review](skills/3d-regression-review/SKILL.md) | Protect accepted regions across revisions |
 | [3d-modelling-history](skills/3d-modelling-history/SKILL.md) | Record attempts, evidence and lessons across revisions |
 | [3d-constrained-optimisation](skills/3d-constrained-optimisation/SKILL.md) | Fit bounded full-resolution geometry and check withheld views |
+| [3d-hierarchical-modeling](skills/3d-hierarchical-modeling/SKILL.md) | Plan and test a model at whole-object, assembly and feature scales |
+| [3d-detail-refinement](skills/3d-detail-refinement/SKILL.md) | Resolve under-sampled features with native close-ups, local physical density and repeatable magnification tests |
+| [3d-blender-modeling](skills/3d-blender-modeling/SKILL.md) | Choose and verify editable Blender construction using sculpt layers, curves, shape keys, modifiers and measured evaluation |
+| [3d-sculpt-refinement](skills/3d-sculpt-refinement/SKILL.md) | Select, mask, evaluate and roll back local sculpt filters for curved tissue and designed planar surfaces |
+| [3d-anatomical-assembly](skills/3d-anatomical-assembly/SKILL.md) | Build and verify interchangeable heads and bodies, anatomical proportions, neck joins, collar fit and deformation |
+| [3d-procedural-construction](skills/3d-procedural-construction/SKILL.md) | Build reusable parametric anatomy, hair and clothing components with editable guides, surfaces and attachment rules |
+| [3d-geometry-verification](skills/3d-geometry-verification/SKILL.md) | Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility |
+
+## Migration to 3.0
+
+Install into a clean directory. Keep approved artwork and previous ledgers as history. Earlier crop-only ledgers need new independent panel records and camera evidence. Full characters require a shared head and body interface. See the [construction guide](references/construction.md) for formats, Blender commands and the preflight checks.
 
 ## Example requests
 
