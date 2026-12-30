@@ -4,6 +4,8 @@ Use this optional comparison when the chin recedes, the throat looks square or t
 
 ## Separate the causes
 
+If the corner changes as the light moves, [separate cheek geometry from lighting](plane-study.md) before sharpening the edge.
+
 1. Start with [posture](posture.md) and [cranial proportions](cranial-study.md). Use a neutral expression and an unobstructed bald head. Keep crown, chin base, nose, eyes and shoulders stationary. Lock the camera, scale, illumination and pose. Keep the source and a zero setting for every change.
 2. Separate the **visible silhouette under the chin** from the **shaded jaw plane**. First test the rise towards the throat without moving the chin pad. Then test definition near the jaw angle. Inspect the underside and both turns for a hollow, a rigid diagonal ridge or a shadow continuing into the chin.
 3. Check how the jaw meets the throat. A correct rise can still end in a sharp corner. Inspect a centre section in millimetres and compare its change of tangent over the same interval. A wider transition can help if the drawings support one. Keep bone landmarks and the lower neck fixed. Avoid imposing either straightness or curvature.

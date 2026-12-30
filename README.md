@@ -4,6 +4,8 @@ Fifty agent skills share one production workflow. Start with [3d-modeling](skill
 
 ## What's new in 3.9
 
+Version 3.9.3 adds an optional [cheek and jaw lighting study](references/plane-study.md). Compare opposite lights and raw normals on the same surface before reshaping the face.
+
 Version 3.9.2 adds an optional [jaw, chin and ear comparison](references/lower-face.md). Check the underside of the chin separately from the shaded jawline, then measure how much ear placement changes the apparent rear depth.
 
 Version 3.9.1 adds an optional [cranial comparison](references/cranial-study.md). Isolate forehead slope, rear depth and eye height at fixed posture. Check the two profiles, intermediate turns and camera sensitivity before combining corrections.
