@@ -24,7 +24,7 @@ For grey, give fresh reviewers the registered reference and smooth versus facete
 
 ## Reusable prompt and CLI runner
 
-Run `scripts/review.py` with Python 3.9+ from the skill directory. Default mode prints a brief and a mapping of neutral names to local paths. For a native subagent, pass the resulting prompt and the mapped evidence directly, replacing the neutral names with the accessible paths or attaching the files. No CLI starts without `--send`.
+Run `scripts/review.py` with Python 3.9+ from the tool root. Default mode prints a brief and a mapping of neutral names to local paths. For a native subagent, pass the resulting prompt and the mapped evidence directly, replacing the neutral names with the accessible paths or attaching the files. No CLI starts without `--send`.
 
 ```sh
 python3 scripts/review.py --role form --brief brief.txt \

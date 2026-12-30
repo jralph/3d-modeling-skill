@@ -1,70 +1,70 @@
-# 3D Modelling and Design
+# 3D modelling skills
 
-An agent skill for taking a brief, drawing or existing model through construction, visual review and verified delivery. Use it with Blender, CAD or another modelling tool your agent can operate. It covers game assets, characters, product renders, assemblies, 3D printing and CNC work.
+Nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## Get started
+## Install
 
-Put this repository in the skills directory used by your agent, in a folder named `design-3d-models`. For example, for a project using `.agents/skills` run this from the project root.
-
-```sh
-git clone https://github.com/jralph/3d-modeling-skill.git .agents/skills/design-3d-models
-```
-
-You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `references` and `scripts` directories. The modelling tool runs in your own environment. The [review ledger](references/stages.md) tracks stage order and evidence.
-
-### Example requests
-
-> Use $design-3d-models to make a side table for our reading room scene. Match the existing furniture and keep it under 600 triangles. Deliver an editable model and a GLB.
-
-> Design a printable charging cradle around the base in my drawing. Show me a rounded and an angular silhouette so I can choose. Handle the rest.
-
-> Review this character at gameplay distance. Compare the silhouette with my concept and check the shoulders at full reach. Report the highest-impact fixes without editing the file.
-
-## How the agent works
-
-The agent starts with the existing project. If its style and purpose settle a decision, work continues automatically. When you want to participate, the agent offers a small number of meaningful alternatives. If a missing measurement would change the fit, it asks about that measurement and continues independent work.
-
-The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → eleven geometry passes → 1:1 textured master → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
-
-| Reviewer | Evidence | Typical finding |
-| --- | --- | --- |
-| Form | Matched reference and model views | An apparent width change comes from camera perspective |
-| Construction | Sections, joint poses and measurements | A lid collides with the rim at half travel |
-| Surface | Clay and finished renders | A highlight reveals a ripple in the underlying surface |
-| Delivery | Geometry reports and re-import tests | An exported mesh exceeds its vertex budget after UV splits |
-
-One modeller makes changes. Independent reviewers work from the same revision without seeing each other's conclusions. The modeller verifies each finding before acting on it and repeats the affected checks afterwards.
-
-## Optional tools
-
-- [Blender inspection](references/targets.md#blender-inspection) measures evaluated geometry, reports common topology issues and renders four clay views with reusable framing. It runs in a separate background process. Viewport statistics can differ from final exports.
-- [Review runner](references/review.md) prepares native subagent prompts or invokes an authorised installation of Claude Code or Antigravity CLI. Python 3.9+ with the standard library is sufficient. Without independent reviewers the agent performs separate self-checks.
-- External reviews require a configured CLI and the explicit `--send` flag. They may transmit the selected evidence to that provider and consume credits. Use an isolated, trusted runtime and only share material you are authorised to send. CLI settings and available models vary by installation.
-
-Preview a review request locally from the skill root.
+Clone the source outside your agent's discovery directory. Use Python 3.9 or later. Run the following from your project root, replacing the destination if your agent uses a different skills directory.
 
 ```sh
-python3 scripts/review.py --role form --brief brief.txt --view front.png --view top.png
+git clone https://github.com/jralph/3d-modeling-skill.git
+python3 -m pip install -r 3d-modeling-skill/requirements.txt
+python3 3d-modeling-skill/install.py --dest .agents/skills
 ```
 
-## Tests
+Alternatively, install only the entry points you want. For example, to review a Soulbound model in a fresh project, run this instead of the last command.
+
+```sh
+python3 3d-modeling-skill/install.py --dest .agents/skills 3d-visual-review high-res-low-poly
+```
+
+Each installed directory is portable. The installer includes the shared tools, policies and companion guidance as supporting files. Only the selected entry points are registered. An agent can consult other guidance on demand without activating nine skills. For a folder-based importer, upload a generated directory. Copying a bare source subdirectory omits its shared dependencies.
+
+The installer refuses to overwrite a directory. For upgrades build into a fresh destination, compare revisions and retain any local customisations. Keep one source revision across a project. Edit the source repository and regenerate the bundles.
+
+## Choose an entry point
+
+| Skill | Responsibility |
+| --- | --- |
+| [3d-modeling](skills/3d-modeling/SKILL.md) | Coordinate stages, project scope, decisions and delivery |
+| [character-modeling](skills/character-modeling/SKILL.md) | Identity, anatomy, base garments, poses and equipped states |
+| [equipment-modeling](skills/equipment-modeling/SKILL.md) | Clothing, armour, weapons, attachments and fit |
+| [high-res-low-poly](skills/high-res-low-poly/SKILL.md) | Shape visual planes across many underlying polygons |
+| [3d-reference-generation](skills/3d-reference-generation/SKILL.md) | Plan cameras, generate or reuse references and check coverage |
+| [3d-geometry](skills/3d-geometry/SKILL.md) | Sculpt, construct, inspect and assemble unreduced masters |
+| [3d-visual-review](skills/3d-visual-review/SKILL.md) | Independent critique, heatmaps, surface checks and technical evidence |
+| [3d-texturing](skills/3d-texturing/SKILL.md) | UVs, materials, baking, final appearance and reimport |
+| [3d-optimization](skills/3d-optimization/SKILL.md) | LODs, transition tests and measured runtime budgets |
+
+## Example requests
+
+> Use $3d-modeling to build a Soulbound druid using $high-res-low-poly. Preserve the approved reference images. Start with the base and stop at grey review if any required evidence is missing.
+
+> Use $equipment-modeling to develop a cloak for both body types. Check the worn fit and produce separate empty equipment sheets.
+
+> Use $3d-visual-review to inspect the forehead on the current model. Compare smooth and faceted views, identify repeating normal changes and report the next correction without editing the model.
+
+## Production rules
+
+The [coordinator's contract](references/production.md) controls one ledger across all subjects. Each stage requires visual comparison and correction before progression.
+
+1. Freeze the **full reference library**. Reuse approved material where available. Report missing views.
+2. Review the **untextured master**. Verify anatomy, smooth form, component fit, intentional facets, diagnostics and assembly. For the high-resolution low-poly style run the [facet check](references/stages.md#facet-comparison). Preserve the dense master during any disposable styling experiment.
+3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
+4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
+
+For each character state or standalone equipment fit the [sheet requirements](references/sheets.md) retain 33 views, 54° obliques, eleven geometry passes and 429 images across thirteen sheets. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 thermal maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
+
+## Migration and maintenance
+
+The previous root entry point design-3d-models is now 3d-modeling. The former model-characters workflow is divided between character-modeling, equipment-modeling and the shared production modules. Replace old invocation names when migrating. Keep approved source assets intact. Verify earlier evidence against the current [review ledger](references/stages.md) before reusing it. A missing or stale record blocks advancement.
+
+The source of truth lives in skills/, references/ and scripts/. Run commands in the ledger from this repository root or a generated skill folder. [Blender inspection](references/targets.md#blender-inspection) requires Blender. The [review runner](references/review.md) can use native subagents or configured Claude Code and agy sessions. External calls require --send, may incur costs and may transmit selected evidence. Use only authorised providers and data.
+
+Run the offline tests from the repository root.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 ```
 
-The offline tests exercise the CLI adapters with simulated provider responses. If Blender is on your path, the integration test measures a bevelled mesh and an open surface and produces four temporary renders. No provider account is needed for these tests.
-
-## Before LODs
-
-Review every component before dependent work and the whole assembly before texturing and again before reduction. Compare grey, red, blue and green views alongside MatCap, normals, ambient occlusion, wireframe, depth and component IDs. The [comparison tool](scripts/compare.py) uses Pillow, NumPy and SciPy to measure registered views and generate thermal maps. Brighter regions flag larger differences for inspection. See the [review ledger](references/stages.md) for inputs and evidence. Existing reviews need new evidence and fresh approval records.
-
-Aim for 1:1 design fidelity. Document harmless variation and correct conspicuous errors even in small regions. Change method after two ineffective attempts. A fresh independent reviewer must judge the complete textured master against the originals before reduction. A low-poly aesthetic alone sets no triangle budget.
-
-Check the entire silhouette in colour and greyscale for every view. Use matched dark and light backdrops if a single background loses edges. Preserve raw data passes and exclude backgrounds from deviation maps.
-
-## Required surface review
-
-Sculpt and inspect organic forms before deliberately introducing facets. Compare the smooth and intended surfaces under matched cameras. Use [surface.py](scripts/surface.py) for the mesh and every geometry view. Inspect straight lines, grids, repetition and curvature, starting with the normal pass. Review visible patterns against the reference and explain intentional edges. A missing map or unresolved finding blocks texturing and LODs.
-
-The [surface protocol](references/stages.md#mandatory-surface-checks) covers setup, commands, the interactive map viewer and required evidence. Use Python 3.9+, NumPy, SciPy and Pillow. Recheck older geometry approvals before proceeding.
+The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.

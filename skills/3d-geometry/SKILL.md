@@ -1,0 +1,34 @@
+---
+name: 3d-geometry
+description: Build, sculpt and inspect full-resolution untextured meshes, editable solids and component assemblies. Use for blockout, topology, smooth form and grey model corrections.
+---
+
+# 3D geometry and sculpting
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+## Stage 2 · Grey model
+
+Use all four matte overrides and seven diagnostic modes specified by 3d-visual-review. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
+
+1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.
+2. **Primary forms.** Resolve curvature, transitions, cross-sections, weight, proportion and support. Shape the geometry deliberately. Keep simple primitives where the finished design genuinely calls for them.
+3. **Components.** Establish believable construction or anatomy. Define thickness, attachment, clearance, seams, articulation, pivots and deformation where needed. Test movement through its range. Use symmetry with deliberate exceptions.
+4. **Detail.** Spend geometry where it changes the outline, contact, function, shadow or close-up appearance. Use surface detail at the intended viewing distance. Keep physical features that affect manufacture in real geometry. Check edge treatment, shading and continuity under neutral light.
+5. **Review grey geometry.** Compare full-resolution neutral renders against all reference views. Inspect curvature, contour breaks, joint positions, negative spaces, thickness, overlaps, transitions and small identifying details. Reject approximations that depend on future paint or normal maps to disguise incorrect construction. Rework the form and repeat the grey review until it passes.
+
+### Required organic form and surface review
+
+For organic work, sculpt continuous volumes first. Inspect smooth silhouettes and curvature against the approved design before introducing facets. Record this early decision and its renders. Resolve bone landmarks, muscle transitions, folds, compression and weight. Shape facial loops around the orbits, lips and jaw. Vary density where anatomical complexity changes. Follow the cheek planes through the temples and the neck into the shoulders. Group plait strands and locks according to flow, tension and taper. Reject visible construction rings, rigid cylinders and mechanical repetition unless the reference calls for them.
+
+Only after the underlying form passes, design facet size and direction around that form. Preserve its silhouette. A clean quad layout is valid. Neither random vertex jitter, subdivision alone nor smooth shading excuses a visible grid. For hard surfaces preserve engineered straightness, planar regions and intentional repeats.
+
+### Component and assembly reviews
+
+Freeze components and dependencies in the ledger. After a whole-object blockout, build each component in isolation and in place. Compare, reject, repair and retest before dependent detail. For characters use separate decisions for facial anatomy, hair, body proportions, hands, feet, each garment, armour piece, weapon and accessory. For other assets use functional parts. Inspect gear both empty and fitted to each actual intended body. Record attachment, grip, clearance and movement evidence where applicable. Proxy fits remain provisional.
+
+After all parts pass, review the complete full-resolution assembly at the end of grey and again after texturing, before LOD work. Check proportions, occlusion, layering, connections, shadows, pose, contact and silhouette in the actual use case. Reopen the responsible part and all affected assemblies on failure. A successful part cannot compensate for another failed part. Preserve partial progress honestly.
+
+## Before grey approval
+
+Use the style module only when applicable. For intentional faceting preserve the smooth source. Record exploratory modifiers on disposable copies. Keep all production simplification disabled. For characters and equipment follow [the sheet guide](../../references/sheets.md). Reimport the evaluated export. Run the complete 3d-visual-review protocol, including [surface diagnostics](../../references/stages.md#mandatory-surface-checks), [target checks](../../references/targets.md) and full assembly review. Return the approved full-resolution revision or an explicit failed or blocked verdict.

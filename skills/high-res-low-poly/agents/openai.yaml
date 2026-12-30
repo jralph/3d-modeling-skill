@@ -1,0 +1,4 @@
+interface:
+  display_name: "High-Res Low-Poly"
+  short_description: "Sculpt organic forms with deliberate artistic facets"
+  default_prompt: "Use $high-res-low-poly to design faceted forms without exposing the underlying mesh grid."

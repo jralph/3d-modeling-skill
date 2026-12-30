@@ -1,0 +1,38 @@
+---
+name: 3d-modeling
+description: Orchestrate 3D modelling projects from a brief, reference or existing model through gated reviews, handoff and revision. Use for complete builds and cross-stage changes.
+---
+
+# 3D modelling process
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+Start by identifying the requested deliverable, active stage and existing evidence. Preserve narrower tasks. Read [involvement guidance](../../references/involvement.md) if the user's design decisions or constraints are unclear. Continue autonomously when project context resolves them.
+
+## Dispatch
+
+| Work | Load when relevant |
+| --- | --- |
+| People and identity | character-modeling |
+| Outfits, tools, weapons and fitting | equipment-modeling |
+| Deliberate planar styling | high-res-low-poly |
+| Reference library and sheet plans | 3d-reference-generation |
+| Full-resolution construction | 3d-geometry |
+| Independent review, comparisons and surface maps | 3d-visual-review |
+| Materials and finished master | 3d-texturing |
+| Reduced levels and runtime validation | 3d-optimization |
+
+Keep one writer responsible for the asset. Give independent reviewers clean evidence and isolated roles. Use [the ledger](../../references/stages.md) for entry and exit checks. Never pass a stage on a specialist's summary alone. Check the files and review the visual findings. Repeat failed work at the earliest affected stage and invalidate later approvals.
+
+## Define what success looks like
+
+- Read the brief and inspect the actual references or source model. Record the use, viewing distance or physical process, output formats, required style, measurable limits and explicit exclusions. Distinguish binding requirements from targets and estimates. Preserve existing work in an editable revision.
+- Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Follow any tool or sourcing restrictions in the brief.
+- Establish units, axes, origin, datums, real or relative scale and acceptable tolerances. Rank explicit dimensions and functional interfaces above apparent photographic proportions. Flag mutually incompatible hard requirements. State consequential assumptions and proceed on reversible decisions.
+- Read the relevant sections of [target checks](../../references/targets.md) to choose tests before building. Use [independent review](../../references/review.md) for reviewer assignments, prompts, external tools and resolving disagreements.
+
+## Verify the handoff
+
+Check the exact delivered revision against the brief and target tests. Reopen or re-import requested exports in a clean context where possible. Check dimensions, orientation, components and relevant materials, motion, fit or budgets again. Distinguish editor counts from exported counts. Keep camera rigs, guides and review data out of asset exports unless required.
+
+Deliver the requested editable source, exports and useful views. Summarise verified dimensions or budgets, material assumptions, consequential changes and unresolved checks. State which review routes actually ran when relevant. Call out unfinished forms, failed hard constraints, missing files and unverified claims explicitly. Label a draft or partial result accurately.

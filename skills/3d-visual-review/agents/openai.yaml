@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Visual Review"
+  short_description: "Diagnose likeness, curvature and surface patterns"
+  default_prompt: "Use $3d-visual-review to compare the model with its original references and report defects."

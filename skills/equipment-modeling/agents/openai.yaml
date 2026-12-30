@@ -1,0 +1,4 @@
+interface:
+  display_name: "Equipment Modelling"
+  short_description: "Model clothing, armour, props and verified body fits"
+  default_prompt: "Use $equipment-modeling to model this kit and check its fit on the intended bodies."

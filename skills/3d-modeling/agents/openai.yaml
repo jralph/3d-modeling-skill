@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Modelling"
+  short_description: "Coordinate 3D builds, review gates and final delivery"
+  default_prompt: "Use $3d-modeling to plan and run a 3D build through the required review stages."

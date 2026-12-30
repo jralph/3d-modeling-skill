@@ -1,0 +1,25 @@
+---
+name: 3d-texturing
+description: Create UVs, bake maps, author materials and validate full-resolution textured 3D assets after geometry approval.
+---
+
+# 3D texturing
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+## Stage 3 · Textured model
+
+Start material creation only after grey passes for the entire set. Use the accepted full-resolution mesh. Complete UV work, surface detail, textures, baking and shading as required. Keep LOD generation, reduction, tuning and previews disabled throughout. Compare neutral and intended lighting against the reference library and accepted grey model. Check colour relationships, material response, pattern scale, seams, wear, finish and style. Reject material drift or detail that masks a form error. Return geometry defects to grey. Correct surface defects here and repeat the textured review on the full-resolution export.
+
+## Material loop
+
+1. Record the accepted geometry fingerprint, intended surface families and material references. Verify UV seams, texel density, overlap intent, padding, tangent convention, map channels, colour space and export settings.
+2. Author materials on the unreduced master. Inspect neutral illumination, grazing light and target lighting. Compare relief with the approved geometry and verify the artistically intended planes. Reject baked-in lighting that breaks in motion.
+3. Inspect seams, transitions and wear at native resolution and at intended distance. Check texture paths in a clean import and compare the final assembly with the reference library. Run the independent reconstruction check through 3d-visual-review. Resolve source errors at grey.
+4. Preserve the approved textures, full-resolution model and capture evidence. No reduction jobs start within this module.
+
+## Character and equipment sheets
+
+Follow [the sheet guide](../../references/sheets.md).
+
+Only after all grey reviews pass, create and apply materials and textures. Keep all LOD work disabled. Capture all 33 engine views per subject at full resolution using the grey cameras. Compare every panel to its corresponding approved reference and grey render. Check facial identity and expression, hair definition, skin tones, palette, edge treatment, surface response, seams, ornament, fabric folds and readability at gameplay scale. Reject a colour match that loses the reference's craftsmanship or likeness. Correct and repeat. Return shape defects to grey and rebuild dependent sheets. Reimport and review the textured master before recording a pass.

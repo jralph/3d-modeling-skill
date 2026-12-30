@@ -1,0 +1,30 @@
+---
+name: character-modeling
+description: Use for character identity, anatomy, proportion, base garments, hair, posing, turnarounds, rigging and character assemblies.
+---
+
+# Character modelling
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+Coordinate reference and capture planning through [the sheet guide](../../references/sheets.md). Work with equipment-modeling for each connected fit. A connected project needs all planned references before modelling. Within grey, approve the base before fitting equipment. Keep the base free of removable gear.
+
+## Plan one subject at a time
+
+Infer style, scale, engine, skeleton, proportions and budgets from project material. Use the workflow's guidance for user involvement. Keep separate directories for each character, outfit, equipment asset, fit and revision. Record stable asset IDs, dependencies, body measurements, handedness, distinctive features, palette, materials and attachment points. Preserve existing approved work.
+
+Start each new character with the unequipped base. Use a relaxed symmetrical A-pose, separated fingers, feet planted, hair clear of landmarks and neutral expression. Keep minimal opaque modesty underwear throughout, including rear and low views. Use fitted briefs and appropriate chest coverage. A druid might wear an opaque wrap with overlapping leaves. Check coverage through movement. Keep the layer separate from removable gear. Build and validate this base before fitting items. Retain its own sheets when adding equipped variants.
+
+## Stage 2 · Grey model
+
+1. Use matched references as camera guides. Block out height, skeletal landmarks and silhouette in front, side and back. Resolve depth against oblique, overhead and underside views. Prioritise the head likeness, hands, weight distribution and joint placement before secondary detail.
+2. During blockout and detailed modelling, render only the full-resolution work in progress using the four colour passes and seven diagnostics. Disable automatic LOD generation from first import. Repeat the camera checks at the rig and material stages. Compare side by side and overlay silhouettes at common scale. Inspect the close-ups and the actual gameplay distance. Apply the workflow's independent review process where available. Record the defect, view, correction and retest. Fix geometry or weights at source, rerender affected and adjacent views and repeat while defects remain fixable.
+3. Check topology, normals, rig, sockets and budgets as applicable. Exercise shoulders, elbows, crouch, stride and weapon grips for stretching, gaps and clipping. Reimport the export and repeat checks in the target engine.
+
+Judge face, hair, body, clothing, armour and accessories separately wherever applicable. Compare eye spacing and tilt, cheek planes, braid path and taper, limb widths, garment cut, hem angles, fold placement, armour thickness and fastener positions. Each must match independently. Reject a recognisable costume on the wrong face or body. Compare jaw taper, eyelids, gaze, nose and lip profile, hairline, hair volume, strand grouping, hands, joints, posture and garment layering at portrait and full scale. Inspect grip, attachment and clearance on both fits. A crude tube braid, protruding eyes or a generic head fails even when the outfit colours will match. Repeat construction and grey capture until all subjects pass.
+
+## Component order
+
+Establish whole-body scale and weight first. Review the skull and facial anatomy before hair, then revisit the body, hands, feet and modesty layer individually. Test a neutral expression, both profiles, oblique views and the intended camera distance. Check the silhouette under the hair and between limbs. Inspect smooth form before the intended facet treatment. Require 3d-visual-review for the surface diagnostics and final assembly checks.
+
+At the textured stage check expression, gaze, skin, eye contrast, hair definition and colour boundaries on the reimported master. At LOD review track fingers, hair, facial silhouettes, skin weights and socket contacts. Deliver the linked base and equipped sheets separately.

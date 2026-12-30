@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Geometry"
+  short_description: "Construct and verify full-resolution untextured geometry"
+  default_prompt: "Use $3d-geometry to build and inspect the full-resolution master."

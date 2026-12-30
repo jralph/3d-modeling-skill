@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Optimisation"
+  short_description: "Derive and test LODs from approved textured masters"
+  default_prompt: "Use $3d-optimization to derive and test reduced levels at their intended viewing distances."

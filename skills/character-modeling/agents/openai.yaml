@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Modelling"
+  short_description: "Build anatomy, identity and character turnarounds"
+  default_prompt: "Use $character-modeling to build my character from the approved references."

@@ -1,0 +1,23 @@
+---
+name: equipment-modeling
+description: Model standalone equipment, clothing, armour, weapons and accessories. Use for body fits, attachment, clearances and equipped character assemblies.
+---
+
+# Equipment modelling
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+Use [the sheet guide](../../references/sheets.md) for camera plans, gallery links and the complete set of matched captures. Establish the interface to each approved base through character-modeling. Preserve item IDs and revision links. Record which body, pose, sockets and dimensions each variant uses.
+
+## Standalone equipment
+
+Create separate male and female fit sub-sheets per item or set, each with the same 33 views and all thirteen sheets for new designs. Verify the fit on each corresponding body. A scaled variant without fit evidence remains unverified. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
+
+For sets, keep pieces in their equipped positions. For isolated items remap the four region keys in order to meaningful details. For a sword use tip, blade, guard and grip. Pass --details Tip Blade Guard Grip during planning and assembly to label the four groups. For an overview use identifying and construction details in the portrait and torso slots. Record the mapping. Link equipped sheets to the exact item revisions and fits and link each fit back to its equipped examples where available.
+
+## Construction and fit
+
+1. Establish attachment and load paths, scale, pivot, handedness and intended motion. Check ergonomics, grips, sheaths, obstructions and clearance against the reference.
+2. Work from inner layers outwards. Establish seam paths, hems, thickness, lining, closures, fastener placement, strap routing and weight-bearing folds. Build rigid shell planes and flexible transitions deliberately. Preserve gaps between layers.
+3. Review each item alone before fitting it to each required body. Include hidden construction views. Check the assembled outfit with adjacent equipment at rest and across intended movement. A proxy can guide construction but cannot verify a fit.
+4. Recheck each affected item and the complete assembly after a correction. Include worn evidence under fit_checks and keep the standalone sheets body-free. For a genuinely non-wearable object document the unfitted reason. Check sockets, trims and item silhouette again after material work and at each LOD transition.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Reference Generation"
+  short_description: "Plan, generate and verify matching reference views"
+  default_prompt: "Use $3d-reference-generation to assemble a consistent reference library for this asset."

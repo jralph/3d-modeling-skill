@@ -1,6 +1,6 @@
 # Record visual reviews
 
-Use one project ledger across both skills. Keep it beside the work. The agent writes these records. No manual sign-off is implied. The checker verifies recorded decisions, coverage and file fingerprints. Only direct visual inspection can establish fidelity.
+Use one project ledger across all modules. Keep it beside the work. The agent writes these records. No manual sign-off is implied. The checker verifies recorded decisions, coverage and file fingerprints. Only direct visual inspection can establish fidelity.
 
 ## Freeze the scope before construction
 
@@ -28,7 +28,7 @@ Create scope.json in the project root. List every subject before starting. For a
 
 ## Before each stage
 
-Run `python3 scripts/gate.py PROJECT STAGE` from either skill folder. Use reference, grey, textured or lod, in order. After a successful --pass-review the checker writes STAGE.approved. Preserve each file with the ledger. Only rerun --pass-review after a fresh review. A zero exit on entry verifies prior stages and prints the parent fingerprint for the new record. A failure blocks entry. Restore missing evidence or repeat the earliest invalid review. Never copy a new fingerprint into an old decision.
+Run `python3 scripts/gate.py PROJECT STAGE` from the tool root. Use reference, grey, textured or lod, in order. After a successful --pass-review the checker writes STAGE.approved. Preserve each file with the ledger. Only rerun --pass-review after a fresh review. A zero exit on entry verifies prior stages and prints the parent fingerprint for the new record. A failure blocks entry. Restore missing evidence or repeat the earliest invalid review. Never copy a new fingerprint into an old decision.
 
 ## Geometry and textured evidence
 
@@ -50,7 +50,7 @@ The comparisons file must record reference and capture IDs, overlay and crop pat
 
 Use Pillow, NumPy and SciPy with scripts/compare.py. For every grey and textured view, preserve the originals and record one global camera, scale and translation registration on a common pixel grid. Keep the entire subject visible. Never warp features, crop away defects or rescale parts independently. Verify white foreground masks against black backgrounds including holes. Use actual object mattes or reviewed reference outlines. A colour threshold alone can misclassify clothing or shadows.
 
-Provide points.json with named reference and candidate pixel coordinates measured from top left, for example `{"chin":[[91,210],[94,212]],"left_eye":[[75,96],[73,94]]}`. Use structural landmarks for non-character objects. Include points independent of registration. Run from the skill directory with actual project paths, using a fresh output directory per view. Add --finish only for matched-light textured comparisons.
+Provide points.json with named reference and candidate pixel coordinates measured from top left, for example `{"chin":[[91,210],[94,212]],"left_eye":[[75,96],[73,94]]}`. Use structural landmarks for non-character objects. Include points independent of registration. Run from the tool root with actual project paths, using a fresh output directory per view. Add --finish only for matched-light textured comparisons.
 
 ```sh
 python3 scripts/compare.py ref.png model.png ref-mask.png model-mask.png points.json review/front
@@ -60,7 +60,7 @@ Inspect pair.png, overlay.png (50%), silhouette.png (orange missing, cyan excess
 
 ## Mandatory surface checks
 
-This is part of grey. Use the same tools and ledger in either skill. Install Pillow, NumPy and SciPy in the modelling environment. Preserve the source topology. Export the evaluated unreduced mesh as a triangulated OBJ copy with consistent winding and shared position indices. Record export settings, revision, triangle count and the source file under evidence. Run once per subject revision from the project directory, using the installed script path.
+This is part of grey. Use the same tools and ledger in every module. Install Pillow, NumPy and SciPy in the modelling environment. Preserve the source topology. Export the evaluated unreduced mesh as a triangulated OBJ copy with consistent winding and shared position indices. Record export settings, revision, triangle count and the source file under evidence. Run once per subject revision from the project directory, using the installed script path.
 
 ```sh
 python3 "$SKILL/scripts/surface.py" mesh base/master.obj base/mesh-maps
@@ -68,7 +68,7 @@ python3 "$SKILL/scripts/surface.py" mesh base/master.obj base/mesh-maps
 
 Inspect both coloured PLYs with vertex colours enabled. In bend.ply white begins at a maximum incident face angle of 45 degrees, excluding open or non-manifold edges. In alignment.ply intensity rises between 165 and 180 degrees for the straightest pair of incident edges. Confirm actual chains and genuine surface breaks in wireframe. Triangulation, seams, occlusion boundaries and split vertices can mislead. Review the degeneracy and boundary counts, which are flags for investigation.
 
-For each required camera register the reference to the native grey frame. Use the exact reference, grey and two white-on-black masks from compare.py. Keep all geometry captures on that grid. Set SKILL to either skill folder. Set D to the view's existing analysis directory from the subject record. For example, with the registered inputs beside that directory:
+For each required camera register the reference to the native grey frame. Use the exact reference, grey and two white-on-black masks from compare.py. Keep all geometry captures on that grid. Set SKILL to the tool root. Set D to the view's existing analysis directory from the subject record. For example, with the registered inputs beside that directory:
 
 ```sh
 K=head-front
@@ -150,3 +150,17 @@ Write PROJECT/STAGE.json. The example shows one subject only. Include every subj
 ```
 
 Use actual observations. Record REJECT for mismatches and BLOCKED for missing evidence. Preserve previous attempts separately. After repairs compare again before changing the verdict. Run `python3 scripts/gate.py PROJECT STAGE --pass-review` to verify the record and files. Require success before advancing or declaring that stage complete. A changed upstream file invalidates downstream decisions. Preserve earlier records and repeat their dependent reviews. If Python is unavailable, perform equivalent checks manually and disclose the fallback.
+
+## Facet comparison
+
+For `"style":"high-res-low-poly"` only, annotate the evaluated OBJ used for the mesh maps. Export one JSON array of deliberate region names in OBJ triangle order. Use the same region ID for all faces supporting one visual facet and the reserved name `smooth` for continuous areas. Use separate names for disconnected islands. Preserve the mapping through triangulation. A small example is `["cheek-L","cheek-L","smooth","smooth"]`.
+
+Run `python3 scripts/facets.py base/master.obj base/regions.json base/facets.json` from the tool root with actual project paths. Inspect the report even on rejection. It counts support triangles, tests shared-edge connectivity and reports geometric bends inside and between regions. It cannot infer intent, evaluate custom normals or judge appearance. Verify the labels against visible edges, surface normals and wireframe overlays. Reject one face per visible plane, disconnected groups, misleading labels or tessellation leaking through. Two connected faces are a minimum structural check. Prefer many supporting faces as needed for fidelity.
+
+Include the following object in each grey subject record and add the actual overlay images and pre-styling smooth evidence to the evidence list. The checker recomputes the report from the current geometry and labels.
+
+```json
+{"facets":{"revision":"r3","labels":"base/regions.json","measurements":"base/facets.json","report":"base/facet-review.md","verdict":"PASS","blockers":[]}}
+```
+
+A disposable Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. Production reduction still requires textured approval.

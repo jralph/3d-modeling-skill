@@ -1,0 +1,50 @@
+---
+name: 3d-visual-review
+description: Independently evaluate references, models, materials and LODs. Use for geometry defects, surface normals, straight-line heatmaps, topology analysis, matched cameras and fidelity reviews.
+---
+
+# 3D visual review
+
+Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
+
+### Evidence and blind review
+
+Follow [the comparison protocol](../../references/stages.md) for matched pairs, 50% overlays, silhouette differences, landmark offsets and thermal maps. Inspect bright regions and subtle local defects. Never use a score as approval. Never weaken checks, substitute missing views, pass a proxy fit or label a custom rasteriser as native engine output. Capture native engine frames and logs where required. Treat unsupported evidence as BLOCKED.
+
+Use fresh-context visual subagents from the current harness where possible. Alternatives include authorised vision-capable Gemini via agy or Claude via Claude Code. Use a clean session per reviewer. Supply neutrally labelled current evidence and approved targets. Withhold time, attempt counts, builder opinions, previous verdicts and other reviewers’ findings until independent decisions are recorded. Compare revisions separately afterwards.
+
+Before reduction, a fresh independent reviewer must see the original references and complete textured master without metrics or annotations first. Ask “Is this a faithful 3D recreation or a recognisably similar interpretation?” Require specific evidence and PASS for faithful recreation only. Self-review may guide repairs but cannot certify this final check. If unavailable, preserve the master and report the outstanding review.
+
+## Review techniques
+
+Apply the mandatory review loop in the production contract to each stage. Use small, rerunnable changes and save recoverable revisions.
+
+1. Measure bounds and relevant counts or solid properties on evaluated geometry. Capture matched front, side, three-quarter and any revealing top, rear, underside, section, wireframe or posed views. Use [the Blender helper](../../references/targets.md#blender-inspection) when useful. Keep a consistent field of view and scale. Use orthographic views for proportion and match perspective for photographic comparisons.
+2. Open and inspect the actual outputs. Rank up to five meaningful discrepancies per view. Include their location and consequence. Never fill a quota with invented faults. Code execution alone cannot establish visual quality.
+3. For substantial builds, dispatch independent reviewers with complementary roles following [the review protocol](../../references/review.md). Keep one modeller in charge of edits. Use different models when available and authorised. Reviewers stay within their assigned scope, return findings and stop.
+4. Reproduce findings. Fix the highest-impact cause first. Render or measure again using identical settings and check adjacent views for regressions. Keep a short internal record of the revision, evidence, correction and retest. Never count rerunning an unchanged command as a new critique.
+5. Continue while a material defect has a viable correction. If progress stalls, switch technique, diagnose the constraint or identify the missing evidence. Preserve the best result and describe any genuine limitation.
+
+### Four colour passes and seven diagnostic passes within grey
+
+Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, exposure and mesh across passes. Change only the specified override, key and inspection background. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
+
+Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all eleven sets and repeat review before material work.
+
+For every planned camera also capture **smooth** (neutral smooth shading), **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
+
+**Every grey review requires the [surface checks](../../references/stages.md#mandatory-surface-checks) before texturing.** Capture smooth shading on the final unreduced mesh alongside its intended grey finish with identical framing and neutral lighting. This diagnostic cannot replace the earlier smooth sculpt review. Run scripts/surface.py on the evaluated mesh and every planned view, including separate equipment fits. Inspect the normal-derived straight-line map first, then vertical, horizontal, oblique, grid, repetition and curvature evidence against the original, smooth, grey and MatCap views. Inspect silhouette curvature separately along the reference overlay, particularly the jaw, calves, fingers and garment edges.
+
+Trace unexpected patterns across adjoining camera angles, topology and the mesh maps. A bright feature calls for inspection. Reject conspicuous grids, abrupt curvature changes or uniform segmentation absent from the reference. Record why intentional features pass. Correct underlying anatomy or topology before shading, regenerate affected evidence and repeat the review. No missing view, unresolved defect or failed surface decision can advance to textures or LODs.
+
+### Background contrast for every capture
+
+Inspect the entire outline at native size and intended viewing size in colour and greyscale, including fine strands, open gaps, straps, fingers and contact edges. Verify **local luminance separation** on both lit and shadowed sides. A complementary hue alone can disappear in greyscale. Treat any lost contour as a capture failure. Check references and LOD transitions too. Preserve approved originals untouched.
+
+Use a flat unlit backdrop independent of illumination, reflections and exposure. Try charcoal behind bright clay, pale neutral behind dark passes and a reserved contrasting colour for IDs. Keep the same background within a pass and across revisions wherever it works. Choose by the actual edge values. If one backdrop loses part of the outline, supply paired dark and light captures with identical camera, pose, lighting and exposure. Check that every contour is clear in at least one. If the same area disappears in both, fix and repeat. Never add artificial outlines or alter the asset to gain contrast.
+
+Preserve raw depth, normals, AO and IDs unchanged. Apply a contrasting background only outside the true coverage mask in a separate inspection view for data passes. Exclude backgrounds and cast shadows from object masks and heatmaps. For native beauty captures keep the intended scene and supply additional contrast evidence where needed. The studio gradient is optional whenever it obscures an edge.
+
+## Evidence
+
+Use [the ledger](../../references/stages.md) and [reviewer instructions](../../references/review.md). For character or equipment subjects include all [sheet views](../../references/sheets.md). Use [target checks](../../references/targets.md) for the relevant technical requirements. Require high-res-low-poly facet evidence when that style is selected. The smooth, grey, MatCap, normal and reference images must all be reviewed. Review-only requests can inspect partial evidence but cannot confer a production pass.

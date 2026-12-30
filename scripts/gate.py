@@ -186,6 +186,17 @@ def check(root, stage, plan, previous):
                         label + ': incomplete ' + colour)
                 passes[colour] = extra
             inspect_surface(root, row, passes, hashes, label)
+            if plan.get('style') == 'high-res-low-poly':
+                from facets import analyse
+                check = row['facets']
+                require(check['verdict'] == 'PASS' and check['revision'] == row['revision']
+                        and check['blockers'] == [], label + ': unresolved facet review')
+                hashes.extend(digest(root / check[k]) for k in ('labels','measurements','report'))
+                result = json.loads((root / check['measurements']).read_text('utf8'))
+                computed = analyse(root / row['surface']['obj'], root / check['labels'])
+                require(result == computed, label + ': stale facet measurements')
+                require(all(g['connected'] and g['triangles'] > 1 for g in result['groups'].values()),
+                        label + ': single-triangle or disconnected visual facets')
             for key in sorted(views):
                 size, seen = None, set()
                 for colour, files in passes.items():

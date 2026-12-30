@@ -1,0 +1,149 @@
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'scripts'))
+import install
+import facets
+
+
+class Suite(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def check_links(self, root):
+        for page in root.rglob('*.md'):
+            for dest in re.findall(r'\]\(([^ )]+)', page.read_text('utf8')):
+                if '://' not in dest:
+                    self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
+
+    def test_install_all_and_one(self):
+        self.assertEqual(len(install.MODULES), 9)
+        self.check_links(ROOT / 'skills')
+        self.check_links(ROOT / 'references')
+        for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
+            base = self.root / str(index)
+            installed = install.install(base, selected)
+            self.assertEqual(set(installed), set(selected or install.MODULES))
+            self.assertEqual(len(list(base.rglob('SKILL.md'))), len(installed))
+            self.check_links(base)
+            for name in installed:
+                d = base / name
+                self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
+                self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 8)
+                for script in (ROOT/'scripts').glob('*.py'):
+                    self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
+            with self.assertRaises(FileExistsError):
+                install.install(base, selected)
+
+    def test_invalid_selection(self):
+        with self.assertRaises(ValueError):
+            install.install(self.root, ['3d-geometry', '../escape'])
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_camera_matrix(self):
+        from gate import VIEWS, DIAGNOSTICS
+        stages = ['reference','grey','red','blue','green',*DIAGNOSTICS,'engine']
+        self.assertEqual(len(stages), 13)
+        baseline = None
+        for stage in stages:
+            subprocess.run([sys.executable,ROOT/'scripts/sheet.py',self.root,stage,'Test'],
+                           stdout=subprocess.PIPE,check=True)
+            shots = json.loads((self.root/stage/'plan.json').read_text())['shots']
+            self.assertEqual(set(shots), set(VIEWS))
+            self.assertEqual(len(shots), 33)
+            if baseline is None:
+                baseline = shots
+            self.assertEqual(shots, baseline)
+            self.assertEqual(shots['full-left54']['yaw'], -54)
+            self.assertEqual(shots['full-up54']['elevation'], -54)
+
+    def test_facets(self):
+        mesh = self.root/'sample.obj'
+        labels = self.root/'labels.json'
+        mesh.write_text('v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1 2 3\nf 1 3 4\n')
+        labels.write_text('["left","left"]')
+        region = facets.analyse(mesh,labels)['groups']['left']
+        self.assertEqual(region,dict(connected=True,triangles=2,max_internal_bend_deg=0))
+        labels.write_text('["left","right"]')
+        res = subprocess.run([sys.executable,ROOT/'scripts/facets.py',mesh,labels,self.root/'result.json'],
+                             capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn('REJECT',res.stderr)
+        labels.write_text('["smooth","smooth"]')
+        with self.assertRaises(ValueError):
+            facets.analyse(mesh,labels)
+
+    def test_style_gate_end_to_end(self):
+        from PIL import Image, ImageDraw
+        from gate import DIAGNOSTICS
+        d = self.root
+        install.install(d/'bundle', ['high-res-low-poly'])
+        scripts = d/'bundle/high-res-low-poly/scripts'
+
+        def run(script, *args, fail=None):
+            result = subprocess.run([sys.executable, scripts/script, *args], cwd=d,
+                                    capture_output=True, text=True)
+            if fail:
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(fail, result.stderr)
+            else:
+                self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout.strip()
+
+        def write(path, data):
+            (d/path).write_text(json.dumps(data), encoding='utf8')
+
+        def gate(stage, *opts, **kwargs):
+            return run('gate.py', '.', stage, *opts, **kwargs)
+
+        write('scope.json', dict(style='high-res-low-poly', subjects={'tile':['front']},
+                                 components={'tile':['plane']}))
+        modes = ['grey','red','green','blue',*DIAGNOSTICS]
+        for i, key in enumerate(['ref', 'mask', *modes]):
+            im = Image.new('RGB', (80,80))
+            ImageDraw.Draw(im).rectangle((8,8,72,72), fill='white' if key=='mask' else (70+10*i,135,160))
+            im.save(d/(key+'.png'))
+        (d/'tile.obj').write_text('v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1 2 3\nf 1 3 4\n')
+        write('points.json', {'corner':[[8,8],[8,8]]})
+        write('regions.json', ['tile','tile'])
+        write('contrast.json',{k:{'front':dict(colour=True,greyscale=True,paired=False,
+                                               coverage='complete',backdrop='black')} for k in modes})
+        (d/'findings.md').write_text('Synthetic rectangular tile test fixture.')
+        passed = dict(verdict='PASS', reviewer='fixture',revision='v1',report='findings.md',blockers=[])
+        row = dict(passed,comparison='tile',retest='fixture',views={'front':'ref.png'},evidence=['findings.md'])
+        write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
+        parent = gate('reference','--pass-review')
+        run('compare.py','ref.png','grey.png','mask.png','mask.png','points.json','pair')
+        run('surface.py','mesh','tile.obj','mesh')
+        run('surface.py','view','pair/surface','--reference','ref.png','--mask','mask.png',
+            '--ref-mask','mask.png','--grey','grey.png','--smooth','smooth.png','--matcap','matcap.png',
+            '--normals','normals.png','--normal-encoding','linear')
+        row.update(assembly=passed,components={'plane':passed},analysis={'front':'pair'},matches={'front':'1:1'},
+                   discrepancies=[],views={'front':'grey.png'},contrast='contrast.json',comparisons='findings.md',
+                   passes={k:{'front':k+'.png'} for k in modes[1:]},
+                   surface=dict(passed,mesh_maps='mesh',obj='tile.obj',smooth_form='PASS',topology='PASS',
+                                views={'front':dict(verdict='PASS',observation='flat plane')}))
+        def record():
+            write('grey.json',dict(parent=parent,subjects={'tile':row}))
+        record()
+        gate('grey','--pass-review',fail='facets')
+        run('facets.py','tile.obj','regions.json','facets.json')
+        row['facets'] = dict(passed,labels='regions.json',measurements='facets.json')
+        record()
+        gate('grey','--pass-review')
+        gate('textured')
+        write('regions.json', ['tile','different'])
+        gate('textured',fail='stale facet')
+        write('regions.json', ['tile','tile'])
+        (d/'pair/surface/normals-straight.png').unlink()
+        gate('textured',fail='normals-straight.png')

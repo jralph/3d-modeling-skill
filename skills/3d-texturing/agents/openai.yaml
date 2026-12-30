@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Texturing"
+  short_description: "Texture and review an approved full-resolution master"
+  default_prompt: "Use $3d-texturing to texture the approved master and verify its appearance."
