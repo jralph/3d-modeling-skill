@@ -13,7 +13,7 @@ For character bases, turnarounds, fitted gear or equipped characters, load [mode
 
 ## Mandatory production order
 
-**Full reference library → full-resolution grey model → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
+**Full reference library → full-resolution geometry (grey, red, blue, green) → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
 
 For a full build, follow [the review ledger](references/stages.md) and run `python3 scripts/gate.py PROJECT STAGE` **before** starting each stage. Use one ledger for both skills. Validate the stage with `--pass-review` after visual review. For a scoped request, stop at the requested depth. Review-only work may inspect existing assets without rebuilding them. Reuse an existing stage only after verifying its evidence against the current brief and revision. Omit genuinely irrelevant deliverables such as LODs for a printed part. Never skip a required predecessor.
 
@@ -24,7 +24,19 @@ For a full build, follow [the review ledger](references/stages.md) and run `pyth
 3. Use independent visual and technical reviews for substantial work at **each** stage. Give reviewers the original anchors, current evidence and intended use. Require a verdict with specific observations by subject, view and feature. When unavailable, perform separate visual and technical self-reviews and disclose this. Reproduce disagreements against the source before deciding.
 4. **REJECT** if the result reads as a different design, loses a defining feature, materially changes proportions, construction, likeness or style, or fails a required technical check. One failed critical view fails the stage. Never average it away. **BLOCKED** if evidence is missing, unreadable or unresolved. Counts, file checks and a recognisable silhouette alone cannot establish a pass.
 5. Record expected versus observed, evidence, severity, cause and intended fix. Correct at source. Recapture identical views, inspect neighbouring views for regressions and repeat the full affected review. Change technique if progress stalls. No attempt limit turns a failure into a pass. Continue autonomously while a fix is possible. If blocked, report the failed stage and preserve the last passing revision.
-6. **PASS** only with complete evidence, a close visual match on every defining feature and no unresolved blockers. Record remaining inconsequential differences explicitly. Any upstream change reopens that stage and invalidates dependent passes. Stop later work, repair and repeat reviews in order. Never silently carry forward stale sheets or LODs.
+6. **PASS** only with complete evidence, a 1:1 visual match for the features under review and no unresolved blockers. Record imaging differences separately. Never waive visible design drift as stylisation. Any upstream change reopens that stage and invalidates dependent passes. Stop later work, repair and repeat reviews in order. Never silently carry forward stale sheets or LODs.
+
+## 1:1 recreation before reduction
+
+Use the approved original as the target. Check derived studies against it before relying on them. For original designs, freeze the approved design sheet first. Match the visible design at full resolution. Pixel equality across lighting or media is unnecessary. Document unseen details as inferred. Conflicting references or missing evidence needed to judge a feature mean BLOCKED. Never silently narrow the scope or edit the checker to obtain a pass.
+
+At grey, register the neutral view against the reference with a single camera, scale and position adjustment. Inspect overlays and paired crops without local warping. For each required view record the reference ID, observed contours, landmark positions, spacing and construction. At textured repeat against the original at native size including colour, surface finish and style. Independently reject any visible design discrepancy, even if it disappears at gameplay distance. Preserve the comparisons. A failed form check returns the whole affected revision to grey. Only the accepted 1:1 textured master unlocks LODs.
+
+### Four geometry passes within grey
+
+Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, background, exposure and mesh across passes. Change only the specified override and key. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
+
+Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all four sets and repeat review before material work.
 
 ## Decide when to involve the user
 
@@ -61,7 +73,7 @@ Before creating geometry, assemble every required source, view, detail, dimensio
 
 ## Stage 2 · Grey model
 
-Keep every surface uniform matte grey. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
+Use the four uniform matte overrides above in turn. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
 
 1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.
 2. **Primary forms.** Resolve curvature, transitions, cross-sections, weight, proportion and support. Shape the geometry deliberately. Keep simple primitives where the finished design genuinely calls for them.
