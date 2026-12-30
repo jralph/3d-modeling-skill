@@ -11,6 +11,21 @@ Own the modelling, inspection, correction and verification. Preserve the request
 
 For character bases, turnarounds, fitted gear or equipped characters, load [model-characters](https://github.com/jralph/character-modeling-skill) by installed name or sibling folder when available. Let it direct the base-first sequence, separate ImageGen references, fit variants and matched in-engine sheets of the full-resolution grey mesh followed by the textured asset. Review the raw geometry with textures and LOD switching disabled before material work. Apply the modelling and review stages below within that sequence. If it is already active, continue the current stage without calling it again. Preserve narrower requests and continue with this workflow if the companion is unavailable.
 
+## Mandatory production order
+
+**Full reference library → full-resolution grey model → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
+
+For a full build, follow [the review ledger](references/stages.md) and run `python3 scripts/gate.py PROJECT STAGE` **before** starting each stage. Use one ledger for both skills. Validate the stage with `--pass-review` after visual review. For a scoped request, stop at the requested depth. Review-only work may inspect existing assets without rebuilding them. Reuse an existing stage only after verifying its evidence against the current brief and revision. Omit genuinely irrelevant deliverables such as LODs for a printed part. Never skip a required predecessor.
+
+### Review loop at every stage
+
+1. Freeze the brief, approved sources, target views, landmarks, style cues, permitted departures and intended viewing distances. Preserve user-approved references unchanged. Repair the model when it diverges. Never weaken the target, replace an approved image with a render, or adjust perspective to hide a mismatch.
+2. Open every required image at useful resolution. Pair it with the corresponding original reference and the last accepted stage, where available. Align pose, scale, projection and lighting. Use overlays for silhouettes and landmarks, side-by-side crops for form and finish, and a normal viewing-distance check. Resolve camera differences first. For grey, judge shape independently of colour.
+3. Use independent visual and technical reviews for substantial work at **each** stage. Give reviewers the original anchors, current evidence and intended use. Require a verdict with specific observations by subject, view and feature. When unavailable, perform separate visual and technical self-reviews and disclose this. Reproduce disagreements against the source before deciding.
+4. **REJECT** if the result reads as a different design, loses a defining feature, materially changes proportions, construction, likeness or style, or fails a required technical check. One failed critical view fails the stage. Never average it away. **BLOCKED** if evidence is missing, unreadable or unresolved. Counts, file checks and a recognisable silhouette alone cannot establish a pass.
+5. Record expected versus observed, evidence, severity, cause and intended fix. Correct at source. Recapture identical views, inspect neighbouring views for regressions and repeat the full affected review. Change technique if progress stalls. No attempt limit turns a failure into a pass. Continue autonomously while a fix is possible. If blocked, report the failed stage and preserve the last passing revision.
+6. **PASS** only with complete evidence, a close visual match on every defining feature and no unresolved blockers. Record remaining inconsequential differences explicitly. Any upstream change reopens that stage and invalidates dependent passes. Stop later work, repair and repeat reviews in order. Never silently carry forward stale sheets or LODs.
+
 ## Decide when to involve the user
 
 Read the current request, prior answers, drawings, existing model and project conventions first. **When the project already establishes the style, intent and constraints well enough, proceed without questions.** Infer missing choices from the closest relevant assets, style guide, companion parts, use case and target platform. For example, continue the edge radii, colour palette and proportions of a matching furniture set without asking the user to pick them again. Follow the user's latest direction over inferred conventions. A consistent style cannot establish an unknown mating dimension.
@@ -29,34 +44,42 @@ Ask at the point where an answer changes the work. Check whether the evidence al
 
 Keep independent work moving while awaiting a necessary answer. For optional input allow a reasonable opportunity to respond, then use the stated reversible default unless the user asked to decide. Store answers with the working brief and update affected measurements, views and tests. Avoid asking again unless new evidence changes the trade-off.
 
-## 1. Define what success looks like
+## Define what success looks like
 
 - Read the brief and inspect the actual references or source model. Record the use, viewing distance or physical process, output formats, required style, measurable limits and explicit exclusions. Distinguish binding requirements from targets and estimates. Preserve existing work in an editable revision.
 - Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Follow any tool or sourcing restrictions in the brief.
 - Establish units, axes, origin, datums, real or relative scale and acceptable tolerances. Rank explicit dimensions and functional interfaces above apparent photographic proportions. Flag mutually incompatible hard requirements. State consequential assumptions and proceed on reversible decisions.
 - Read the relevant sections of [target checks](references/targets.md) to choose tests before building. Use [independent review](references/review.md) for reviewer assignments, prompts, external tools and resolving disagreements.
 
-## 2. Understand or invent the form
+## Stage 1 · Full reference library
 
 Study every view. Map the silhouette, major volumes, cross-sections, negative spaces, contact points, materials and repeated shapes. Identify at least a few comparable landmarks such as the widest point, shoulder height or hinge axis. Separate perspective, occlusion and intentional departures from true differences.
 
 With no references, derive a short design brief from purpose and style. Choose a recognisable silhouette, a consistent family of curves or angles, a functional layout and a hierarchy of detail. For genuinely open design problems, compare a few inexpensive silhouettes against the same criteria and develop the strongest. Keep invented dimensions and hidden surfaces identifiable as assumptions.
 
-## 3. Build in inspectable stages
+Before creating geometry, assemble every required source, view, detail, dimension and material target for all subjects. For original designs, establish a coherent set of drawings, generated images or dimensioned design views first. Use the character skill's full shot list where applicable. Compare the library against the brief and original anchors, then cross-check views for scale, orientation, occlusion, contradictions and missing surfaces. Fill gaps, correct conflicting unapproved views and repeat the reference review. Freeze the passing library.
+
+## Stage 2 · Grey model
+
+Keep every surface uniform matte grey. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
 
 1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.
 2. **Primary forms.** Resolve curvature, transitions, cross-sections, weight, proportion and support. Shape the geometry deliberately. Keep simple primitives where the finished design genuinely calls for them.
 3. **Components.** Establish believable construction or anatomy. Define thickness, attachment, clearance, seams, articulation, pivots and deformation where needed. Test movement through its range. Use symmetry with deliberate exceptions.
 4. **Detail.** Spend geometry where it changes the outline, contact, function, shadow or close-up appearance. Use surface detail at the intended viewing distance. Keep physical features that affect manufacture in real geometry. Check edge treatment, shading and continuity under neutral light.
-5. **Complete grey modelling and review.** For assets requiring LODs or textures, keep the full-resolution source mesh in uniform matte grey throughout construction. Disable automatic LOD generation and switching from the first import. Keep existing LODs and textures separate and inactive. Inspect the finished geometry under neutral lighting using the review loop in section 4. Complete any required grey sheets, correct defects, retest and record the passing source revision.
-6. **Begin LOD and texture work only after the grey review passes.** Never start either before or during grey modelling, even in parallel or as a preview. This includes manual or automatic LOD creation, reduction and tuning, texture generation, painting, baking, procedural surfacing and texture application. Derive required LODs from the saved source and check transitions. If source geometry changes, pause both workflows, repeat grey review and rebuild or revalidate affected outputs.
-7. **Materials and presentation.** Match the requested visual style. Set physically plausible surface response for realism, and deliberate simplification for stylisation. Scale texture, wear and variation to the object and its use. Light to reveal form. Compare neutral and finished views before making presentation renders.
+5. **Review grey geometry.** Compare full-resolution neutral renders against all reference views. Inspect curvature, contour breaks, joint positions, negative spaces, thickness, overlaps, transitions and small identifying details. Reject approximations that depend on future paint or normal maps to disguise incorrect construction. Rework the form and repeat the grey review until it passes.
 
-Use small, rerunnable changes and save recoverable revisions. On edits, enter at the earliest affected stage and check for side effects elsewhere.
+## Stage 3 · Textured model
 
-## 4. Inspect, challenge and refine
+Start material creation only after grey passes for the entire set. Use the accepted full-resolution mesh. Complete UV work, surface detail, textures, baking and shading as required. Keep LOD generation, reduction, tuning and previews disabled throughout. Compare neutral and intended lighting against the reference library and accepted grey model. Check colour relationships, material response, pattern scale, seams, wear, finish and style. Reject material drift or detail that masks a form error. Return geometry defects to grey. Correct surface defects here and repeat the textured review on the full-resolution export.
 
-Run this loop at each meaningful stage. For detailed builds make at least three real passes across the project, typically form, construction and final finish or delivery. Adapt the depth for quick drafts or narrow edits.
+## Stage 4 · LODs
+
+Only after the full textured review passes may any LOD work begin. Preserve the textured master and derive each level from it. Compare each level against the references and textured master at its intended distance. Inspect matched views and motion across each switch in both directions. Check silhouette, defining details, shading, UVs, deformation, seams, popping and budgets. Reject and rebuild failing levels or tune transitions, then retest neighbouring levels. Return source defects to their earliest stage. Verify the complete chain before handoff.
+
+## Review techniques
+
+Apply the mandatory review loop above to each stage. Use small, rerunnable changes and save recoverable revisions.
 
 1. Measure bounds and relevant counts or solid properties on evaluated geometry. Capture matched front, side, three-quarter and any revealing top, rear, underside, section, wireframe or posed views. Use [the Blender helper](references/targets.md#blender-inspection) when useful. Keep a consistent field of view and scale. Use orthographic views for proportion and match perspective for photographic comparisons.
 2. Open and inspect the actual outputs. Rank up to five meaningful discrepancies per view. Include their location and consequence. Never fill a quota with invented faults. Code execution alone cannot establish visual quality.
@@ -64,7 +87,7 @@ Run this loop at each meaningful stage. For detailed builds make at least three 
 4. Reproduce findings. Fix the highest-impact cause first. Render or measure again using identical settings and check adjacent views for regressions. Keep a short internal record of the revision, evidence, correction and retest. Never count rerunning an unchanged command as a new critique.
 5. Continue while a material defect has a viable correction. If progress stalls, switch technique, diagnose the constraint or identify the missing evidence. Preserve the best result and describe any genuine limitation.
 
-## 5. Verify the handoff
+## Verify the handoff
 
 Check the exact delivered revision against the brief and target tests. Reopen or re-import requested exports in a clean context where possible. Check dimensions, orientation, components and relevant materials, motion, fit or budgets again. Distinguish editor counts from exported counts. Keep camera rigs, guides and review data out of asset exports unless required.
 
