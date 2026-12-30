@@ -35,3 +35,5 @@ At textured and LOD reviews preserve the design through motion, lighting changes
 ## Spatial evidence
 
 Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.
+
+Lay out and review facial plane groups on the first blockout, before detail sculpting. Follow the [portrait protocol](../../references/portrait.md).

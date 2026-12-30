@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facial sculpting"
+  short_description: "Sculpt connected facial forms and review likeness"
+  default_prompt: "Use $3d-facial-sculpting to sculpt the head from registered portraits and test likeness independently."

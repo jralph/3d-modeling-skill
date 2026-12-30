@@ -1,0 +1,15 @@
+---
+name: 3d-facial-sculpting
+description: Sculpt a continuous high-resolution head from portrait references. Use when building facial planes, correcting identity drift or replacing patch-built faces, before hair, texture or LOD.
+---
+
+# Facial sculpting
+
+Read the [production contract](../../references/production.md), [head study](../../references/head-study.md) and [portrait protocol](../../references/portrait.md). Coordinate with 3d-facial-modeling and the chosen art direction. Never change stages through a local review.
+
+1. Lock the reference library and classify observed, inferred and contradictory features. For a fresh rebuild, start empty. Keep old controls, prior meshes and derived volumes outside construction. Open prior output only for a separate retrospective after independent review.
+2. Mark forehead, orbital rims, zygoma, muzzle, mandibular angle and chin. Block primary masses, neck insertion and skull depth. Lay out the intended plane hierarchy immediately. Compare all six angles and sections before detailing.
+3. Use a connected high-resolution surface. Multiresolution sculpting, local remeshing, implicit fusion or a sampled surface with adaptive topology are viable. Preserve landmarks through each resample. Join the brow shelf to the frontal bone, roll the cheek into the muzzle and build an actual nasal base. Separate the alar groove from the nostril. Resolve the philtrum, paired peaks, oral seam and corner insertion without gluing tubes to skin.
+4. Seat anatomical globes in orbital cavities. Wrap eyelid margins with thickness and unequal upper and lower contours. Tie both corners into the socket. Review sections, grazing light and silhouettes. Build each ear separately from its own evidence, including root, concha, tragus, antihelix, helix and lobe.
+5. Inspect normals, signed sections and depth changes beside the inferred targets. For a faceted style use groups of supporting polygons, retaining quiet areas. Check seams, orientation, thin sheets, hidden contacts and deformation. Do not treat raw mesh triangles as designed facets.
+6. Run a separate images-only recognition review on the bare head. Resolve disagreements before hair fitting. Then review the hair envelope, isolated hair and assembled identity. Save revision-bound findings. Reject significant drift even when technical checks pass. After two ineffective edits change method.

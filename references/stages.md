@@ -187,3 +187,5 @@ For each view record reference-relative line and form findings, including preser
 Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey review. Keep composition locked through fitting. Separate skull, hair and assembly findings. Reject regressions even when average landmark error falls.
 
 For facial work apply the [head study protocol](head-study.md) at both reference and grey review. Lock reference evidence before modelling. Require a bare head verdict before fitting hair.
+
+Apply the [portrait protocol](portrait.md) to facial subjects from reference capture through grey review.

@@ -458,6 +458,16 @@ def check(root, stage, plan, previous):
         if stage in ("reference","grey"):
             anatomy_checks(root,plan,subject,row,views,hashes,stage)
             eye_checks(root,plan,subject,row,views,hashes,stage)
+            detail=face_views(plan,subject,views)
+            if detail:
+                from portrait_review import check as portrait_check
+                source=row if stage=='reference' else json.loads((root/'reference.json').read_text())['subjects'][subject]
+                if plan['subjects'][subject]=='sheet':
+                    detail.add('head-back')
+                if stage=='grey' and source['head_library']['state']=='haired':
+                    require(row['portrait']['reference_configs']=={k:source['portrait']['views'][k]['config'] for k in detail},
+                            'Changed hair target configuration')
+                portrait_check(root,row,views,detail,stage,hashes,source['head_library'])
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
             reconstruction(root,subject,row,views,hashes)

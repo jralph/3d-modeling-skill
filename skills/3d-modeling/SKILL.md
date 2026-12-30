@@ -52,3 +52,5 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 ## Head studies
 
 Require separate reference libraries and a passed bare head before hair construction. Follow the [head study protocol](../../references/head-study.md).
+
+Route facial construction to 3d-facial-sculpting after the reference gate. Follow the [portrait protocol](../../references/portrait.md).

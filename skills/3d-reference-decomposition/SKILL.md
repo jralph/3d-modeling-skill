@@ -14,3 +14,5 @@ Follow the [production contract](../../references/production.md) and [compositio
 5. Leave all estimates in reference evidence. Never feed them directly into production materials. Recompute affected views after a source or mask change.
 
 Return the observations, limitations, decision and evidence paths to the shared ledger.
+
+Prepare regional planes and confidence-labelled depth and normal estimates before geometry. Follow the [portrait protocol](../../references/portrait.md).

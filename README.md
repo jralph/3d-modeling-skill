@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Thirty-one agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Thirty-two agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -36,6 +36,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-visual-review](skills/3d-visual-review/SKILL.md) | Independent critique, heatmaps, surface checks and technical evidence |
 | [3d-texturing](skills/3d-texturing/SKILL.md) | UVs, materials, baking, final appearance and reimport |
 | [3d-optimization](skills/3d-optimization/SKILL.md) | LODs, transition tests and measured runtime budgets |
+| [3d-facial-sculpting](skills/3d-facial-sculpting/SKILL.md) | Continuous head construction, facial planes and identity review |
 | [3d-facial-modeling](skills/3d-facial-modeling/SKILL.md) | Skull, orbital structure, wrapped lids, likeness and landmark displacement |
 | [3d-body-modeling](skills/3d-body-modeling/SKILL.md) | Proportions, joints, hands, feet and deformation |
 | [3d-hair-modeling](skills/3d-hair-modeling/SKILL.md) | Hairline, parting, locks, braids and attachment |
@@ -91,9 +92,13 @@ python3 -B -m unittest discover -s tests -v
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
 
+## Upgrading to 2.7
+
+Reinstall the suite and extend facial records using the [portrait protocol](references/portrait.md). Keep approved art. Add feature crops, inferred depth and normal targets, plane regions and registered hair measurements. Separate recognition from technical acceptance.
+
 ## Upgrading to 2.6.1
 
-Reinstall the suite. Facial subjects now require [head libraries, a bare review width heatmaps and standalone eye evidence](references/head-study.md). Retain original portraits. Add missing bare and hair-only angles and revalidate the head before fitting hair. The new evidence changes reference and grey records.
+Reinstall the suite. Facial subjects now require [head libraries, a bare review, width heatmaps and standalone eye evidence](references/head-study.md). Retain original portraits. Add missing bare and hair-only angles and revalidate the head before fitting hair. The new evidence changes reference and grey records.
 
 ## Upgrading to 2.5
 

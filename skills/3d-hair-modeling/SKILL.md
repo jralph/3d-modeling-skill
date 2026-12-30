@@ -30,3 +30,5 @@ Route local fitting to 3d-constrained-optimisation only when the correct underly
 ## Head studies
 
 Require a current bare head pass and a registered isolated hair library before building locks. Follow the [head study protocol](../../references/head-study.md).
+
+Measure multiview hair thickness against registered bare and complete head silhouettes before and after fitting. Follow the [portrait protocol](../../references/portrait.md).
