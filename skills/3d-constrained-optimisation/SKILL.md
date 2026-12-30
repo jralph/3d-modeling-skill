@@ -13,3 +13,7 @@ Follow the [production contract](../../references/production.md) and [fitting pr
 4. Run the bounded solver. Inspect every residual and the safety report. Discard rejected proposals. Never absorb errors by changing the lens, widening tolerances or moving a protected feature.
 5. Apply a reviewable proposal to a duplicate. Re-export, verify correspondence, rerender all affected and adjacent views and compare against the previous best and approved references. Check normals, sections, contacts and expression. A numerical improvement can still fail visually.
 6. Record decisions, rollback and retest. Change the basis or reconstruct the region after two ineffective iterations. Return evidence to grey review. Texture and LOD remain locked.
+
+## Head studies
+
+Localise width errors by row. Protect eye spacing and distinguish excess width from lateral displacement. Follow the [head study protocol](../../references/head-study.md).

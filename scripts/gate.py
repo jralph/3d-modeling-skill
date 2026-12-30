@@ -238,6 +238,66 @@ def volumetric(root,subject,row,hashes):
     hashes.extend([digest(folder/'report.json'),digest(root/review['report'])])
 
 
+def anatomy_checks(root,plan,subject,row,views,hashes,stage):
+    from head_width import compare
+    from PIL import Image
+    keys=face_views(plan,subject,views)
+    if not keys:
+        return
+    sheet=plan['subjects'][subject]=='sheet'
+    if sheet:
+        keys.update(k for k in VIEWS if k.startswith('head-'))
+    if stage=='reference':
+        lib=row['head_library']
+        require(lib['state'] in ('haired','bald') and set(lib['views'])==keys,
+                'Incomplete head libraries')
+        require(lib['revision']==row['revision'] and lib['verdict']=='PASS'
+                and lib['blockers']==[],'Unresolved reference identity')
+        hashes.append(digest(root/lib['report']))
+        seen=set()
+        for k,entry in lib['views'].items():
+            source=digest(root/views[k])
+            require(entry['source']==source and entry['identity'].strip()
+                    and entry['registration'].strip(),'Missing source or identity finding')
+            states=['bare','hair'] if lib['state']=='haired' else ['bare']
+            for state in states:
+                path=root/entry[state]
+                with Image.open(path) as im:
+                    im.verify()
+                h=digest(path)
+                require(h not in seen and (lib['state']=='bald' or h!=source),
+                        'Repeated or unseparated head reference')
+                seen.add(h)
+                hashes.append(h)
+        with Image.open(root/lib['width_mask']) as im:
+            im.verify()
+        hashes.append(digest(root/lib['width_mask']))
+        require(lib['front'] in keys and (not sheet or lib['front']=='head-front'),
+                'Missing frontal width reference')
+        return
+    lib=json.loads((root/'reference.json').read_text())['subjects'][subject]['head_library']
+    review=row['head_review']
+    check=review['bare_review']
+    require(review['state']==lib['state'] and check['revision']==row['revision']
+            and check['verdict']=='PASS' and check['blockers']==[],'Bare head unresolved')
+    for field in ('globes','lid_contact','corners','width_finding','reviewer'):
+        require(check[field].strip(),'Missing bare review finding '+field)
+    hashes.append(digest(root/check['report']))
+    front=review['views'][lib['front']]['bare']['image']
+    require(check['capture']==digest(root/front),'Stale bare capture')
+    with Image.open(root/front) as im, Image.open(root/check['mask']) as mask:
+        require(im.size==mask.size,'Width mask framing changed')
+    report,heat=compare(root/lib['width_mask'],root/check['mask'],
+                        *[lib[k] for k in ('top','bottom','tolerance','scale')])
+    require(report==json.loads((root/check['measurements']).read_text()),'Stale width profile')
+    with Image.open(root/check['heatmap']) as saved:
+        require(saved.size==heat.size and saved.convert('RGB').tobytes()==heat.tobytes(),
+                'Stale width heatmap')
+    if report['rows_over']:
+        require(check.get('exceptions','').strip(),'Explain every outlying width band')
+    hashes.extend(digest(root/check[k]) for k in ('mask','measurements','heatmap'))
+
+
 def head_checks(root,plan,subject,row,views,hashes):
     """Identical framing across independent bare, hair-only and fitted captures."""
     import re
@@ -354,6 +414,8 @@ def check(root, stage, plan, previous):
             require(views and set(row['views']) == set(views), label + ': incomplete views')
             views = row['views']
         require(isinstance(views, dict) and views, label + ': missing view list')
+        if stage in ("reference","grey"):
+            anatomy_checks(root,plan,subject,row,views,hashes,stage)
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
             reconstruction(root,subject,row,views,hashes)

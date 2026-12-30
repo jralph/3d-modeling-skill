@@ -120,3 +120,5 @@ The tool detects luminance ridges at matched scale within the shared subject mas
 Check the suspected regions against normals, wireframe, MatCap, moving highlights and the [mesh facet labels](stages.md#facet-comparison). Preserve designed quiet areas. Record the adjudication in surface.views[view].distribution. Use the same camera and crop for retests. Keep original reports. A changed annotation, image or map requires fresh output in a new revision. The checker regenerates and compares reports and map pixels. No automatic brightness threshold determines acceptance.
 
 Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey review. Keep composition locked through fitting. Separate skull, hair and assembly findings. Reject regressions even when average landmark error falls.
+
+For facial work apply the [head study protocol](head-study.md) at both reference and grey review. Lock reference evidence before modelling. Require a bare head verdict before fitting hair.

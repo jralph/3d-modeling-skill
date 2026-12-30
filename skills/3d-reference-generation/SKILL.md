@@ -38,3 +38,7 @@ Follow the [reconstruction protocol](../../references/reconstruction.md). Assess
 ## Composition and revision checks
 
 Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.
+
+## Head studies
+
+Derive individual bare and isolated hair references for every approved portrait angle. Follow the [head study protocol](../../references/head-study.md).

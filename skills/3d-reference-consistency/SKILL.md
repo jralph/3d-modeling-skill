@@ -14,3 +14,7 @@ Follow the [production contract](../../references/production.md) and [compositio
 5. Mark each view match, minor, conflict or unknown. Record what changed and why it does or does not affect composition. Resolve real conflicts at source. Preserve useful secondary views with limitations. Reject unresolved changes to the intended design.
 
 Return the observations, limitations, decision and evidence paths to the shared ledger.
+
+## Head studies
+
+Check registered identity and braid direction against the original before using any derived target. Follow the [head study protocol](../../references/head-study.md).

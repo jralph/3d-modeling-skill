@@ -32,3 +32,7 @@ For each failed check record the expected and observed form, view, likely cause 
 Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.
 
 For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.
+
+## Head studies
+
+Construct complete globes first. Wrap lid margins over each globe and inspect canthi and orbital support in section. Compare signed contour errors from crown to chin. Follow the [head study protocol](../../references/head-study.md).

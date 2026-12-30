@@ -48,3 +48,7 @@ Check the exact delivered revision against the brief and target tests. Reopen or
 Deliver the requested editable source, exports and useful views. Summarise verified dimensions or budgets, material assumptions, consequential changes and unresolved checks. State which review routes actually ran when relevant. Call out unfinished forms, failed hard constraints, missing files and unverified claims explicitly. Label a draft or partial result accurately.
 
 For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.
+
+## Head studies
+
+Require separate reference libraries and a passed bare head before hair construction. Follow the [head study protocol](../../references/head-study.md).

@@ -185,3 +185,5 @@ The same surface.py view command produces two additional mandatory PNGs beside t
 For each view record reference-relative line and form findings, including preserved intentional features, possible excess and missing detail, uncertainties and adjacent-view verification. Compare transition direction, density, proportion, planes, silhouette and hardness. Use actual normals, depth, grazing light, overlays and wireframe to separate form from shading. Fix only corroborated mismatches. Compare with the previous revision in the same framing. A darker map alone never passes review.
 
 Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey review. Keep composition locked through fitting. Separate skull, hair and assembly findings. Reject regressions even when average landmark error falls.
+
+For facial work apply the [head study protocol](head-study.md) at both reference and grey review. Lock reference evidence before modelling. Require a bare head verdict before fitting hair.

@@ -26,3 +26,7 @@ Keep scalp hair, plait, loose strands and head independently switchable on one r
 * **Fitted.** Restore the exact grey assembly. Check eyebrow clearance, exposed forehead, temple contact, ear occlusion, silhouette, shoulder compression and collision under motion. Compare shape changes in the bare and fitted states before assigning the issue to face or hair. Verify both profiles, both 54° views, front and back. Supplement with crown, nape and parting sections.
 
 Route local fitting to 3d-constrained-optimisation only when the correct underlying structure exists. Freeze the reviewed skull while fitting hair. Reopen both reviews after skull changes.
+
+## Head studies
+
+Require a current bare head pass and a registered isolated hair library before building locks. Follow the [head study protocol](../../references/head-study.md).

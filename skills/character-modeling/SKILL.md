@@ -42,3 +42,7 @@ Follow the [reconstruction protocol](../../references/reconstruction.md). Assess
 Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.
 
 For local grey corrections use 3d-constrained-optimisation and the [fitting and head review protocol](../../references/shape-fitting.md). Route hair to 3d-hair-modeling. Compare bare, isolated hair and fitted captures before attributing a facial mismatch. Preserve deliberately bald designs.
+
+## Head studies
+
+Preserve the original portraits. Review a bare head independently before any hair fitting. Follow the [head study protocol](../../references/head-study.md).
