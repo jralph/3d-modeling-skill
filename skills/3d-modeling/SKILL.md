@@ -17,6 +17,9 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | Camera and target assessment | 3d-reference-reconstruction |
 | Signed fields and Gaussian appearance | 3d-sdf-modeling, 3d-gaussian-splatting |
 | Spatial comparison and exchange | 3d-volumetric-review, 3d-representation-conversion |
+| Reference hierarchy and interpretation | 3d-reference-consistency, 3d-reference-decomposition |
+| Shape constraints and registration | 3d-cross-section-analysis, 3d-inverse-rendering |
+| Every revision | 3d-regression-review, 3d-modelling-history |
 | People and identity | character-modeling, 3d-facial-modeling, 3d-body-modeling, 3d-hair-modeling |
 | Garments and props | 3d-clothing-modeling, 3d-item-modeling |
 | Physical construction | 3d-cloth, 3d-leather, 3d-metal, 3d-wood |

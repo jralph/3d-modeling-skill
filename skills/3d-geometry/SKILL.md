@@ -40,3 +40,7 @@ Use the style module only when applicable. For intentional faceting preserve the
 ## Spatial evidence
 
 Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.
+
+## Composition and revision checks
+
+Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.

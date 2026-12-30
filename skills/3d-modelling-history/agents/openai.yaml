@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modelling history"
+  short_description: "Record attempts, evidence and lessons across revisions"
+  default_prompt: "Use $3d-modelling-history to record attempts, evidence and lessons across revisions and record the evidence."

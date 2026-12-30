@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 24)
+        self.assertEqual(len(install.MODULES), 30)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
                 d = base / name
                 self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
                 self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
-                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 23)
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 29)
                 for script in (ROOT/'scripts').glob('*.py'):
                     self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
             with self.assertRaises(FileExistsError):
@@ -131,9 +131,25 @@ class Suite(unittest.TestCase):
         row['reconstruction_assessment']=dict(mode='2d-only',registration='front',coverage='one view',
             decision='keep silhouette',reason='no second baseline',report='findings.md')
         write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
+        gate('reference','--pass-review',fail='composition')
+        write('study.json',dict(canonical=['front'],views={'front':dict(image='ref.png',mask='mask.png')}))
+        run('composition.py','study','study.json','study')
+        row['composition']=dict(config='study.json',bundle='study',authority='front',invariants='corners',
+            variation='light',review='findings.md',projection_limit='single view',
+            decisions={'front':dict(result='minor',reason='lighting',basis='artistic')})
+        from decisions import history
+        for stage in ('reference','grey'):
+            history(d/'records',dict(subject='tile',revision='v1',stage=stage,method='test',
+                outcome='PASS',observation='flat',next='check',evidence='../findings.md'))
+        row['history']='records/00000.json'
+        write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
         parent = gate('reference','--pass-review')
+        row['history']='records/00001.json'
+        row['regional_review']=dict(revision='v1',report='findings.md',retested=['plane'],
+            regions=dict(plane=dict(status='accepted',basis='measured',finding='level',changed=True,neighbours=[])),
+            sections=dict(reason='plane'),optimisation=dict(reason='fixed camera'))
         (d/"findings.md").write_text("Changed plane evidence")
-        gate("grey",fail="evidence changed")
+        gate("grey",fail="Stale history")
         (d/"findings.md").write_text("Synthetic rectangular tile test fixture.")
         run('compare.py','ref.png','grey.png','mask.png','mask.png','points.json','pair')
         run('surface.py','mesh','tile.obj','mesh')

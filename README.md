@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Twenty-four agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Thirty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -50,6 +50,12 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-sdf-modeling](skills/3d-sdf-modeling/SKILL.md) | Construct and validate signed distance fields |
 | [3d-volumetric-review](skills/3d-volumetric-review/SKILL.md) | Review signed distances, normals and local curvature |
 | [3d-representation-conversion](skills/3d-representation-conversion/SKILL.md) | Convert meshes, fields and Gaussian point data |
+| [3d-reference-consistency](skills/3d-reference-consistency/SKILL.md) | Compare composition across reference views |
+| [3d-reference-decomposition](skills/3d-reference-decomposition/SKILL.md) | Separate likely lighting, colour and form cues |
+| [3d-cross-section-analysis](skills/3d-cross-section-analysis/SKILL.md) | Compare section contours with a reference envelope |
+| [3d-inverse-rendering](skills/3d-inverse-rendering/SKILL.md) | Fit bounded camera and shape parameters |
+| [3d-regression-review](skills/3d-regression-review/SKILL.md) | Protect accepted regions across revisions |
+| [3d-modelling-history](skills/3d-modelling-history/SKILL.md) | Record attempts, evidence and lessons across revisions |
 
 ## Example requests
 
@@ -83,6 +89,10 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
+
+## Upgrading to 2.4
+
+Review [composition and revision evidence](references/composition.md) before migrating a project. Preserve existing artwork. Add canonical views, tolerated variations, a composition study, stage history and regional retests. Revalidate in order. A 1:1 design verdict permits incidental variation that preserves the intended composition, identity and construction. It never requires identical pixels or folds across views.
 
 ## Upgrading to 2.3
 

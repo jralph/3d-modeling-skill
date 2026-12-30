@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference consistency"
+  short_description: "Compare composition across reference views"
+  default_prompt: "Use $3d-reference-consistency to compare composition across reference views and record the evidence."

@@ -2,6 +2,8 @@
 
 Apply the [reconstruction protocol](reconstruction.md) inside the four existing stages. Assess every reference subject after the 2D studies. Verify approved spatial targets against the grey master. Keep diagnostic proxies separate from requested final exports.
 
+Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.
+
 ## Mandatory production order
 
 **Full reference library → full-resolution geometry and mandatory surface review → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.

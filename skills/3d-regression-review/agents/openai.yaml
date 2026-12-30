@@ -1,0 +1,4 @@
+interface:
+  display_name: "Regional regression review"
+  short_description: "Protect accepted regions across revisions"
+  default_prompt: "Use $3d-regression-review to protect accepted regions across revisions and record the evidence."

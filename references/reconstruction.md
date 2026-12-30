@@ -1,5 +1,7 @@
 # Spatial reconstruction and exchange
 
+Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.
+
 ## Where it belongs
 
 Use the [production contract](production.md) throughout. Every subject requires an assessment inside reference review, after the [per-camera studies](specialists.md#reference-targets). Reuse approved images without regeneration. The original artwork and confirmed measurements govern. A reconstruction is an estimate. The same discipline applies to standalone equipment and each body fit.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference decomposition"
+  short_description: "Separate likely lighting, colour and form cues"
+  default_prompt: "Use $3d-reference-decomposition to separate likely lighting, colour and form cues and record the evidence."

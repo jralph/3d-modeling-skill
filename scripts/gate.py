@@ -300,6 +300,12 @@ def check(root, stage, plan, previous):
         if stage == 'reference':
             target_checks(root,plan,subject,row,views,hashes)
             reconstruction(root,subject,row,views,hashes)
+            from decisions import reference
+            reference(root,row,views,hashes)
+        from decisions import check_history, regions
+        check_history(root,row,stage,subject,hashes)
+        if stage != 'reference':
+            regions(root,row,hashes)
         if stage in ('grey', 'textured'):
             for directory in row['analysis'].values():
                 resolved = (root / directory).resolve()

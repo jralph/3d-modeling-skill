@@ -1,0 +1,16 @@
+---
+name: 3d-reference-consistency
+description: Compare composition across reference views. Use for camera disagreement, conflicting illustrations or progressive generation.
+---
+
+# Reference consistency
+
+Follow the [production contract](../../references/production.md) and [composition and revision protocol](../../references/composition.md). Stay within the active stage. A scoped experiment provides evidence only.
+
+1. Start with a written hierarchy. Preserve the brief and original design, then name canonical views for distinct questions. A front view can govern spacing while the profile governs projection. Record intentional asymmetry. Never average conflicting identity cues.
+2. For new art establish front and profile first, then both 54° obliques and back. Test the early volume and cross-view consistency before generating elevated and detail studies. Repair only failed views. Preserve approved sources unless explicitly asked to replace them. With existing references skip generation and review the complete set.
+3. Compare crop, scale, pose, proportions, silhouette, negative space and the order of overlapping parts. Track facial expression, braid side, seams, joints, attachment points and grip. Use the study command on every view. Cross-project only cameras compatible with the same subject and pose.
+4. Investigate hot areas against neighbours and the original artwork. Distinguish a real design contradiction from a pose change, crop error or hull overfill. A strand or fold can move. A swapped part, changed age, missing limb gap or displaced eye may be conspicuous even inside a small numerical band.
+5. Mark each view match, minor, conflict or unknown. Record what changed and why it does or does not affect composition. Resolve real conflicts at source. Preserve useful secondary views with limitations. Reject unresolved changes to the intended design.
+
+Return the observations, limitations, decision and evidence paths to the shared ledger.

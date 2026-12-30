@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inverse rendering"
+  short_description: "Fit bounded camera and shape parameters"
+  default_prompt: "Use $3d-inverse-rendering to fit bounded camera and shape parameters and record the evidence."

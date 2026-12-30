@@ -26,3 +26,7 @@ For each step capture the same angles, record the expected changes, inspect a sm
 Use the [diagnostic protocol](../../references/specialists.md) for the nine step records and facial maps. Never infer hidden temple depth from a single image. Report which camera actually constrains it.
 
 For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.
+
+## Composition and revision checks
+
+Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.

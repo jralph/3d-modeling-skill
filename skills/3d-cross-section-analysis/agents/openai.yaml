@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cross-section analysis"
+  short_description: "Compare section contours with a reference envelope"
+  default_prompt: "Use $3d-cross-section-analysis to compare section contours with a reference envelope and record the evidence."

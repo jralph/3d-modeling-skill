@@ -15,3 +15,7 @@ Follow the [production contract](../../references/production.md) and [reconstruc
 6. Enter the assessment in the reference ledger. Only approved regions constrain modelling. A failed proxy may remain diagnostic when authoritative images suffice. Block unsupported required reconstruction outputs.
 
 Keep failures and their evidence. After two ineffective repairs change the method or report the unresolved limitation. Return decisions to the shared ledger.
+
+## Composition and revision checks
+
+Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.

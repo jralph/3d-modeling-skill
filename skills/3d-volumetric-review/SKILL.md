@@ -14,3 +14,7 @@ Follow the [production contract](../../references/production.md) and [reconstruc
 5. Record location, magnitude, units, support, counter-evidence, decision and retest. Reopen the earliest responsible step. Repeat on the same grid. Never approve from a percentile or let proxy agreement overrule an unresolved reference mismatch.
 
 Keep failures and their evidence. After two ineffective repairs change the method or report the unresolved limitation. Return decisions to the shared ledger.
+
+## Composition and revision checks
+
+Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.

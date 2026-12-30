@@ -2,6 +2,8 @@
 
 The [coordinator](production.md) owns stage transitions. Specialists contribute to one revision, one set of cameras and one ledger. Work may start with any entry point. Read relevant peers from the suite or the installed references/modules directory. Do not start nested production pipelines. A body, garment and fastener each need a component verdict, even when one agent creates all three.
 
+Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.
+
 ## Dispatch by component
 
 | Component | Lead | Additional guidance |
