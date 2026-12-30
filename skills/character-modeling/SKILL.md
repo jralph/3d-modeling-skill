@@ -28,3 +28,7 @@ Judge face, hair, body, clothing, armour and accessories separately wherever app
 Establish whole-body scale and weight first. Review the skull and facial anatomy before hair, then revisit the body, hands, feet and modesty layer individually. Test a neutral expression, both profiles, oblique views and the intended camera distance. Check the silhouette under the hair and between limbs. Inspect smooth form before the intended facet treatment. Require 3d-visual-review for the surface diagnostics and final assembly checks.
 
 At the textured stage check expression, gaze, skin, eye contrast, hair definition and colour boundaries on the reimported master. At LOD review track fingers, hair, facial silhouettes, skin weights and socket contacts. Deliver the linked base and equipped sheets separately.
+
+### Facial planes
+
+Use 3d-form-analysis on frontal, both obliques and profiles. Compare the cheekbone, infraorbital plane, cheek hollow, muzzle and jaw as connected surfaces. Preserve the reference's angular changes. Check for inflated cheeks, flattened lips, invented hollows and erased brow definition under grazing lights. Do not assume every face needs a hollow or every cheek a smooth arc.

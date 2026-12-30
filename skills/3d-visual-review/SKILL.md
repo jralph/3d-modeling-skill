@@ -48,3 +48,7 @@ Preserve raw depth, normals, AO and IDs unchanged. Apply a contrasting backgroun
 ## Evidence
 
 Use [the ledger](../../references/stages.md) and [reviewer instructions](../../references/review.md). For character or equipment subjects include all [sheet views](../../references/sheets.md). Use [target checks](../../references/targets.md) for the relevant technical requirements. Require high-res-low-poly facet evidence when that style is selected. The smooth, grey, MatCap, normal and reference images must all be reviewed. Review-only requests can inspect partial evidence but cannot confer a production pass.
+
+### Compare features to the reference
+
+Require both [relative maps](../../references/stages.md#reference-relative-review) alongside all absolute views. Review added and missing lines, orientation, strength, span, edge density, silhouette, proportion, apparent curvature, planar breaks and transition hardness. Check for over-smoothing. For each alert document whether anatomy, construction, paint, lighting, registration or uncertainty explains it. Confirm geometry against adjacent views. No automatic quality score or smoothing pass.

@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Ten agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -18,7 +18,7 @@ Alternatively, install only the entry points you want. For example, to review a 
 python3 3d-modeling-skill/install.py --dest .agents/skills 3d-visual-review high-res-low-poly
 ```
 
-Each installed directory is portable. The installer includes the shared tools, policies and companion guidance as supporting files. Only the selected entry points are registered. An agent can consult other guidance on demand without activating nine skills. For a folder-based importer, upload a generated directory. Copying a bare source subdirectory omits its shared dependencies.
+Each installed directory is portable. The installer includes the shared tools, policies and companion guidance as supporting files. Only the selected entry points are registered. An agent can consult other guidance on demand without activating ten skills. For a folder-based importer, upload a generated directory. Copying a bare source subdirectory omits its shared dependencies.
 
 The installer refuses to overwrite a directory. For upgrades build into a fresh destination, compare revisions and retain any local customisations. Keep one source revision across a project. Edit the source repository and regenerate the bundles.
 
@@ -31,6 +31,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [equipment-modeling](skills/equipment-modeling/SKILL.md) | Clothing, armour, weapons, attachments and fit |
 | [high-res-low-poly](skills/high-res-low-poly/SKILL.md) | Shape visual planes across many underlying polygons |
 | [3d-reference-generation](skills/3d-reference-generation/SKILL.md) | Plan cameras, generate or reuse references and check coverage |
+| [3d-form-analysis](skills/3d-form-analysis/SKILL.md) | Annotate planes, curvature, landmarks and uncertain evidence before construction |
 | [3d-geometry](skills/3d-geometry/SKILL.md) | Sculpt, construct, inspect and assemble unreduced masters |
 | [3d-visual-review](skills/3d-visual-review/SKILL.md) | Independent critique, heatmaps, surface checks and technical evidence |
 | [3d-texturing](skills/3d-texturing/SKILL.md) | UVs, materials, baking, final appearance and reimport |
@@ -53,7 +54,7 @@ The [coordinator's contract](references/production.md) controls one ledger acros
 3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
 4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
 
-For each character state or standalone equipment fit the [sheet requirements](references/sheets.md) retain 33 views, 54° obliques, eleven geometry passes and 429 images across thirteen sheets. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 thermal maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
+For each character state or standalone equipment fit the [sheet requirements](references/sheets.md) retain 33 views, 54° obliques, eleven geometry passes and 429 images across thirteen sheets. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
 
 ## Migration and maintenance
 
@@ -68,3 +69,7 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
+
+## Upgrading to 2.1
+
+Existing references can be retained. Annotate the original features with [3d-form-analysis](skills/3d-form-analysis/SKILL.md), add form_study to each reference subject, and revalidate the reference stage. Regenerate the surface reports with the bundled scripts and review both [relative maps](references/stages.md#reference-relative-review) before approving grey. The line and relief comparisons flag possible differences for review. Neither matching colours nor lower heatmap brightness establish likeness.

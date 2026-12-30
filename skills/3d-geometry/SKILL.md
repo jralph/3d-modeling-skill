@@ -9,6 +9,8 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 ## Stage 2 · Grey model
 
+Read the annotated form study first. Preserve straight sections and angular changes justified by the design. Inspect geometric cross-sections and smooth normals separately. Never round a form to hide a grid. Repair spacing or normals if the geometry already matches.
+
 Use all four matte overrides and seven diagnostic modes specified by 3d-visual-review. No texture generation, painting, baking, material development or level reduction during this stage. Inspect each construction step before adding detail.
 
 1. **Blockout.** Set scale using a known object, mating part or anatomical guide where relevant. Place the primary masses. Establish consistent cameras and framing. Check the envelope, proportions, silhouette, fit and negative space before investing in detail. Exclude guides and scenery from measurements and deliverables.

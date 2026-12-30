@@ -26,3 +26,5 @@ Compare landmarks, proportions, facial planes, seam paths, hair parting, asymmet
 Treat the base, each equipped state and each standalone fit as distinct subjects. Require every requested 33-view reference sheet before making any model. A single concept, a base-only sheet or a reused wearer image cannot cover the other subjects. Preserve approved generated studies as anchors. Supplement missing views in the same style. Check every panel against identity, anatomy, pose, outfit construction, handedness and material boundaries. Reject inconsistency, misframing or incomplete coverage. Repair only the affected unapproved panels and review the whole set again.
 
 Record originals, generated studies, inferred dimensions and unresolved conflicts separately. Return the frozen scope and reference verdict to the coordinator. Do not begin blockout before the reference gate passes.
+
+Run 3d-form-analysis on original and reused references. Record the annotated form_study and supporting evidence before approving coverage.

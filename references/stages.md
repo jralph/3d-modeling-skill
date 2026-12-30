@@ -81,7 +81,7 @@ python3 "$SKILL/scripts/surface.py" view "$D/surface" \
 
 Use linear for directly encoded RGB unit normals and srgb for a standard sRGB transfer curve on that encoding. Disable tone mapping. Use a fresh output directory. The tool caps the analysis grid at 720 pixels on its long side. Capture closer detail when needed. Optional --roi LEFT TOP RIGHT BOTTOM restricts numerical profiles only. Add --angle DEGREES for a suspected off-axis direction. The default tests twelve orientations in 15-degree increments. Strength is based on sustained signed edge contrast across three run lengths.
 
-Open surface/index.html to switch maps and adjust display brightness without changing the analysis. Inspect the 26 thermal PNGs per camera. Each of reference, grey, smooth, matcap and normals has vertical, horizontal, straight (strongest sampled direction), grid (perpendicular edge density) and repetition (three approximately equally spaced parallel responses) maps. The curvature.png map shows local normal change, saturating at 20 degrees per sample. It approximates visible bending, not intrinsic mesh curvature. Brighter means stronger within each map type. No universal brightness cutoff certifies quality. Inspect the forehead, cheeks, eyelids, chin and neck independently. Compare neighbouring views to distinguish camera alignment, lighting and actual modelling defects. Preserve the raw maps and surface.json reports.
+Open surface/index.html to switch maps and adjust display brightness without changing the analysis. Inspect the 26 absolute thermal PNGs and both [relative maps](#reference-relative-review) per camera. Each of reference, grey, smooth, matcap and normals has vertical, horizontal, straight (strongest sampled direction), grid (perpendicular edge density) and repetition (three approximately equally spaced parallel responses) maps. The curvature.png map shows local normal change, saturating at 20 degrees per sample. It approximates visible bending, not intrinsic mesh curvature. Brighter means stronger within each map type. No universal brightness cutoff certifies quality. Inspect the forehead, cheeks, eyelids, chin and neck independently. Compare neighbouring views to distinguish camera alignment, lighting and actual modelling defects. Preserve the raw maps and surface.json reports.
 
 Add a surface object to each grey subject. Its revision must match the current master. Include every camera ID under views. Put underlying form review images, paired comparisons, revision history, topology observations, repair and retest notes in evidence. For an intentionally planar object use the pre-facet form review and document why smooth and faceted results agree. If smooth and grey captures are pixel-identical, explain the reason in identical_reason for that view. Never duplicate a capture to satisfy the check.
 
@@ -92,7 +92,7 @@ Add a surface object to each grey subject. Its revision must match the current m
     "smooth_form":"PASS", "topology":"PASS",
     "obj":"base/master.obj", "mesh_maps":"base/mesh-maps",
     "report":"base/surface-review.md",
-    "views":{"head-front":{"verdict":"PASS","observation":"The brow edge follows the arch. No repeated transverse bands remain across the cheeks."}}
+    "views":{"head-front":{"verdict":"PASS","relative_lines":"Brow direction matches the oblique.","relative_form":"Cheek plane preserved in profile.","observation":"The brow edge follows the arch. No repeated transverse bands remain across the cheeks."}}
   }
 }
 ```
@@ -164,3 +164,14 @@ Include the following object in each grey subject record and add the actual over
 ```
 
 A disposable Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. Production reduction still requires textured approval.
+
+## Reference-relative review
+
+Include a non-empty form_study file path per reference subject in reference.json. For example, use "form_study":"base/planes.md" and list any companion overlays in evidence. Include annotated coordinates or diagrams, cue classification, confidence and cross-view checks. Older approvals need revalidation. The stage checker fingerprints the study.
+
+The same surface.py view command produces two additional mandatory PNGs beside the 26 absolute maps. Compare registered native evidence without local warping. Keep the common framing fixed across revisions.
+
+* **relative-lines.png** compares illustrated luminance with grey using twelve sampled orientations, local axial support as a length proxy, contrast strength and nearby position in both directions. Green indicates local agreement, red an extra model response, blue a missing response and yellow an offset or changed response. Black indicates no significant response, white weak or ambiguous evidence. Intensity tracks response strength within the class. This is a neighbourhood test, not exact segment assignment. Inspect clipped or mismatched silhouettes in the separate contour comparison.
+* **relative-form.png** estimates apparent relief at two scales from luminance slopes under a common frontal-light assumption. Red indicates stronger model variation, blue possible over-smoothing, green similar relief and grey unreliable or weak evidence. Black is background. These are shading proxies, not recovered physical normals, depth or signed curvature. Colour changes, conflicting scales and boundaries lower confidence. Unknown lighting, paint and material can still create false signals even in green areas.
+
+For each view record reference-relative line and form findings, including preserved intentional features, possible excess and missing detail, uncertainties and adjacent-view verification. Compare transition direction, density, proportion, planes, silhouette and hardness. Use actual normals, depth, grazing light, overlays and wireframe to separate form from shading. Fix only corroborated mismatches. Compare with the previous revision in the same framing. A darker map alone never passes review.

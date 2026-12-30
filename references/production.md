@@ -10,6 +10,10 @@ The 3d-modeling module owns sequencing. Specialists operate inside the current s
 
 For character and equipment work mark character true in scope.json and use sheet for every subject. Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
 
+## Reference fidelity
+
+Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. The term smooth form means a coherent master before style treatment, including any required planar and angular anatomy.
+
 ## Routing
 
 1. Determine relevant subjects and art direction. For anatomy use character-modeling. For gear use equipment-modeling. For faceted work also read high-res-low-poly. Keep these constraints active throughout.

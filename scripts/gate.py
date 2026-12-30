@@ -125,6 +125,9 @@ def inspect_surface(root, row, passes, hashes, label):
     names = {'reference', 'grey', 'smooth', 'matcap', 'normals'}
     outputs = {name + '-' + mode + '.png' for name in names for mode in modes}
     for key, finding in review['views'].items():
+        for field in ('relative_lines', 'relative_form'):
+            require(isinstance(finding.get(field), str) and finding[field].strip(),
+                    f'{label}/{key}: missing {field} review')
         require(finding['verdict'] == 'PASS' and isinstance(finding['observation'], str)
                 and finding['observation'].strip(), f'{label}/{key}: line review required')
         folder = root / row['analysis'][key]
@@ -133,7 +136,7 @@ def inspect_surface(root, row, passes, hashes, label):
         require(metrics['inputs'][1] == inputs['grey'], label + ': register to the native grey grid')
         inputs.update(reference=metrics['inputs'][0], ref_mask=metrics['inputs'][2],
                       mask=metrics['inputs'][3])
-        surface_files(folder / 'surface', inputs, outputs | {'curvature.png'}, hashes)
+        surface_files(folder / 'surface', inputs, outputs | {"curvature.png", "relative-lines.png", "relative-form.png"}, hashes)
 
 
 def check(root, stage, plan, previous):
@@ -151,6 +154,9 @@ def check(root, stage, plan, previous):
             require(isinstance(row[field], str) and row[field].strip(), label + ': missing ' + field)
         evidence = row['evidence']
         require(isinstance(evidence, list) and evidence, label + ': no evidence')
+        if stage == 'reference':
+            require(row.get('form_study'), label + ': missing annotated form study')
+            hashes.append(digest(root / row['form_study']))
         hashes.extend(digest(root / file) for file in evidence)
         if stage == 'lod':
             views = plan['lod_views'][subject]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Form Analysis"
+  short_description: "Trace planes, edges and transitions in reference views"
+  default_prompt: "Use $3d-form-analysis to annotate the reference forms and identify uncertain features."

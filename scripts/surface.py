@@ -1,5 +1,6 @@
 """Surface diagnostics for the grey review. Python 3.9+, Pillow, NumPy, SciPy."""
 import argparse
+from correspondence import compare as correspondence
 import hashlib
 import json
 import os
@@ -68,7 +69,7 @@ def scan(a, mask, angles):
         a = a[tuple(nearest)]
     a = nd.gaussian_filter(a, (.72 * scale, .72 * scale, 0))
     best = np.zeros(mask.shape, dtype='f')
-    result = {}
+    result = dict(direction=best.copy(), span=best.copy())
     for angle in angles:
         def turn(x, degree):
             if not degree:
@@ -93,6 +94,16 @@ def scan(a, mask, angles):
         for key, field in [('straight', np.maximum(v, horiz)), ('grid', grid),
                            ('repetition', np.maximum(vr, tr.T))]:
             z = turn(field, -angle)[y:y+h, x:x+w] * valid
+            if key == 'straight':
+                stronger = z > result.get(key, best)
+                vertical = v >= horiz
+                # Fraction of a 49px axial neighbourhood with sustained support.
+                width = max(3, round(49*scale))
+                support = np.where(vertical, nd.uniform_filter1d((v>.17).astype('f'),width,axis=0),
+                                    nd.uniform_filter1d((horiz>.17).astype('f'),width,axis=1))
+                direction = turn(vertical.astype('f'), -angle)[y:y+h,x:x+w] >= .5
+                result['direction'][stronger] = np.where(direction,90+angle,angle)[stronger]
+                result['span'][stronger] = turn(support,-angle)[y:y+h,x:x+w][stronger]
             result[key] = np.maximum(result.get(key, best), z)
     return result
 
@@ -105,21 +116,25 @@ def viewer(folder):
 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
 figure{margin:0}img{width:100%;display:block}figcaption{margin:12px 0;color:#ffcb87}
 select{padding:7px;font:inherit}label{display:inline-block;margin:8px}</style>
-<h1>Surface diagnostics</h1>
+<h1>Reference comparison</h1>
+<section><figure><img src="relative-lines.png" alt="Line comparison"><figcaption>Lines · green matched, red extra, blue missing, yellow displaced or changed, white uncertain</figcaption></figure>
+<figure><img src="relative-form.png" alt="Apparent relief comparison"><figcaption>Apparent relief · green similar, red stronger, blue weaker, grey uncertain</figcaption></figure></section>
+<p>Check the source, silhouette and adjacent angles before editing. Paint and light can mimic form.</p>
+<h2>Absolute responses</h2>
 <select id="mode" aria-label="Diagnostic"><option value="straight">Straight lines</option>
 <option value="vertical">Vertical</option><option value="horizontal">Horizontal</option>
 <option value="grid">Grid density</option><option value="repetition">Repetition</option></select>
 <label>Display brightness <input id="gain" type="range" min="50" max="200" value="100"></label>
 <p>Brighter means a stronger response. Check suspicious regions against the native views.
-The final panel always shows local normal changes.</p><section></section>
+The final panel always shows local normal changes.</p><section id="absolute"></section>
 <script>
 const mode=document.querySelector('#mode'), gain=document.querySelector('#gain');
 for(const source of ['normals','reference','smooth','grey','matcap','curvature']){
  const f=document.createElement('figure'), t=document.createElement('figcaption'), img=new Image();
  t.textContent=source.toUpperCase();img.alt=source;img.dataset.source=source;
- f.append(t,img);document.querySelector('section').append(f);
+ f.append(t,img);document.querySelector('#absolute').append(f);
 }
-function refresh(){for(const img of document.images){
+function refresh(){for(const img of document.querySelectorAll("img[data-source]")){
  const s=img.dataset.source;
  img.src=s==='curvature'?'curvature.png':s+'-'+mode.value+'.png';
  img.style.filter='brightness('+gain.value+'%)';
@@ -149,6 +164,7 @@ def view(args):
     def save(name, field):
         Image.fromarray(thermal(field)).save(args.output / name)
         outputs.append(name)
+    fields = {}
     for name in SOURCES:
         pixels = images[name].resize(size)
         mask = masks['ref_mask' if name == 'reference' else 'mask']
@@ -168,7 +184,9 @@ def view(args):
         else:
             a = np.asarray(pixels.convert('L'), dtype='f')[..., None]
         maps = scan(a, mask, angles)
-        for mode, field in maps.items():
+        fields[name] = maps
+        for mode in MAPS:
+            field = maps[mode]
             save(name + '-' + mode + '.png', field / (.08 if mode == 'grid' else .76))
         profiles[name] = {}
         for key, axis in (('vertical', 0), ('horizontal', 1)):
@@ -179,9 +197,12 @@ def view(args):
                     raise ValueError('ROI outside analysis grid')
                 field = field[t:b, l:r]
             profiles[name][key] = field.mean(axis=axis).round(5).tolist()
+    relative = correspondence(images, {'reference':masks['ref_mask'],'grey':masks['mask']},
+                              fields, size, args.output)
+    outputs.extend(['relative-lines.png','relative-form.png'])
     viewer(args.output)
     emit(args.output, inputs, outputs, size=size, angles=angles, roi=args.roi,
-         normal_encoding=args.normal_encoding, profiles=profiles)
+         normal_encoding=args.normal_encoding, relative=relative, profiles=profiles)
 
 
 def mesh(args):

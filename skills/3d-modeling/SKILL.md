@@ -13,6 +13,7 @@ Start by identifying the requested deliverable, active stage and existing eviden
 
 | Work | Load when relevant |
 | --- | --- |
+| All reference sets, including reused views | 3d-form-analysis |
 | People and identity | character-modeling |
 | Outfits, tools, weapons and fitting | equipment-modeling |
 | Deliberate planar styling | high-res-low-poly |

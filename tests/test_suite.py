@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 9)
+        self.assertEqual(len(install.MODULES), 10)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
                 d = base / name
                 self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
                 self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
-                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 8)
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 9)
                 for script in (ROOT/'scripts').glob('*.py'):
                     self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
             with self.assertRaises(FileExistsError):
@@ -120,9 +120,12 @@ class Suite(unittest.TestCase):
                                                coverage='complete',backdrop='black')} for k in modes})
         (d/'findings.md').write_text('Synthetic rectangular tile test fixture.')
         passed = dict(verdict='PASS', reviewer='fixture',revision='v1',report='findings.md',blockers=[])
-        row = dict(passed,comparison='tile',retest='fixture',views={'front':'ref.png'},evidence=['findings.md'])
+        row = dict(passed,form_study='findings.md',comparison='tile',retest='fixture',views={'front':'ref.png'},evidence=['findings.md'])
         write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
         parent = gate('reference','--pass-review')
+        (d/"findings.md").write_text("Changed plane evidence")
+        gate("grey",fail="evidence changed")
+        (d/"findings.md").write_text("Synthetic rectangular tile test fixture.")
         run('compare.py','ref.png','grey.png','mask.png','mask.png','points.json','pair')
         run('surface.py','mesh','tile.obj','mesh')
         run('surface.py','view','pair/surface','--reference','ref.png','--mask','mask.png',
@@ -132,7 +135,7 @@ class Suite(unittest.TestCase):
                    discrepancies=[],views={'front':'grey.png'},contrast='contrast.json',comparisons='findings.md',
                    passes={k:{'front':k+'.png'} for k in modes[1:]},
                    surface=dict(passed,mesh_maps='mesh',obj='tile.obj',smooth_form='PASS',topology='PASS',
-                                views={'front':dict(verdict='PASS',observation='flat plane')}))
+                                views={'front':dict(verdict='PASS',observation='flat plane', relative_lines='edges match', relative_form='flat centre')}))
         def record():
             write('grey.json',dict(parent=parent,subjects={'tile':row}))
         record()
@@ -145,5 +148,11 @@ class Suite(unittest.TestCase):
         write('regions.json', ['tile','different'])
         gate('textured',fail='stale facet')
         write('regions.json', ['tile','tile'])
+        for name in ('relative-form.png','relative-lines.png'):
+            location = d/'pair/surface'/name
+            data = location.read_bytes()
+            location.write_bytes(b'changed')
+            gate('textured',fail='altered diagnostic')
+            location.write_bytes(data)
         (d/'pair/surface/normals-straight.png').unlink()
         gate('textured',fail='normals-straight.png')
