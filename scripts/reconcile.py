@@ -97,6 +97,12 @@ def check(root, row, views, hashes, character=False):
                                                   local(root, spec['source']), excluded)
             need(spec['independent'] is True and note(spec['provenance']), 'Check guide provenance')
             hashes.extend([digest, rig['source_sha256']])
+            kind = spec.get('kind', 'neutral')
+            need(kind in ('neutral','calibrated') and (kind == 'calibrated') == ('trial' in spec),
+                 'A calibrated guide needs its own trial evidence')
+            if kind == 'calibrated':
+                from guide_trial import check as check_trial
+                check_trial(root, spec['trial'], digest, hashes, excluded, first)
             rigs[name] = rig
             guide_pixels.update(signatures)
         need(not source_pixels & guide_pixels, 'A spatial guide cannot double as artwork')

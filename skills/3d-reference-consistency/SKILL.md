@@ -7,6 +7,8 @@ description: Compare composition across reference views. Use for camera disagree
 
 For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.
 
+If both sides agree but the identity has moved, check the underlying [head volume](../../references/calibrated-guides.md) against unused artwork. Isolate width, height and depth before another full fit. Never force matching local detail across the face.
+
 For anatomical work, record [regional authority and camera uncertainty](../../references/rotation.md) before modelling. Check withheld landmarks. A diagnostic angle never changes a required sheet view.
 
 Follow the [production contract](../../references/production.md) and [composition and revision protocol](../../references/composition.md). Stay within the active stage. A scoped experiment provides evidence only.

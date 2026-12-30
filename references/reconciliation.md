@@ -12,6 +12,8 @@ For an older six-angle set, retain the six. Add 35° with front and the correspo
 
 Use an independent stock head, mannequin, simple volume or previously established dimensional proxy. Keep the source, provenance, unit scale, orientation, frame and pivot. Use one rigid subject per turn. Frame each crop separately. Use separate rigs for different poses or fits. Never place a wearer inside an isolated equipment reference. An existing reconstruction may help only where supported by independent reference evidence. A splat can check visibility. A signed distance field can check volume. Neither establishes an unseen feature.
 
+If the stock proportions obscure identity or opposite sides drift, [test a calibrated head](calibrated-guides.md). Reserve independent drawings before adjusting it. Report separately how well the rig matches the artwork, how closely each illustration follows the rig and how well opposite illustrations agree. A calibrated head requires kind calibrated and a trial record in its rig entry. Unmodified guides can retain the neutral format.
+
 In a disposable Blender session use a saved scene, square pixels, upright unit-scale orthographic camera on the negative Y axis looking towards the pivot, Z up. Frame all views with clear margins and one contrast background. Remove lens shift, border, camera animation and render effects that move pixels. Set live scene resolution to the intended output. The capture script writes a fresh directory with PNGs and guides.json.
 
 ~~~sh

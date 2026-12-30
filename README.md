@@ -2,7 +2,13 @@
 
 Forty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.7
+## What's new in 3.8
+
+[Fit an independent head guide](references/calibrated-guides.md) when opposite drawings suggest different skulls. Preserve the stock version, constrain only supported dimensions, and compare both against unused views. The reference check now verifies declared calibrated trials. A better pair of illustrations can still depict the wrong head.
+
+Existing neutral rigs keep their format. Declare a fitted head as calibrated and supply trial evidence before adopting it. Preserve the original drawings and any existing production model.
+
+## Added in 3.7
 
 [Reconcile the reference library](references/reconciliation.md) before modelling. Keep the first artwork, guide a new set with an independent neutral camera rig, then test both without showing critics the candidate. Review the skull silhouette alongside individual facial features. Distinguish changes in framing from changes in anatomy. Retain supported asymmetry.
 
