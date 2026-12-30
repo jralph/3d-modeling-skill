@@ -30,11 +30,15 @@ Create scope.json in the project root. List every subject before starting. For a
 
 Run `python3 scripts/gate.py PROJECT STAGE` from the tool root. Use reference, grey, textured or lod, in order. After a successful --pass-review the checker writes STAGE.approved. Preserve each file with the ledger. Only rerun --pass-review after a fresh review. A zero exit on entry verifies prior stages and prints the parent fingerprint for the new record. A failure blocks entry. Restore missing evidence or repeat the earliest invalid review. Never copy a new fingerprint into an old decision.
 
+## Required reference and specialist evidence
+
+Generate [reference targets](specialists.md#reference-targets) for every view before entering grey. Follow the [ordered reviews](specialists.md#ordered-evidence) alongside the records below. Include facial comparisons for faces and projected distribution plus mesh labels for high-res-low-poly. These records are cumulative.
+
 ## Geometry and textured evidence
 
 Keep the four existing stage names. The grey stage includes grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids and smooth PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with the other ten pass maps keyed like views. Use equal dimensions and distinct native outputs for all eleven modes except a documented identical smooth and grey pair.
 
-For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey judge form and construction across all eleven passes. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
+For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey inspect structure across all eleven passes and judge 1:1 appearance on the styled grey master. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
 
 ```json
 {
@@ -44,11 +48,11 @@ For BOTH grey and textured, include the following fields in each subject record 
 }
 ```
 
-The comparisons file must record reference and capture IDs, overlay and crop paths, observed feature differences and retests per view. Include the actual comparison images and capture metadata in evidence. The checker verifies records and detects duplicate pixels within each ten-pass group. Reviewers verify lighting, camera alignment and likeness. Old grey-only reviews require fresh inspection before continuing.
+The comparisons file must record reference and capture IDs, overlay and crop paths, observed feature differences and retests per view. Include the actual comparison images and capture metadata in evidence. The checker verifies records and detects duplicate pixels within each eleven-pass group. Reviewers verify lighting, camera alignment and likeness. Old grey-only reviews require fresh inspection before continuing.
 
 ## Comparison protocol
 
-Use Pillow, NumPy and SciPy with scripts/compare.py. For every grey and textured view, preserve the originals and record one global camera, scale and translation registration on a common pixel grid. Keep the entire subject visible. Never warp features, crop away defects or rescale parts independently. Verify white foreground masks against black backgrounds including holes. Use actual object mattes or reviewed reference outlines. A colour threshold alone can misclassify clothing or shadows.
+Use Pillow, NumPy and SciPy with scripts/compare.py. For every grey and textured view, preserve the originals and record one global camera, scale and translation registration on a common pixel grid. Set the shared grid before locking the targets. Match the render camera to that grid. Keep the entire intended subject visible. Never warp features, crop away defects or rescale parts independently. Verify white foreground masks against black backgrounds including holes. Use actual object mattes or reviewed reference outlines. A colour threshold alone can misclassify clothing or shadows.
 
 Provide points.json with named reference and candidate pixel coordinates measured from top left, for example `{"chin":[[91,210],[94,212]],"left_eye":[[75,96],[73,94]]}`. Use structural landmarks for non-character objects. Include points independent of registration. Run from the tool root with actual project paths, using a fresh output directory per view. Add --finish only for matched-light textured comparisons.
 
@@ -83,13 +87,13 @@ Use linear for directly encoded RGB unit normals and srgb for a standard sRGB tr
 
 Open surface/index.html to switch maps and adjust display brightness without changing the analysis. Inspect the 26 absolute thermal PNGs and both [relative maps](#reference-relative-review) per camera. Each of reference, grey, smooth, matcap and normals has vertical, horizontal, straight (strongest sampled direction), grid (perpendicular edge density) and repetition (three approximately equally spaced parallel responses) maps. The curvature.png map shows local normal change, saturating at 20 degrees per sample. It approximates visible bending, not intrinsic mesh curvature. Brighter means stronger within each map type. No universal brightness cutoff certifies quality. Inspect the forehead, cheeks, eyelids, chin and neck independently. Compare neighbouring views to distinguish camera alignment, lighting and actual modelling defects. Preserve the raw maps and surface.json reports.
 
-Add a surface object to each grey subject. Its revision must match the current master. Include every camera ID under views. Put underlying form review images, paired comparisons, revision history, topology observations, repair and retest notes in evidence. For an intentionally planar object use the pre-facet form review and document why smooth and faceted results agree. If smooth and grey captures are pixel-identical, explain the reason in identical_reason for that view. Never duplicate a capture to satisfy the check.
+Add a surface object to each grey subject. Its revision must match the current master. Include every camera ID under views. Put underlying form review images, paired comparisons, revision history, topology observations, repair and retest notes in evidence. Document which changes between smooth and styled captures are intentional and verify them against the reference. If smooth and grey captures are pixel-identical, explain the reason in identical_reason for that view. Never duplicate a capture to satisfy the check.
 
 ```json
 {
   "surface": {
     "revision":"r3", "verdict":"PASS", "blockers":[],
-    "smooth_form":"PASS", "topology":"PASS",
+    "structure":"PASS", "topology":"PASS",
     "obj":"base/master.obj", "mesh_maps":"base/mesh-maps",
     "report":"base/surface-review.md",
     "views":{"head-front":{"verdict":"PASS","relative_lines":"Brow direction matches the oblique.","relative_form":"Cheek plane preserved in profile.","observation":"The brow edge follows the arch. No repeated transverse bands remain across the cheeks."}}
@@ -157,7 +161,7 @@ For `"style":"high-res-low-poly"` only, annotate the evaluated OBJ used for the 
 
 Run `python3 scripts/facets.py base/master.obj base/regions.json base/facets.json` from the tool root with actual project paths. Inspect the report even on rejection. It counts support triangles, tests shared-edge connectivity and reports geometric bends inside and between regions. It cannot infer intent, evaluate custom normals or judge appearance. Verify the labels against visible edges, surface normals and wireframe overlays. Reject one face per visible plane, disconnected groups, misleading labels or tessellation leaking through. Two connected faces are a minimum structural check. Prefer many supporting faces as needed for fidelity.
 
-Include the following object in each grey subject record and add the actual overlay images and pre-styling smooth evidence to the evidence list. The checker recomputes the report from the current geometry and labels.
+Include the following object in each grey subject record and add the actual overlay images and foundation evidence to the evidence list. The checker recomputes the report from the current geometry and labels.
 
 ```json
 {"facets":{"revision":"r3","labels":"base/regions.json","measurements":"base/facets.json","report":"base/facet-review.md","verdict":"PASS","blockers":[]}}

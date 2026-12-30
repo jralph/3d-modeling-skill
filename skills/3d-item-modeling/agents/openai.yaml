@@ -1,0 +1,4 @@
+interface:
+  display_name: "Item modelling"
+  short_description: "Model items with correct scale, interfaces and fit"
+  default_prompt: "Use $3d-item-modeling to model items with correct scale, interfaces and fit within the active modelling stage."

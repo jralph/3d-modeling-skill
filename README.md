@@ -1,6 +1,6 @@
 # 3D modelling skills
 
-Ten agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Nineteen agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
 ## Install
 
@@ -18,7 +18,7 @@ Alternatively, install only the entry points you want. For example, to review a 
 python3 3d-modeling-skill/install.py --dest .agents/skills 3d-visual-review high-res-low-poly
 ```
 
-Each installed directory is portable. The installer includes the shared tools, policies and companion guidance as supporting files. Only the selected entry points are registered. An agent can consult other guidance on demand without activating ten skills. For a folder-based importer, upload a generated directory. Copying a bare source subdirectory omits its shared dependencies.
+Each installed directory is portable. The installer includes the shared tools, policies and companion guidance as supporting files. Only the selected entry points are registered. An agent can consult other guidance on demand without activating every skill. For a folder-based importer, upload a generated directory. Copying a bare source subdirectory omits its shared dependencies.
 
 The installer refuses to overwrite a directory. For upgrades build into a fresh destination, compare revisions and retain any local customisations. Keep one source revision across a project. Edit the source repository and regenerate the bundles.
 
@@ -36,6 +36,15 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-visual-review](skills/3d-visual-review/SKILL.md) | Independent critique, heatmaps, surface checks and technical evidence |
 | [3d-texturing](skills/3d-texturing/SKILL.md) | UVs, materials, baking, final appearance and reimport |
 | [3d-optimization](skills/3d-optimization/SKILL.md) | LODs, transition tests and measured runtime budgets |
+| [3d-facial-modeling](skills/3d-facial-modeling/SKILL.md) | Skull, orbital structure, wrapped lids, likeness and landmark displacement |
+| [3d-body-modeling](skills/3d-body-modeling/SKILL.md) | Proportions, joints, hands, feet and deformation |
+| [3d-hair-modeling](skills/3d-hair-modeling/SKILL.md) | Hairline, parting, locks, braids and attachment |
+| [3d-clothing-modeling](skills/3d-clothing-modeling/SKILL.md) | Pattern, layers, fit and garment construction |
+| [3d-item-modeling](skills/3d-item-modeling/SKILL.md) | Functional props, grips, pivots and sockets |
+| [3d-cloth](skills/3d-cloth/SKILL.md) | Drape, weave direction, tension and compression |
+| [3d-leather](skills/3d-leather/SKILL.md) | Panel thickness, edge turns, straps and flex |
+| [3d-metal](skills/3d-metal/SKILL.md) | Plate construction, highlight breaks and articulating fittings |
+| [3d-wood](skills/3d-wood/SKILL.md) | Grain direction, growth, carved forms and joins |
 
 ## Example requests
 
@@ -49,8 +58,8 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 
 The [coordinator's contract](references/production.md) controls one ledger across all subjects. Each stage requires visual comparison and correction before progression.
 
-1. Freeze the **full reference library**. Reuse approved material where available. Report missing views.
-2. Review the **untextured master**. Verify anatomy, smooth form, component fit, intentional facets, diagnostics and assembly. For the high-resolution low-poly style run the [facet check](references/stages.md#facet-comparison). Preserve the dense master during any disposable styling experiment.
+1. Freeze the **full reference library**. Reuse approved material where available. Report missing views. Generate and inspect [reference targets](references/specialists.md#reference-targets) before modelling.
+2. Review the **untextured master**. Verify anatomy, structural integrity, component fit, intentional facets, diagnostics and assembly. For the high-resolution low-poly style run the [facet check](references/stages.md#facet-comparison). Preserve the dense master during any disposable styling experiment.
 3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
 4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
 
@@ -70,6 +79,10 @@ python3 -B -m unittest discover -s tests -v
 
 The suite checks standalone and full installs, camera coverage, review adapters, surface evidence and facet rejection. The Blender integration test runs when Blender is available. No model provider credentials are required.
 
-## Upgrading to 2.1
+## Upgrading to 2.2
+
+Keep the original artwork. Rebuild the reference ledger with per-camera targets and mark face components in scope. Revalidate in stage order. Replace smooth_form with structure after structural review. Record the [ordered specialist reviews](references/specialists.md) and retain the editable foundation. Judge the fully styled grey model for likeness. The new facial displacement and projected facet comparisons complement the existing mesh checks. Old approvals cannot be carried forward unchanged.
+
+## Upgrading from versions before 2.1
 
 Existing references can be retained. Annotate the original features with [3d-form-analysis](skills/3d-form-analysis/SKILL.md), add form_study to each reference subject, and revalidate the reference stage. Regenerate the surface reports with the bundled scripts and review both [relative maps](references/stages.md#reference-relative-review) before approving grey. The line and relief comparisons flag possible differences for review. Neither matching colours nor lower heatmap brightness establish likeness.

@@ -26,7 +26,7 @@ class Suite(unittest.TestCase):
                     self.assertTrue((page.parent / dest.split('#')[0]).exists(), (page, dest))
 
     def test_install_all_and_one(self):
-        self.assertEqual(len(install.MODULES), 10)
+        self.assertEqual(len(install.MODULES), 19)
         self.check_links(ROOT / 'skills')
         self.check_links(ROOT / 'references')
         for index, selected in enumerate([[]] + [[m] for m in install.MODULES]):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
                 d = base / name
                 self.assertIn('name: ' + name + '\n', (d / 'SKILL.md').read_text('utf8'))
                 self.assertIn('$'+name+' ', (d / 'agents/openai.yaml').read_text('utf8'))
-                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 9)
+                self.assertEqual(len(list((d/'references/modules').glob('*.md'))), 18)
                 for script in (ROOT/'scripts').glob('*.py'):
                     self.assertEqual(script.read_bytes(), (d/'scripts'/script.name).read_bytes())
             with self.assertRaises(FileExistsError):
@@ -122,6 +122,11 @@ class Suite(unittest.TestCase):
         passed = dict(verdict='PASS', reviewer='fixture',revision='v1',report='findings.md',blockers=[])
         row = dict(passed,form_study='findings.md',comparison='tile',retest='fixture',views={'front':'ref.png'},evidence=['findings.md'])
         write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
+        gate('reference','--pass-review',fail='targets')
+        row['targets']={'front':'.'}
+        write('target.json',dict(reference='ref.png',mask='mask.png',regions={'tile':[0,0,80,80]}))
+        run('form_review.py','target','.')
+        write('reference.json',dict(parent=gate('reference'),subjects={'tile':row}))
         parent = gate('reference','--pass-review')
         (d/"findings.md").write_text("Changed plane evidence")
         gate("grey",fail="evidence changed")
@@ -134,7 +139,7 @@ class Suite(unittest.TestCase):
         row.update(assembly=passed,components={'plane':passed},analysis={'front':'pair'},matches={'front':'1:1'},
                    discrepancies=[],views={'front':'grey.png'},contrast='contrast.json',comparisons='findings.md',
                    passes={k:{'front':k+'.png'} for k in modes[1:]},
-                   surface=dict(passed,mesh_maps='mesh',obj='tile.obj',smooth_form='PASS',topology='PASS',
+                   surface=dict(passed,mesh_maps='mesh',obj='tile.obj',structure='PASS',topology='PASS',
                                 views={'front':dict(verdict='PASS',observation='flat plane', relative_lines='edges match', relative_form='flat centre')}))
         def record():
             write('grey.json',dict(parent=parent,subjects={'tile':row}))
@@ -143,8 +148,29 @@ class Suite(unittest.TestCase):
         run('facets.py','tile.obj','regions.json','facets.json')
         row['facets'] = dict(passed,labels='regions.json',measurements='facets.json')
         record()
+        gate('grey','--pass-review',fail='style_steps')
+        from form_review import STYLE_STEPS
+        row['foundation_source']='tile.obj'
+        row['style_steps']=[dict(passed,step=k,observation='test '+k) for k in STYLE_STEPS]
+        row['surface']['views']['front']['distribution']='no interior detail'
+        write('pair/distribution.json', {'regions':{'tile':[0,0,80,80]}})
+        run('form_review.py','distribution','pair')
+        record()
         gate('grey','--pass-review')
         gate('textured')
+        write('pair/distribution.json', {'regions':{'tile':[5,5,75,75]}})
+        gate('textured',fail='Stale or altered')
+        (d/'pair/distribution').rename(d/'pair/original')
+        run('form_review.py','distribution','pair')
+        gate('grey','--pass-review',fail='changed target regions')
+        (d/'pair/distribution').rename(d/'pair/changed')
+        (d/'pair/original').rename(d/'pair/distribution')
+        write('pair/distribution.json', {'regions':{'tile':[0,0,80,80]}})
+        row['style_steps'].reverse()
+        record()
+        gate('grey','--pass-review',fail='unordered')
+        row['style_steps'].reverse()
+        record()
         write('regions.json', ['tile','different'])
         gate('textured',fail='stale facet')
         write('regions.json', ['tile','tile'])

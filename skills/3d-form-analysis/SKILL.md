@@ -5,6 +5,8 @@ description: Map reference planes, silhouettes and transitions before modelling 
 
 # Study the reference form
 
+Use the [specialist protocol](../../references/specialists.md). Generate and review target maps as soon as each reference is available, including reused art. Lock regions and facial landmarks before geometry. Compare blockout and each revision to these targets. Inspect facial displacement and facet distribution where applicable. Resolve disputed edges using other angles.
+
 Follow the [production contract](../../references/production.md). This is part of reference review, including when reusing approved images. It creates no extra production stage. For analysis alone deliver the study and uncertainties.
 
 1. Preserve originals. Register cameras globally. Annotate copies or supply an overlay keyed to named views and pixel coordinates. Mark landmarks, primary plane boundaries, convex masses, concavities, intentional straight edges, edge direction and length, sharp versus soft transitions and quiet areas. Record expected feature density by region and silhouette inflections.

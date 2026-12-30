@@ -1,0 +1,18 @@
+---
+name: 3d-body-modeling
+description: Build character anatomy, skeletal proportions, hands, feet and deformation-ready body geometry. Use for stance, joint placement and silhouette corrections.
+---
+
+# Body modelling
+
+Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.
+
+1. Freeze scale, stance, floor, camera and the character's minimal opaque base garments. Mark crown, chin, sternum, iliac crests, joint centres, palms, heels and toe tips. Compare segment lengths to the actual design.
+2. Pose an internal skeleton. Check the ribcage and pelvis tilt, spinal balance and load through each foot in front, profile and top views. Resolve pose discrepancies before changing limb length.
+3. Build articulated masses. Trace the clavicle into the shoulder cap, upper arm into elbow, forearm rotation into wrist, and thigh into knee, calf and ankle. Place planes where muscle, bone or the reference calls for a directional change. Check sections above and below each joint.
+4. Build hand arches, thumb opposition, finger taper, knuckles and separate digits. Model the heel, instep, ball and toe fan. Review palm, sole and both side views. Check hand-to-item contacts with 3d-item-modeling.
+5. Inspect neutral, flexed and extended poses on a test rig or articulated duplicate. Check for volume loss, collapsing armpits, twisting wrists, clipping and ground contact. Preserve the neutral source. If motion data is unavailable mark deformation unverified.
+
+Reject cylindrical sections, copied joint bands or distorted proportions unsupported by the reference. Retest both the uncluttered base and each affected garment fit. Return named joint and attachment positions, scale, body revision and failed views to character-modeling.
+
+For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.

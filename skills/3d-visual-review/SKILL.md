@@ -5,6 +5,8 @@ description: Independently evaluate references, models, materials and LODs. Use 
 
 # 3D visual review
 
+Use the [specialist protocol](../../references/specialists.md). Generate and review target maps as soon as each reference is available, including reused art. Lock regions and facial landmarks before geometry. Compare blockout and each revision to these targets. Inspect facial displacement and facet distribution where applicable. Resolve disputed edges using other angles.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 ### Evidence and blind review
@@ -33,7 +35,7 @@ Inspect each quartet together. Trace suspected dents, gaps, floating layers or p
 
 For every planned camera also capture **smooth** (neutral smooth shading), **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
 
-**Every grey review requires the [surface checks](../../references/stages.md#mandatory-surface-checks) before texturing.** Capture smooth shading on the final unreduced mesh alongside its intended grey finish with identical framing and neutral lighting. This diagnostic cannot replace the earlier smooth sculpt review. Run scripts/surface.py on the evaluated mesh and every planned view, including separate equipment fits. Inspect the normal-derived straight-line map first, then vertical, horizontal, oblique, grid, repetition and curvature evidence against the original, smooth, grey and MatCap views. Inspect silhouette curvature separately along the reference overlay, particularly the jaw, calves, fingers and garment edges.
+**Every grey review requires the [surface checks](../../references/stages.md#mandatory-surface-checks) before texturing.** Capture smooth shading on the final unreduced mesh alongside its intended grey finish with identical framing and neutral lighting. Use this diagnostic for structural inspection. Judge appearance on styled grey. Run scripts/surface.py on the evaluated mesh and every planned view, including separate equipment fits. Inspect the normal-derived straight-line map first, then vertical, horizontal, oblique, grid, repetition and curvature evidence against the original, smooth, grey and MatCap views. Inspect silhouette curvature separately along the reference overlay, particularly the jaw, calves, fingers and garment edges.
 
 Trace unexpected patterns across adjoining camera angles, topology and the mesh maps. A bright feature calls for inspection. Reject conspicuous grids, abrupt curvature changes or uniform segmentation absent from the reference. Record why intentional features pass. Correct underlying anatomy or topology before shading, regenerate affected evidence and repeat the review. No missing view, unresolved defect or failed surface decision can advance to textures or LODs.
 

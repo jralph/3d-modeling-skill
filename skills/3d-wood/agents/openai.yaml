@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wood construction"
+  short_description: "Construct wood forms from growth and joinery"
+  default_prompt: "Use $3d-wood to construct wood forms from growth and joinery within the active modelling stage."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloth construction"
+  short_description: "Build fabric folds from constraints and gravity"
+  default_prompt: "Use $3d-cloth to build fabric folds from constraints and gravity within the active modelling stage."

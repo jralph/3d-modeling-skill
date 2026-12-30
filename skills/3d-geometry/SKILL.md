@@ -5,6 +5,8 @@ description: Build, sculpt and inspect full-resolution untextured meshes, editab
 
 # 3D geometry and sculpting
 
+Use the [specialist protocol](../../references/specialists.md). Generate and review target maps as soon as each reference is available, including reused art. Lock regions and facial landmarks before geometry. Compare blockout and each revision to these targets. Inspect facial displacement and facet distribution where applicable. Resolve disputed edges using other angles.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 ## Stage 2 · Grey model
@@ -21,9 +23,9 @@ Use all four matte overrides and seven diagnostic modes specified by 3d-visual-r
 
 ### Required organic form and surface review
 
-For organic work, sculpt continuous volumes first. Inspect smooth silhouettes and curvature against the approved design before introducing facets. Record this early decision and its renders. Resolve bone landmarks, muscle transitions, folds, compression and weight. Shape facial loops around the orbits, lips and jaw. Vary density where anatomical complexity changes. Follow the cheek planes through the temples and the neck into the shoulders. Group plait strands and locks according to flow, tension and taper. Reject visible construction rings, rigid cylinders and mechanical repetition unless the reference calls for them.
+For organic work, establish coherent volumes with the intended planes in mind. Keep an editable foundation. Inspect silhouettes and cross-sections under both smooth and designed shading. Resolve bone landmarks, muscle transitions, folds, compression and weight. Shape facial loops around the orbits, lips and jaw. Vary density where anatomical complexity changes. Follow the cheek planes through the temples and the neck into the shoulders. Group plait strands and locks according to flow, tension and taper. Reject visible construction rings, rigid cylinders and mechanical repetition unless the reference calls for them.
 
-Only after the underlying form passes, design facet size and direction around that form. Preserve its silhouette. A clean quad layout is valid. Neither random vertex jitter, subdivision alone nor smooth shading excuses a visible grid. For hard surfaces preserve engineered straightness, planar regions and intentional repeats.
+Use target regions to guide facet size and direction from blockout. Preserve its silhouette. A clean quad layout is valid. Neither random vertex jitter, subdivision alone nor smooth shading excuses a visible grid. For hard surfaces preserve engineered straightness, planar regions and intentional repeats.
 
 ### Component and assembly reviews
 

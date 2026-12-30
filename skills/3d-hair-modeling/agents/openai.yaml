@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hair modelling"
+  short_description: "Build hair masses and check the exposed face"
+  default_prompt: "Use $3d-hair-modeling to build hair masses and check the exposed face within the active modelling stage."

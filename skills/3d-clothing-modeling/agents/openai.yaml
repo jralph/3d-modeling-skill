@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clothing modelling"
+  short_description: "Fit garments from patterns and real contact points"
+  default_prompt: "Use $3d-clothing-modeling to fit garments from patterns and real contact points within the active modelling stage."

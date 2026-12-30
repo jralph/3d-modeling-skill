@@ -13,7 +13,7 @@ Give each reviewer a bounded question about one revision. Keep the lead modeller
 
 Choose two complementary roles for substantial builds. A useful pairing at blockout is form and construction, then surface and delivery before export. Substitute a relevant role for a CAD or stylised project. For a narrowly scoped review use only the relevant role. Give a disputed issue to a fresh reviewer when an additional view or measurement cannot settle it.
 
-For grey, give fresh reviewers the registered reference and smooth versus faceted form first. Follow with the normal, MatCap, wireframe, heatmaps and mesh evidence. Keep prior opinions hidden. Divide the views across labelled packets to respect file limits. Require every view to be covered, including separate assessments of identity, silhouette curvature and unwanted regularity. See [surface checks](stages.md#mandatory-surface-checks).
+For grey, give fresh reviewers the registered reference, locked target maps and styled grey master first. Use the smooth override to diagnose structure. Follow with the normal, MatCap, wireframe, heatmaps and mesh evidence. Keep prior opinions hidden. Divide the views across labelled packets to respect file limits. Require every view to be covered, including separate assessments of identity, silhouette curvature and unwanted regularity. See [surface checks](stages.md#mandatory-surface-checks).
 
 ## Dispatch
 

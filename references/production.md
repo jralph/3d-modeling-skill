@@ -12,12 +12,12 @@ For character and equipment work mark character true in scope.json and use sheet
 
 ## Reference fidelity
 
-Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. The term smooth form means a coherent master before style treatment, including any required planar and angular anatomy.
+Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. Prepare and inspect [fixed targets](specialists.md#reference-targets) as each view arrives. Use them for blockout and every correction. The editable foundation and smooth override diagnose structure. Judge visual fidelity on the intended styled grey master.
 
 ## Routing
 
 1. Determine relevant subjects and art direction. For anatomy use character-modeling. For gear use equipment-modeling. For faceted work also read high-res-low-poly. Keep these constraints active throughout.
-2. Run 3d-reference-generation, 3d-geometry, 3d-texturing and 3d-optimization in order for applicable production work. Load 3d-visual-review at every stage. Use its [evidence protocol](stages.md) before an approval. Review the underlying form before styling, then the whole assembly after all parts pass at both grey and textured stages.
+2. Run 3d-reference-generation, 3d-geometry, 3d-texturing and 3d-optimization in order for applicable production work. Load 3d-visual-review at every stage. Use its [evidence protocol](stages.md) before an approval. Follow [specialist routing](specialists.md) within each stage. Plan styling from the reference, build the primary and secondary planes during construction, then control shading and review styled grey. Review the whole assembly after all parts pass at both grey and textured stages.
 3. The subject, style and stage specialists return the revision, changed inputs, evidence, verdict, defects, next correction and affected dependencies. Only the coordinator advances the shared state. If a specialist is used alone, apply the same ledger and stop at its requested boundary.
 
 ### Review loop at every stage

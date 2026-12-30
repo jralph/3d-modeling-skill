@@ -1,0 +1,4 @@
+interface:
+  display_name: "Metal construction"
+  short_description: "Construct metal sections and verify articulation"
+  default_prompt: "Use $3d-metal to construct metal sections and verify articulation within the active modelling stage."

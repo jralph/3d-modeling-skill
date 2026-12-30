@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leather construction"
+  short_description: "Shape leather panels, straps and flex zones"
+  default_prompt: "Use $3d-leather to shape leather panels, straps and flex zones within the active modelling stage."

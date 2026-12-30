@@ -88,6 +88,9 @@ def inspect_reviews(root, stage, subject, plan, row, views, hashes):
                 [digest(folder / path) for path in metrics['paths']],
                 f'{label}/{key}: changed comparison inputs')
         require(metrics['finish'] is (stage == 'textured'), label + ': wrong comparison mode')
+        base,spec = locked_target(root,subject,key)
+        require(metrics['inputs'][:3]==[digest(base/spec['reference']),digest(root/views[key]),
+                                       digest(base/spec['mask'])],key+': comparison differs from locked view')
         require(metrics['landmarks'], f'{label}/{key}: missing landmarks')
 
 
@@ -116,8 +119,8 @@ def inspect_surface(root, row, passes, hashes, label):
     require(review['revision'] == row['revision'] and review['verdict'] == 'PASS'
             and review['blockers'] == [], label + ': unresolved surface review')
     require(set(review['views']) == set(passes['grey']), label + ': incomplete line reviews')
-    require(review['smooth_form'] == 'PASS' and review['topology'] == 'PASS',
-            label + ': underlying shape or topology failed')
+    require(review['structure'] == 'PASS' and review['topology'] == 'PASS',
+            label + ': structural integrity or topology failed')
     hashes.append(digest(root / review['report']))
     surface_files(root / review['mesh_maps'], {'obj': digest(root / review['obj'])},
                   {'bend.ply', 'alignment.ply'}, hashes)
@@ -137,6 +140,72 @@ def inspect_surface(root, row, passes, hashes, label):
         inputs.update(reference=metrics['inputs'][0], ref_mask=metrics['inputs'][2],
                       mask=metrics['inputs'][3])
         surface_files(folder / 'surface', inputs, outputs | {"curvature.png", "relative-lines.png", "relative-form.png"}, hashes)
+
+
+def sequence(root, steps, expected, revision, label, hashes):
+    require(isinstance(steps, list) and [x['step'] for x in steps] == list(expected),
+            label + ': incomplete or unordered construction reviews')
+    for step in steps:
+        require(step['revision'] == revision and step['verdict'] == 'PASS'
+                and isinstance(step['observation'], str) and step['observation'].strip()
+                and step['blockers'] == [], label + ': failed step ' + step['step'])
+        hashes.append(digest(root / step['report']))
+
+
+def face_views(plan, subject, keys):
+    import re
+    named = any(re.search(r'(^|[^a-z])(face|head|facial)([^a-z]|$)', part.lower())
+                for part in plan['components'][subject])
+    extra = plan.get('face_views', {}).get(subject, [])
+    require(isinstance(extra, list) and set(extra) <= set(keys), 'Invalid facial view list')
+    if plan['subjects'][subject] == 'sheet' and (named or extra):
+        return {'head-'+side for side in ('front','left54','right54','left','right')} | set(extra)
+    return set(extra) or (set(keys) if named else set())
+
+
+def locked_target(root, subject, key):
+    row = json.loads((root/'reference.json').read_text())['subjects'][subject]
+    folder = root/row['targets'][key]
+    return folder,json.loads((folder/'target.json').read_text())
+
+
+def target_checks(root, plan, subject, row, views, hashes):
+    from form_review import execute
+    portraits = face_views(plan,subject,views)
+    require(set(row['targets']) == set(views),subject+': incomplete reference targets')
+    for key,path in sorted(views.items()):
+        folder,spec = locked_target(root,subject,key)
+        require(digest(folder/spec['reference'])==digest(root/path),key+': wrong target image')
+        require(key not in portraits or 'face' in spec,key+': missing facial targets')
+        hashes.append(execute('target',folder,verify=True))
+
+
+def specialist_checks(root, plan, subject, row, views, hashes):
+    from form_review import execute, STYLE_STEPS, FACE_STEPS
+    portraits = face_views(plan, subject, views)
+    if portraits:
+        sequence(root,row['face_steps'],FACE_STEPS,row['revision'],subject,hashes)
+    style = plan.get('style') == 'high-res-low-poly'
+    if style:
+        sequence(root,row['style_steps'],STYLE_STEPS,row['revision'],subject,hashes)
+        hashes.append(digest(root / row['foundation_source']))
+    for key in sorted(views):
+        folder = root / row['analysis'][key]
+        finding = row['surface']['views'][key]
+        for kind, required in [('face',key in portraits), ('distribution',style)]:
+            if required:
+                note = finding.get(kind)
+                require(isinstance(note,str) and note.strip(), subject+'/'+key+': missing '+kind+' review')
+                hashes.append(execute(kind,folder,verify=True))
+                _,spec = locked_target(root,subject,key)
+                study = json.loads((folder/(kind+'.json')).read_text())
+                if kind == 'distribution':
+                    require(study['regions']==spec['regions'],key+': changed target regions')
+                else:
+                    original = spec['face']
+                    require(original['points']=={k:v[0] for k,v in study['points'].items()}
+                            and original.get('hidden',{})==study.get('hidden',{})
+                            and original['scale_px']==study['scale_px'],key+': changed facial targets')
 
 
 def check(root, stage, plan, previous):
@@ -170,6 +239,8 @@ def check(root, stage, plan, previous):
             require(views and set(row['views']) == set(views), label + ': incomplete views')
             views = row['views']
         require(isinstance(views, dict) and views, label + ': missing view list')
+        if stage == 'reference':
+            target_checks(root,plan,subject,row,views,hashes)
         if stage in ('grey', 'textured'):
             for directory in row['analysis'].values():
                 resolved = (root / directory).resolve()
@@ -203,6 +274,7 @@ def check(root, stage, plan, previous):
                 require(result == computed, label + ': stale facet measurements')
                 require(all(g['connected'] and g['triangles'] > 1 for g in result['groups'].values()),
                         label + ': single-triangle or disconnected visual facets')
+            specialist_checks(root, plan, subject, row, views, hashes)
             for key in sorted(views):
                 size, seen = None, set()
                 for colour, files in passes.items():
@@ -252,6 +324,9 @@ def main():
                 require(isinstance(fits, list) and (fits or name in plan.get('unfitted', {})),
                         name + ': specify body fits or justify non-wearable status')
         require(set(plan['components']) == set(plan['subjects']), 'Plan components for every subject')
+        require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')
+        for subject, keys in plan['subjects'].items():
+            face_views(plan, subject, VIEWS if keys == 'sheet' else keys)
         if args.stage == 'lod':
             require(set(plan['lod_views']) == set(plan['subjects']) and
                     all(isinstance(v, list) and v for v in plan['lod_views'].values()),
@@ -265,7 +340,7 @@ def main():
             else:
                 require(seal.read_text('ascii').strip() == previous, stage + ': evidence changed since approval')
         print(previous)
-    except (KeyError, OSError, TypeError, ValueError) as exc:
+    except (KeyError, OSError, TypeError, ValueError, IndexError, AttributeError) as exc:
         p.error(f'BLOCKED: {exc}')
 
 

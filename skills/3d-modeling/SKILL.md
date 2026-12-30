@@ -14,7 +14,9 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | Work | Load when relevant |
 | --- | --- |
 | All reference sets, including reused views | 3d-form-analysis |
-| People and identity | character-modeling |
+| People and identity | character-modeling, 3d-facial-modeling, 3d-body-modeling, 3d-hair-modeling |
+| Garments and props | 3d-clothing-modeling, 3d-item-modeling |
+| Physical construction | 3d-cloth, 3d-leather, 3d-metal, 3d-wood |
 | Outfits, tools, weapons and fitting | equipment-modeling |
 | Deliberate planar styling | high-res-low-poly |
 | Reference library and sheet plans | 3d-reference-generation |

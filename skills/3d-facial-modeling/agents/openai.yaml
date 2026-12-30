@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facial modelling"
+  short_description: "Rebuild facial structure from matched views"
+  default_prompt: "Use $3d-facial-modeling to rebuild facial structure from matched views within the active modelling stage."

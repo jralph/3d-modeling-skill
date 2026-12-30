@@ -5,6 +5,8 @@ description: Plan, generate, organise or validate a complete reference library f
 
 # 3D reference generation
 
+Use the [specialist protocol](../../references/specialists.md). Generate and review target maps as soon as each reference is available, including reused art. Lock regions and facial landmarks before geometry. Compare blockout and each revision to these targets. Inspect facial displacement and facet distribution where applicable. Resolve disputed edges using other angles.
+
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
 ## Stage 1 · Full reference library

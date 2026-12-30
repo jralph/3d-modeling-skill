@@ -1,0 +1,4 @@
+interface:
+  display_name: "Body modelling"
+  short_description: "Construct the body and verify weight and movement"
+  default_prompt: "Use $3d-body-modeling to construct the body and verify weight and movement within the active modelling stage."
