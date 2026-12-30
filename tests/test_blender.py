@@ -21,6 +21,34 @@ bpy.ops.mesh.primitive_plane_add(size=2, location=(2, 3, 1))
 
 @unittest.skipUnless(BLENDER, "Blender is optional")
 class InspectionTest(unittest.TestCase):
+    def test_evaluated_pose_and_displaced_attachment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code = SETUP + f"""
+import sys
+sys.path.insert(0, {str(ROOT / 'scripts')!r})
+import numpy as np
+from blender_parts import verify_pose, correction
+attachment = bpy.context.object
+local = np.array([tuple(v.co) for v in attachment.data.vertices])
+rest = local + [2, 3, 1]
+key = correction(attachment, 'Turn', local + [1, 0, 0], strength=0)
+assert verify_pose({{attachment.name: rest}}, 1e-6)[attachment.name] == 0
+key.value = 1
+verify_pose({{attachment.name: rest + [1, 0, 0]}}, 1e-6)
+for name, target in [(attachment.name, rest), (attachment.name, rest[:2]),
+                     ('Absent', rest), (attachment.name, rest * np.nan)]:
+    try:
+        verify_pose({{name: target}}, 1e-6)
+    except ValueError:
+        continue
+    raise AssertionError('Accepted mismatched pose data')
+"""
+            result = subprocess.run([BLENDER, '-b', '-t', '2', '--factory-startup',
+                                     '--disable-autoexec', '--python-exit-code', '1',
+                                     '--python-expr', code], cwd=tmp, text=True,
+                                    capture_output=True, timeout=120)
+            self.assertEqual(result.returncode, 0, result.stdout[-1200:] + result.stderr[-1200:])
+
     def test_seam_fixture(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)/'rig'

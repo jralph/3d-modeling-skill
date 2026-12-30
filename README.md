@@ -71,6 +71,8 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 
 For high-fidelity humanoids, suggest a [reusable starting mesh](references/humanoid-bases.md) where it may help. Direct modelling stays available without any new files or checks. Compare a project mesh, an openly licensed source or a new in-house foundation against the same reference. The suite contains no meshes and downloads nothing.
 
+Verify [evaluated poses](references/construction.md#verify-the-captured-pose) after reopening a keyed Blender assembly. Include independent attachments in the check.
+
 ## Changes in 3.1
 
 Add full-body A and T views for the modesty base and each clothed state. Use the [paired sheet planner](references/sheets.md) and declare pose_pairs. At every review, including small changes, request a [fresh blind critique](references/review.md) first. Keep the original and current views together. Record the verdict before sharing diagnostics or earlier work.

@@ -79,3 +79,31 @@ def garment(ob, target, clearance, thickness, bevel):
     rim=ob.modifiers.new('Turn edge','BEVEL')
     rim.width,rim.segments=bevel,3
     return fit,wall,rim
+
+
+def verify_pose(expected, tolerance):
+    """Compare evaluated world-space positions to independent, indexed targets in scene units."""
+    if not expected or not np.isfinite(tolerance) or tolerance < 0:
+        raise ValueError('Provide target meshes and a finite non-negative tolerance')
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    errors = {}
+    for name, target in expected.items():
+        ob = bpy.context.view_layer.objects.get(name)
+        if ob is None or ob.type != 'MESH':
+            raise ValueError('Missing mesh in the active view layer: ' + name)
+        evaluated = ob.evaluated_get(graph)
+        vertices = evaluated.data.vertices
+        target = np.asarray(target, dtype=float)
+        if not len(vertices) or target.shape != (len(vertices), 3) or not np.isfinite(target).all():
+            raise ValueError('Expected finite, matching vertex targets for ' + name)
+        local = np.empty(len(vertices) * 3, dtype=np.float32)
+        vertices.foreach_get('co', local)
+        matrix = np.asarray(evaluated.matrix_world, dtype=float)
+        actual = local.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
+        distance = np.linalg.norm(actual - target, axis=1)
+        worst = int(distance.argmax())
+        errors[name] = float(distance[worst])
+        if not np.isfinite(errors[name]) or errors[name] > tolerance:
+            raise ValueError(f'Pose mismatch on {name} vertex {worst}, distance {errors[name]:.8g}')
+    return errors
