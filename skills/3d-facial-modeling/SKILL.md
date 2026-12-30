@@ -11,6 +11,8 @@ Keep one facial revision in the character ledger. Start from the approved front,
 
 For a demanding likeness or a repeated anatomical failure, suggest [an optional reusable foundation](../../references/humanoid-bases.md). Fit on a complete bald skull with the neck and shoulders present. Render isolated studies from that same revision and verify the nose bridge occludes the far eye appropriately. A detached experiment can guide a repair but cannot establish the integrated likeness.
 
+Record a [rigid eye baseline](../../references/head-study.md#measured-eye-integrity) before fitting. Recheck the evaluated globes and their attached irises at neutral and during motion. Review aperture, lid closure and seating independently.
+
 ## Ordered construction and review
 
 For each step capture the same angles, record the expected changes, inspect a smooth override and the intended planes, check neighbouring landmarks and reject structural regressions before continuing. Introduce primary design planes with each anatomical mass. Reserve final refinement for the last check.

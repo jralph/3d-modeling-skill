@@ -67,9 +67,15 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-procedural-construction](skills/3d-procedural-construction/SKILL.md) | Build reusable parametric anatomy, hair and clothing components with editable guides, surfaces and attachment rules |
 | [3d-geometry-verification](skills/3d-geometry-verification/SKILL.md) | Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility |
 
+## Changes in 3.3
+
+Use the [Blender humanoid workflow](references/blender-humanoid.md) to separate body fit, identity sculpt, intentional planes and rig tests. Reusing a base is optional. Plan protected regions before transfer. Check the uncovered neck and both eyes before fitting equipment.
+
+**Migration for faces.** Keep approved references. Reinstall into a clean directory. Add [measured eye integrity](references/head-study.md#measured-eye-integrity) to the grey bare review and revalidate grey and dependent stages. The gate replays the test against the fitted capture. Preserve a pre-fit sample, even on direct builds. Other subjects keep their existing evidence format.
+
 ## Changes in 3.2
 
-For high-fidelity humanoids, suggest a [reusable starting mesh](references/humanoid-bases.md) where it may help. Direct modelling stays available without any new files or checks. Compare a project mesh, an openly licensed source or a new in-house foundation against the same reference. The suite contains no meshes and downloads nothing.
+For high-fidelity humanoids, suggest a [reusable starting mesh](references/humanoid-bases.md) where it may help. Direct construction needs no base inventory. Compare a project mesh, an openly licensed source or a new in-house foundation against the same reference. The suite contains no meshes and downloads nothing.
 
 Verify [evaluated poses](references/construction.md#verify-the-captured-pose) after reopening a keyed Blender assembly. Include independent attachments in the check.
 

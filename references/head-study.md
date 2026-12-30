@@ -40,3 +40,39 @@ At grey review capture the independent detail series from the bare model. Render
 Add an eyes map to both head_library and head_review.bare_review keyed by face_views (the five facial sheet angles plus any extra declared facial views). Each entry has finding, verdict and independent study objects. Front requires pair, image_left and image_right. Other angles require visible, or an occluded reason when no eye can be seen. Use the [native reference and camera records](construction.md#ledger-update). Each visible grey entry also requires isolated (full-frame assembly PNG) and camera (JSON). Set eye_section on bare_review to the section evidence path. The gate checks correspondence. Review framing and geometry visually.
 
 Apply the [portrait protocol](portrait.md) to facial subjects from reference capture through grey review.
+
+## Measured eye integrity
+
+For a face with paired rigid eyes, supply `eye_rigidity` on the grey `head_review.bare_review`. This is independent of how the character was built. Capture all corresponding globe and rigid iris vertices **before fitting** and again on the evaluated fitted head. Preserve part order, vertex order, modifiers and fixed scene units. Use the same topology. Verify the source in the authoring file and retain its identifier in the review. Sample all exercised gaze, blink, jaw and restore states too. A static study only proves the sampled states.
+
+The following runs in Blender with the suite's scripts directory on the Python path. Supply actual objects and execute the edit between calls.
+
+```python
+import numpy as np
+from eye_rigidity import sample
+states, left, right = [], [], []
+def snapshot(name):
+    states.append(name)
+    left.append(sample(left_globe, left_iris))
+    right.append(sample(right_globe, right_iris))
+
+snapshot('source')
+# Fit the head, then evaluate the fitted neutral pose.
+snapshot('fitted')
+# Use snapshot('gaze-left') and other distinct labels after each pose change.
+np.savez('eyes.npz', states=states, left=np.stack(left), right=np.stack(right))
+```
+
+For other tools supply equivalent world millimetre XYZ arrays shaped (states, vertices, 3) with one full assembly per side and non-pickled string labels. Split combined eye objects using fixed indices from the source. Use a stable tessellation and at least twelve spatially distributed vertices per side. Verify units separately. Run from the suite root with paths to your project.
+
+```sh
+python3 scripts/eye_rigidity.py project/eyes.npz project/eyes.json --revision g1 --capture project/front.png
+```
+
+```json
+{"eye_rigidity":{"mode":"rigid","samples":"eyes.npz","report":"eyes.json"}}
+```
+
+The check removes only rotation and translation per eye. It rejects RMS above 0.05 mm or any residual above 0.15 mm. These are engineering tolerances for millimetre-scale human eyes. The gate recomputes the numbers and checks the sample digest, revision and front capture. An unchanged or displaced rigid eye can still fail gaze, seating, contact, expression or motion. Inspect those independently. Never omit a failed pose from the record.
+
+For genuinely different anatomy, use mode `alternate` with design, equivalent_test, reviewer, revision, capture, evidence path and verdict. Specify the reference-supported design and its equivalent mechanical or anatomical check. Use the current bare capture digest. An ordinary fitted globe must use rigid mode. Missing data, a failed check or a missing rig do not change the anatomical design.

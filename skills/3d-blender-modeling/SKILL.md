@@ -7,6 +7,8 @@ description: Choose and verify editable Blender construction using sculpt layers
 
 Use the [production contract](../../references/production.md) and [construction guide](../../references/construction.md). Preserve the current stage and scope.
 
+For humanoids, follow the [Blender fitting guide](../../references/blender-humanoid.md). Check collection membership and evaluated hierarchy, confirm eye pivots and compare flat and smooth shading on identical positions before changing anatomy.
+
 Inspect the file in Blender. Establish physical units and applied scale, working collections, local axes, origins and one calibrated camera rig. Separate the source, working copy, diagnostic overrides and export. Archive the editable master before any destructive operation.
 
 Choose tools by the operation table in the guide. For organic construction establish the silhouette on a cage, then add controlled surface detail with sculpt levels or layered corrections. For repeated pieces use guides or node groups with exposed controls. Build geometry in Blender or through its data API. Preserve the control objects and useful masks.

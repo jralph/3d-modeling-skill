@@ -9,6 +9,8 @@ At every review and retest, request a [fresh blind critic](../../references/revi
 
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.
 
+Plan [body-constrained references](../../references/blender-humanoid.md#equipment-and-iteration) from approved measurements or an existing authorised guide. Keep the wearer out of standalone views. Bind each fit to the actual grey body and retest dependencies after body edits.
+
 Use [the sheet guide](../../references/sheets.md) for camera plans, gallery links and the complete set of matched captures. Establish the interface to each approved base through character-modeling. Preserve item IDs and revision links. Record which body, pose, sockets and dimensions each variant uses.
 
 ## Standalone equipment

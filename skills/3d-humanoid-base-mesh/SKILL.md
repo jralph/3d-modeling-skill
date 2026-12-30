@@ -7,6 +7,8 @@ description: Suggest, assess, adapt or build optional humanoid base meshes for d
 
 Follow the [production contract](../../references/production.md). At every review and retest request a [fresh blind critic](../../references/review.md#first-visual-verdict) where possible. Preserve the active stage. A character's unequipped state is required for a full character. A reusable starting mesh is optional.
 
+For Blender projects use the [humanoid fitting guide](../../references/blender-humanoid.md). Evaluate the body, sculpting head, animation topology, plane reference and independent rig according to the job each does. Retain a direct route.
+
 1. Honour explicit choices, including direct construction. Suggest a reusable start for higher fidelity, repeated anatomical failures, difficult deformation, shared rigs or families of outfits. Explain the likely gain and the risk of inheriting a generic face. Skip the search for a routine direct build. Never treat a missing template as a production blocker unless the user requires that specific input.
 2. Follow the [selection and comparison guide](../../references/humanoid-bases.md). Inspect authorised project sources first. Ask about an existing asset only when it could resolve a real choice. Consider suitable open sources and building a project-owned reusable mesh. Keep every asset outside the skill.
 3. After reference acceptance, preserve untouched originals. Work on editable copies. Fit continuous anatomy to the actual subject before deriving modular parts. Use 3d-anatomical-assembly, 3d-body-modeling and 3d-facial-sculpting. Preserve landmarks, topology correspondence and the neck interface where compatible. Revalidate affected dependencies.

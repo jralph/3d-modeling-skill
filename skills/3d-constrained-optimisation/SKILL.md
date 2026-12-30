@@ -7,6 +7,8 @@ description: Fit bounded geometry changes to matched multi-view references while
 
 Follow the [production contract](../../references/production.md) and [fitting protocol](../../references/shape-fitting.md). Keep the source immutable and work at full resolution.
 
+Protect rigid assemblies from all non-rigid fields. Across different human meshes [transfer broad offsets](../../references/blender-humanoid.md#transfer-and-refine) in anatomical regions, then reconstruct local features on the destination.
+
 1. Confirm composition, camera calibration, units and correspondence first. Identify which view owns each dimension. Label uncertainty, occlusion and contradictions. Reserve a different direction for validation.
 2. Isolate the cause. Remove hair or clothing from inspection when they obscure structure. If the underlying form or topology is missing, rebuild that form separately before fitting.
 3. Define a few interpretable, coupled displacement fields with protected anchors, finite bounds, falloff and a displacement budget. Test each alone in all views. Record the starting mesh and planned subjects.

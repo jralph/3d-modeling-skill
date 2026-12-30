@@ -272,6 +272,8 @@ def eye_checks(root,plan,subject,row,views,hashes,stage):
             hashes.extend(digest(root/e[n]) for n in ('isolated','camera'))
     if not reference:
         hashes.append(digest(root/record['eye_section']))
+        from eye_rigidity import verify
+        verify(root, record, row['revision'], hashes)
 
 
 def anatomy_checks(root,plan,subject,row,views,hashes,stage):

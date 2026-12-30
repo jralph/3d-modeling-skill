@@ -21,6 +21,36 @@ bpy.ops.mesh.primitive_plane_add(size=2, location=(2, 3, 1))
 
 @unittest.skipUnless(BLENDER, "Blender is optional")
 class InspectionTest(unittest.TestCase):
+
+    def test_rigid_globe_and_iris_in_world_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code = f"""
+import sys, bpy, numpy as np
+sys.path.insert(0, {str(ROOT/'scripts')!r})
+from eye_rigidity import sample, residual
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.context.scene.unit_settings.scale_length = .01
+bpy.ops.mesh.primitive_uv_sphere_add(radius=1.2, location=(3, 1, 0))
+globe = bpy.context.object
+globe.modifiers.new('Detail', 'SUBSURF').levels = 1
+bpy.ops.mesh.primitive_circle_add(radius=.5, location=(0, -1, 0))
+iris = bpy.context.object
+iris.parent = globe
+start = sample(globe, iris)
+assert 23 < np.ptp(start[:, 0]) < 25
+assert len(start) > len(globe.data.vertices) + len(iris.data.vertices)
+globe.rotation_euler.z = .33
+globe.location.y += 6
+assert residual(start, sample(globe, iris))['within_limits']
+iris.location.z += .1
+assert not residual(start, sample(globe, iris))['within_limits']
+"""
+            result = subprocess.run([BLENDER, '-b', '-t', '2', '--factory-startup',
+                                     '--disable-autoexec', '--python-exit-code', '1',
+                                     '--python-expr', code], cwd=tmp, text=True,
+                                    capture_output=True, timeout=120)
+            self.assertEqual(result.returncode, 0, result.stdout[-1200:] + result.stderr[-1200:])
+
     def test_evaluated_pose_and_displaced_attachment(self):
         with tempfile.TemporaryDirectory() as tmp:
             code = SETUP + f"""

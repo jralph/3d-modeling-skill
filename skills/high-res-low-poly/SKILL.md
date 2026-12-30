@@ -7,6 +7,8 @@ description: Direct the high-resolution low-poly aesthetic for Soulbound or othe
 
 Follow the [production contract](../../references/production.md) first. Set `"style":"high-res-low-poly"` in scope.json. Use the subject's own references and camera rules. A low-poly appearance does not impose a low triangle count.
 
+For [humanoid planes](../../references/blender-humanoid.md), use a planar head to understand light breaks. Design the actual planes from the character. Compare an identical smooth override before revising anatomy to fix a shading grid.
+
 **The viewer should see designed planes, never the underlying tessellation.** Build each visible facet from a connected group of supporting polygons. Prefer many small faces per plane. Preserve continuous silhouettes, especially eyelids, lips, jaw, fingers and joints. A triangle-shaped artistic plane may itself contain hundreds of triangles. Reject an exposed regular grid, unrelated shading seams or one visible facet per mesh face. Judge deliberate straight edges against the subject, especially armour, blades and architectural elements.
 
 ## Work within grey

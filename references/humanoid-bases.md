@@ -1,6 +1,6 @@
 # Optional humanoid foundations
 
-The character base is the individual in opaque modesty garments. A base mesh is a reusable anatomical starting point. The first is required for a full character project. The second is optional. Existing projects need no new fields. Keep the [same four stages](production.md) and one ledger.
+The character base is the individual in opaque modesty garments. A base mesh is a reusable anatomical starting point. The first is required for a full character project. The second is optional. Base selection adds no mandatory fields. Follow the [Blender fitting guide](blender-humanoid.md) and [eye checks](head-study.md#measured-eye-integrity) for facial work. Keep the [same four stages](production.md) and one ledger.
 
 ## Decide whether it helps
 

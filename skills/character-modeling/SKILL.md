@@ -11,6 +11,8 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 Coordinate reference and capture planning through [the sheet guide](../../references/sheets.md). Work with equipment-modeling for each connected fit. A connected project needs all planned references before modelling. Within grey, approve the base before fitting equipment. Keep the base free of removable gear.
 
+Separate the body, head, style and movement decisions in a [short fitting plan](../../references/blender-humanoid.md). Compare a rigged generator independently when useful. Prove the chosen controls on the actual assembly. Record [pre-fit eye geometry](../../references/head-study.md#measured-eye-integrity) before any likeness edits.
+
 ## Plan one subject at a time
 
 Infer style, scale, engine, skeleton, proportions and budgets from project material. Use the workflow's guidance for user involvement. Keep separate directories for each character, outfit, equipment asset, fit and revision. Record stable asset IDs, dependencies, body measurements, handedness, distinctive features, palette, materials and attachment points. Preserve existing approved work.
