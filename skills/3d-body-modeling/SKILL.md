@@ -20,3 +20,5 @@ Reject cylindrical sections, copied joint bands or distorted proportions unsuppo
 For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

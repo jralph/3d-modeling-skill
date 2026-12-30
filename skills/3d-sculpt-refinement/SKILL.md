@@ -14,3 +14,5 @@ Use relax for uneven spacing, surface smoothing for ripples, a narrow crease for
 Capture identical before and after angles plus a held-out view. Reject collateral volume changes, pinches, grid imprints or coincident sheets. Roll back an unsuccessful pass. After two attempts without a visible gain change the surface construction, distribution of support or reference calibration. Record the new hypothesis.
 
 Return the revision, evidence paths, findings, verdict, dependencies and next correction to the coordinator.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

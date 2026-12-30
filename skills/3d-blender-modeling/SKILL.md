@@ -16,3 +16,5 @@ Choose tools by the operation table in the guide. For organic construction estab
 Inspect evaluated geometry after each modifier, record order and viewport versus render levels. Disable each intervention to identify its contribution. Simple subdivision adds samples without inventing form. A stack without a measured or visible purpose is a reason to revisit construction. Reopen the file in a fresh session and repeat critical captures.
 
 Return the revision, evidence paths, findings, verdict, dependencies and next correction to the coordinator.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

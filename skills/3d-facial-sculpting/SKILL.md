@@ -17,3 +17,5 @@ For a reusable head preserve the native cage, levels, masks and rigid parts. Use
 6. Run a separate images-only recognition review on the bare head. Resolve disagreements before hair fitting. Then review the hair envelope, isolated hair and assembled identity. Save revision-bound findings. Reject significant drift even when technical checks pass. After two ineffective edits change method.
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

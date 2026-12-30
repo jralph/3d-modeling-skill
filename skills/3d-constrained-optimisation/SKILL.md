@@ -19,3 +19,5 @@ Protect rigid assemblies from all non-rigid fields. Across different human meshe
 ## Head studies
 
 Localise width errors by row. Protect eye spacing and distinguish excess width from lateral displacement. Follow the [head study protocol](../../references/head-study.md).
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

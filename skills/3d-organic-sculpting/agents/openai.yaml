@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organic Sculpting"
+  short_description: "Organic Sculpting for editable 3D assets"
+  default_prompt: "Use $3d-organic-sculpting to carry out this stage and review the result."

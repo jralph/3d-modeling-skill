@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creature Modelling"
+  short_description: "Creature Modelling for editable 3D assets"
+  default_prompt: "Use $creature-modeling to carry out this stage and review the result."

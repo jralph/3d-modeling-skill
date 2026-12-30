@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exoskeleton"
+  short_description: "Exoskeleton for editable 3D assets"
+  default_prompt: "Use $3d-exoskeleton to carry out this stage and review the result."

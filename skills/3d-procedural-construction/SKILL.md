@@ -14,3 +14,5 @@ Start from scripts/blender_parts.py for quad patches, closed rings, masked relax
 Evaluate and inspect joins, loop winding, self-intersections, minimum thickness and upstream edits at the original scale. Compare isolated, assembled and bent states. Prevent generating a runtime reduction in this step.
 
 Return the revision, evidence paths, findings, verdict, dependencies and next correction to the coordinator.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

@@ -1,5 +1,7 @@
 # Record visual reviews
 
+For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
+
 Use one project ledger across all modules. Keep it beside the work. The agent writes these records. No manual sign-off is implied. The checker verifies recorded decisions, coverage and file fingerprints. Only direct visual inspection can establish fidelity.
 
 Apply the [reconstruction protocol](reconstruction.md) inside the four existing stages. Assess every reference subject after the 2D studies. Verify approved spatial targets against the grey master. Keep diagnostic proxies separate from requested final exports.

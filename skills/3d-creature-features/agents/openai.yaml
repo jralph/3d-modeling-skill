@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creature Features"
+  short_description: "Creature Features for editable 3D assets"
+  default_prompt: "Use $3d-creature-features to carry out this stage and review the result."

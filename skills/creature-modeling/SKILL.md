@@ -1,0 +1,14 @@
+---
+name: creature-modeling
+description: Plan, sculpt, articulate and verify non-human animals, monsters and bosses, optionally using Globberator.
+---
+
+# Creature Modelling
+
+Follow the [production contract](../../references/production.md) in the active stage. Request a [fresh blind critic](../../references/review.md#first-visual-verdict) for every review and retest when possible.
+
+Identify how the creature supports itself, senses, moves and attacks. Plan the target cameras and action studies before construction. Read the [creature workflow](../../references/creatures.md), including the optional Globberator route. List this subject in creatures. Retain all existing gates.
+
+Dispatch 3d-creature-anatomy for the body plan, 3d-organic-sculpting for living volumes, 3d-exoskeleton for rigid layers, 3d-creature-features for sensory and attack structures, and 3d-detail-refinement for smaller forms. Route removable armour to equipment-modeling. Use 3d-articulation-review and 3d-assembly-review at blockout and on each assembled revision. For a recognisably human face keep the portrait checks.
+
+Return the revision, evidence, independent verdict, unresolved defects and affected dependencies to the coordinator. A local pass cannot advance the project.

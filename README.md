@@ -1,6 +1,10 @@
 # 3D modelling skills
 
-Forty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Forty-seven agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+
+## What's new in 3.4
+
+Use [creature modelling](references/creatures.md) for anatomy, motion and optional Globberator support. Plan [regional sources and real sculpting](references/sculpt-and-measure.md), test landmark stability and review the [assembly index](references/assembly-index.md). Existing multi-part projects must supply the new grey and textured index evidence before advancing. A single static component can use its ordinary views. The four stages and existing camera requirements remain in force.
 
 ## Install
 
@@ -27,6 +31,13 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | Skill | Responsibility |
 | --- | --- |
 | [3d-modeling](skills/3d-modeling/SKILL.md) | Coordinate stages, project scope, decisions and delivery |
+| [creature-modeling](skills/creature-modeling/SKILL.md) | Plan, sculpt, articulate and verify non-human animals, monsters and bosses, optionally using Globberator. |
+| [3d-creature-anatomy](skills/3d-creature-anatomy/SKILL.md) | Derive creature body plans, skeletons, support patterns and limb roots from reference evidence. |
+| [3d-exoskeleton](skills/3d-exoskeleton/SKILL.md) | Build overlapping shells, protective scales, chitin and flexible membranes around moving joints. |
+| [3d-creature-features](skills/3d-creature-features/SKILL.md) | Construct eyes, sensory structures, teeth, horns, wings and jaws at feature scale. |
+| [3d-organic-sculpting](skills/3d-organic-sculpting/SKILL.md) | Construct organic volumes using masked, reversible, surface-local sculpt strokes in grey. |
+| [3d-articulation-review](skills/3d-articulation-review/SKILL.md) | Probe joint range, contact, interference and restoration on assembled characters and creatures. |
+| [3d-assembly-review](skills/3d-assembly-review/SKILL.md) | Index isolated components, their attachments, triangle counts and assembled views, and review interfaces. |
 | [character-modeling](skills/character-modeling/SKILL.md) | Identity, anatomy, base garments, poses and equipped states |
 | [3d-humanoid-base-mesh](skills/3d-humanoid-base-mesh/SKILL.md) | Suggest, compare or build optional reusable humanoid foundations |
 | [equipment-modeling](skills/equipment-modeling/SKILL.md) | Clothing, armour, weapons, attachments and fit |

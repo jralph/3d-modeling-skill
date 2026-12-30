@@ -55,6 +55,8 @@ def inspect_reviews(root, stage, subject, plan, row, views, hashes):
     parts = plan['components'][subject]
     require(isinstance(parts, list) and parts and len(set(parts)) == len(parts)
             and set(parts) == set(row['components']), label + ': component coverage')
+    from assembly_index import check as check_assembly
+    check_assembly(root, plan, subject, row, stage, hashes)
     reviews = list(row['components'].values()) + [row['assembly']]
     fits = plan.get('fits', {}).get(subject, [])
     checks = row.get('fit_checks', {})
@@ -580,6 +582,9 @@ def main():
         require(isinstance(plan.get('shape_fit',[]),list) and
                 set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
         require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')
+        for family in ('moving', 'creatures'):
+            require(isinstance(plan.get(family, []), list) and
+                    set(plan.get(family, [])) <= set(plan['subjects']), 'Unknown ' + family + ' subject')
         states=poses.states(plan)
         for subject, keys in plan['subjects'].items():
             facial=face_views(plan, subject, VIEWS if keys == 'sheet' else keys)

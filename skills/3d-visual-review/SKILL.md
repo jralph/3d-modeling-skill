@@ -76,3 +76,5 @@ Include source-matched standalone eye studies, the front pair and individual eye
 Obtain a separate images-only likeness verdict before revealing technical scores. Follow the [portrait protocol](../../references/portrait.md).
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
+
+For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.

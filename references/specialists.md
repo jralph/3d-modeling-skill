@@ -1,5 +1,7 @@
 # Specialist routing and review
 
+For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
+
 The [coordinator](production.md) owns stage transitions. Specialists contribute to one revision, one set of cameras and one ledger. Work may start with any entry point. Read relevant peers from the suite or the installed references/modules directory. Do not start nested production pipelines. A body, garment and fastener each need a component verdict, even when one agent creates all three.
 
 Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.

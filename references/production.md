@@ -1,5 +1,7 @@
 # Production contract
 
+For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
+
 Apply the [reconstruction protocol](reconstruction.md) inside the four existing stages. Assess every reference subject after the 2D studies. Verify approved spatial targets against the grey master. Keep diagnostic proxies separate from requested final exports.
 
 Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.
@@ -22,7 +24,7 @@ For high-fidelity or reusable humanoids, suggest the [optional base mesh routes]
 
 ## Routing
 
-1. Determine relevant subjects and art direction. For anatomy use character-modeling. For gear use equipment-modeling. For faceted work also read high-res-low-poly. Keep these constraints active throughout.
+1. Determine relevant subjects and art direction. For humanoids use character-modeling. Route other body plans to creature-modeling. For gear use equipment-modeling. For faceted work also read high-res-low-poly. Keep these constraints active throughout.
 2. Run 3d-reference-generation, 3d-geometry, 3d-texturing and 3d-optimization in order for applicable production work. Load 3d-visual-review at every stage. Use its [evidence protocol](stages.md) before an approval. Follow [specialist routing](specialists.md) within each stage. Plan styling from the reference, build the primary and secondary planes during construction, then control shading and review styled grey. Review the whole assembly after all parts pass at both grey and textured stages.
 3. The subject, style and stage specialists return the revision, changed inputs, evidence, verdict, defects, next correction and affected dependencies. Only the coordinator advances the shared state. If a specialist is used alone, apply the same ledger and stop at its requested boundary.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Articulation Review"
+  short_description: "Articulation Review for editable 3D assets"
+  default_prompt: "Use $3d-articulation-review to carry out this stage and review the result."

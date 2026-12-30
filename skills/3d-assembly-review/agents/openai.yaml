@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assembly Review"
+  short_description: "Assembly Review for editable 3D assets"
+  default_prompt: "Use $3d-assembly-review to carry out this stage and review the result."

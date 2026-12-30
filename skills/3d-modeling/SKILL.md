@@ -15,6 +15,9 @@ Start by identifying the requested deliverable, active stage and existing eviden
 
 | Work | Load when relevant |
 | --- | --- |
+| Creatures, animals, bosses | creature-modeling, 3d-creature-anatomy, 3d-exoskeleton, 3d-creature-features |
+| Organic forms, local volumes | 3d-organic-sculpting, 3d-sculpt-refinement |
+| Moving interfaces and component sheets | 3d-articulation-review, 3d-assembly-review |
 | Whole, assembly and feature scale | 3d-hierarchical-modeling, 3d-detail-refinement |
 | Blender geometry | 3d-blender-modeling, 3d-sculpt-refinement, 3d-procedural-construction |
 | Optional high-fidelity humanoid starts, reuse and comparisons | 3d-humanoid-base-mesh |

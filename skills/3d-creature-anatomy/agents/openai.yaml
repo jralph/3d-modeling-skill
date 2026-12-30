@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creature Anatomy"
+  short_description: "Creature Anatomy for editable 3D assets"
+  default_prompt: "Use $3d-creature-anatomy to carry out this stage and review the result."
