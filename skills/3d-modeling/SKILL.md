@@ -5,6 +5,8 @@ description: Orchestrate 3D modelling projects from a brief, reference or existi
 
 # 3D modelling process
 
+For humanoids route the first skull and shoulder blockout to 3d-posture-review. Require the placement record before facial refinement and confirm it on the grey master. Follow the [posture protocol](../../references/posture.md).
+
 Plan [regional identity and rotation](../../references/rotation.md) for characters, heads, bodies and creatures. Require a complete independent turn before the paired design review in grey and textured work.
 
 Use the [three review decisions](../../references/findings.md) for every subject at every stage. Resolve disputed cues against the canonical design. Track material questions until the textured retest. Separate experiments cannot advance production.

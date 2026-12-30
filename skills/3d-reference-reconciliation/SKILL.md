@@ -5,6 +5,8 @@ description: Reconcile generated character, creature and equipment views against
 
 # Reconcile references
 
+For humanoids record camera uncertainty and head placement with 3d-posture-review. The height-matched mirror test cannot validate neck length or absolute skull height. Follow the [posture protocol](../../references/posture.md).
+
 Work inside the reference stage of the [production contract](../../references/production.md). Follow the [spatial procedure](../../references/reconciliation.md). Return evidence to the current ledger.
 
 1. Preserve the original design and the complete first set. Establish identity, protected asymmetry, intended composition and which view governs each feature. Write a short discrepancy list. Identify the highest-risk region before spending on full sheets.

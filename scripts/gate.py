@@ -421,6 +421,13 @@ def specialist_checks(root, plan, subject, row, views, hashes):
                             and original['scale_px']==study['scale_px'],key+': changed facial targets')
 
 
+def posture_scope(plan, states):
+    explicit = plan.get('posture_subjects', [])
+    require(isinstance(explicit,list) and set(explicit) <= set(plan['subjects']),
+            'Unknown posture subject')
+    return set(states) | set(explicit)
+
+
 def check(root, stage, plan, previous):
     report = root / (stage + '.json')
     review = json.loads(report.read_text('utf8'))
@@ -460,6 +467,13 @@ def check(root, stage, plan, previous):
         faces=face_views(plan,subject,views) if stage!='lod' else face_views(plan,subject,
               VIEWS if plan['subjects'][subject]=='sheet' else plan['subjects'][subject])
         sheet=plan['subjects'][subject]=='sheet'
+        if subject in posture_scope(plan,states) and stage in ('reference','grey'):
+            import posture
+            require(faces, 'A posture subject needs declared facial views')
+            if stage == 'reference':
+                posture.reference(root,row,hashes)
+            else:
+                posture.final(root,subject,row,previous,hashes)
         if faces and stage in ('reference','grey'):
             import bilateral
             names = {v: ('head-' if sheet else '') + v for pair in bilateral.PAIRS.values() for v in pair}
@@ -581,6 +595,8 @@ def main():
     p.add_argument('stage', choices=STAGES)
     p.add_argument('--pass-review', action='store_true',
                    help='Validate the current stage too and print its fingerprint')
+    p.add_argument('--posture',metavar='SUBJECT',
+                   help='Seal the reviewed head placement during grey, before facial refinement')
     args = p.parse_args()
     try:
         source = args.project / 'scope.json'
@@ -601,8 +617,13 @@ def main():
             require(isinstance(plan.get(family, []), list) and
                     set(plan.get(family, [])) <= set(plan['subjects']), 'Unknown ' + family + ' subject')
         states=poses.states(plan)
+        posture_subjects=posture_scope(plan,states)
+        if args.posture is not None:
+            require(args.posture in posture_subjects and args.stage=='grey' and not args.pass_review,
+                    'Use grey --posture SUBJECT for a declared posture subject')
         for subject, keys in plan['subjects'].items():
             facial=face_views(plan, subject, VIEWS if keys == 'sheet' else keys)
+            require(subject not in posture_subjects or facial,'Declare facial views for posture review')
             if keys=='sheet':
                 require(bool(facial)==(subject in states),subject+': declare full character and pose pair')
         if args.stage == 'lod':
@@ -617,6 +638,12 @@ def main():
                 seal.write_text(previous, encoding='ascii')
             else:
                 require(seal.read_text('ascii').strip() == previous, stage + ': evidence changed since approval')
+        if args.posture is not None:
+            import posture
+            grey=json.loads((args.project/'grey.json').read_text())
+            require(grey['parent']==previous,'Stale reference for posture review')
+            previous=posture.checkpoint(args.project,args.posture,grey['subjects'][args.posture],
+                                        previous,write=True)[0]
         print(previous)
     except (KeyError, OSError, TypeError, ValueError, IndexError, AttributeError) as exc:
         p.error(f'BLOCKED: {exc}')

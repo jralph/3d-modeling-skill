@@ -5,6 +5,8 @@ description: Build character anatomy, skeletal proportions, hands, feet and defo
 
 # Body modelling
 
+Check the head over the shoulder girdle with 3d-posture-review before refining a humanoid face. Preserve the body anchors while testing head placement. Follow the [posture protocol](../../references/posture.md).
+
 Test the assembled [body in rotation](../../references/rotation.md). Check how the neck, shoulder girdle, pelvis and joints read between the standard views.
 
 Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.

@@ -1,8 +1,14 @@
 # 3D modelling skills
 
-Forty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Fifty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.8
+## What's new in 3.9
+
+[Check posture before facial refinement](references/posture.md). Keep the shoulders visible and the camera at fixed scale. Isolate camera movement, neck length, head placement and the height of the eyes within the skull. Capture evaluated landmarks, review both profiles and seal the accepted blockout before refining the face. Recheck the final grey head against that placement.
+
+When upgrading character projects, retain the original references and add posture findings at reference. Review the existing foundation or recover a genuine blockout. Rerun affected facial work after any correction. The four production stages are unchanged. Equipment-only subjects need no posture record.
+
+## Added in 3.8
 
 [Fit an independent head guide](references/calibrated-guides.md) when opposite drawings suggest different skulls. Preserve the stock version, constrain only supported dimensions, and compare both against unused views. The reference check now verifies declared calibrated trials. A better pair of illustrations can still depict the wrong head.
 
@@ -100,6 +106,7 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-detail-refinement](skills/3d-detail-refinement/SKILL.md) | Resolve under-sampled features with native close-ups, local physical density and repeatable magnification tests |
 | [3d-blender-modeling](skills/3d-blender-modeling/SKILL.md) | Choose and verify editable Blender construction using sculpt layers, curves, shape keys, modifiers and measured evaluation |
 | [3d-sculpt-refinement](skills/3d-sculpt-refinement/SKILL.md) | Select, mask, evaluate and roll back local sculpt filters for curved tissue and designed planar surfaces |
+| [3d-posture-review](skills/3d-posture-review/SKILL.md) | Separate camera effects from head placement before facial refinement |
 | [3d-anatomical-assembly](skills/3d-anatomical-assembly/SKILL.md) | Build and verify interchangeable heads and bodies, anatomical proportions, neck joins, collar fit and deformation |
 | [3d-procedural-construction](skills/3d-procedural-construction/SKILL.md) | Build reusable parametric anatomy, hair and clothing components with editable guides, surfaces and attachment rules |
 | [3d-geometry-verification](skills/3d-geometry-verification/SKILL.md) | Audit local source and evaluated mesh quality, shape changes, diagnostic passes, export integrity and neck compatibility |

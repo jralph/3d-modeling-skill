@@ -5,6 +5,8 @@ description: Build and verify interchangeable heads and bodies, anatomical propo
 
 # Anatomical Assembly
 
+Check stance with 3d-posture-review before face detail. Retain the independent seam and movement tests after placement. Follow the [posture protocol](../../references/posture.md).
+
 Use the [production contract](../../references/production.md) and [construction guide](../../references/construction.md). Preserve the current stage and scope.
 
 Model a shared continuous neck in bind space. Choose a cut in a low-strain band after testing motion. Keep the skull, face and upper neck with the head. Keep the lower neck, trapezius and shoulders with the body. Version one indexed boundary and duplicate it to the two assets. Work with an unbroken proxy for sculpting and attribute transfer.

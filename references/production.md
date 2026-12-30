@@ -20,6 +20,8 @@ The 3d-modeling module owns sequencing. Specialists operate inside the current s
 
 For character and equipment work mark character true in scope.json and use sheet for every subject. Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
 
+For humanoids [review posture](posture.md) during reference assessment and again at grey blockout. Seal the accepted placement before refining the face, then recheck it against the grey master. This is a dependency within grey.
+
 ## Reference fidelity
 
 Run [spatial reference review](reconciliation.md) on sheet and rotation subjects. Separate camera framing from identity. Reconcile views before fitting a head. Compare major left and right forms while preserving supported asymmetry.

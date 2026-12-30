@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Posture Review"
+  short_description: "Check head placement, shoulder support and camera effects"
+  default_prompt: "Use $3d-posture-review to separate head placement from camera effects before refining this face."

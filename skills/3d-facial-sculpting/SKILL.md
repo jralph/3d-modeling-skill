@@ -5,6 +5,8 @@ description: Sculpt a continuous high-resolution head from portrait references. 
 
 # Facial sculpting
 
+For humanoids confirm the initial skull and shoulder placement with 3d-posture-review before local sculpting. Reopen the check if the head moves or the shoulder line changes. Follow the [posture protocol](../../references/posture.md).
+
 Use the [rotation protocol](../../references/rotation.md) for the bald sculpt. Test actual lid clearance, contact and gaze. Keep sculpt fixes local and inspect adjacent angles before accepting a change.
 
 Read the [production contract](../../references/production.md), [head study](../../references/head-study.md) and [portrait protocol](../../references/portrait.md). Coordinate with 3d-facial-modeling and the chosen art direction. Never change stages through a local review.

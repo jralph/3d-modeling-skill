@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+Use 3d-posture-review before facial refinement. Include shoulders at a fixed scale. Resolve camera uncertainty, head placement and neck height first. Retest the bare foundation and the fitted character separately. Follow the [posture protocol](../../references/posture.md).
+
 For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.
 
 Review a [full turn of the head and assembled figure](../../references/rotation.md) at grey and textured stages. Preserve the original artwork as identity authority when accepting a more coherent geometric baseline.

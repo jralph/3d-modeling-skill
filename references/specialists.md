@@ -59,6 +59,8 @@ For high-res-low-poly, set foundation_source to the editable foundation file. In
 4. shading
 5. styled_grey
 
+For full character states and nominated posture subjects, follow the [posture protocol](posture.md) after the rough skull and before forehead_sockets. Record the returned posture_seal on the forehead_sockets step. Recheck at grey completion.
+
 For faces use face_steps in the following order. Apply style while constructing each feature. Final artistic treatment refines and rechecks the assembled head. The two sequences overlap within grey.
 
 1. skull

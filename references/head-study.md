@@ -2,6 +2,8 @@
 
 Use this sequence for characters with faces. A bald character only needs bare evidence. A separate hair asset uses its own silhouette and fit review. Keep existing approved images immutable.
 
+For humanoids [check the skull against the shoulders](posture.md) before refining the face. Keep the fixed world scale and level profiles alongside the height-matched width and bilateral checks.
+
 ## Three reference libraries
 
 Use the original complete portrait as identity authority. For each of front, both sides at 35°, 54° and 72°, both profiles and back, derive one bare and one isolated hairstyle image individually from that angle. Reuse any existing approved equivalents. Maintain framing, projection, pose, expression and style. Keep brows and lashes on the bare face. Include bindings, wisps and plait in the hair library. Use consistent contrasting backgrounds. Preserve side conventions.
