@@ -24,7 +24,7 @@ You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `
 
 The agent starts with the existing project. If its style and purpose settle a decision, work continues automatically. When you want to participate, the agent offers a small number of meaningful alternatives. If a missing measurement would change the fit, it asks about that measurement and continues independent work.
 
-The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → grey model → textured model → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
+The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → grey, red, blue and green geometry passes → 1:1 textured master → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
 
 | Reviewer | Evidence | Typical finding |
 | --- | --- | --- |
@@ -54,3 +54,7 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The offline tests exercise the CLI adapters with simulated provider responses. If Blender is on your path, the integration test measures a bevelled mesh and an open surface and produces four temporary renders. No provider account is needed for these tests.
+
+## Before LODs
+
+Require a 1:1 visual recreation of the approved design in every supported view. Inspect grey, red, blue and green geometry renders together, then compare the full textured master with the original. Document overlays, crops and per-view decisions. Any visible design difference requires correction. The checker validates evidence and decisions. Reviewers judge likeness.
