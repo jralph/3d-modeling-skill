@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference segmentation"
+  short_description: "Isolate registered components without losing silhouette or depth cues"
+  default_prompt: "Use $3d-reference-segmentation to isolate registered components without losing silhouette or depth cues and report uncertainties."

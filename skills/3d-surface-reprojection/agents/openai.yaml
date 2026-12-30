@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surface reprojection"
+  short_description: "Inspect occlusion, coverage and disagreement on a registered mesh"
+  default_prompt: "Use $3d-surface-reprojection to inspect occlusion, coverage and disagreement on a registered mesh and report uncertainties."

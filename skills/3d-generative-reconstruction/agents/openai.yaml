@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generative reconstruction"
+  short_description: "Compare optional local 3D proxies against independent references"
+  default_prompt: "Use $3d-generative-reconstruction to compare optional local 3D proxies against independent references and report uncertainties."

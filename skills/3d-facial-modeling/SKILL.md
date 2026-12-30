@@ -25,6 +25,8 @@ For a demanding likeness or a repeated anatomical failure, suggest [an optional 
 
 Record a [rigid eye baseline](../../references/head-study.md#measured-eye-integrity) before fitting. Recheck the evaluated globes and their attached irises at neutral and during motion. Review aperture, lid closure and seating independently.
 
+When eyelids or sockets are uncertain, [compare the orbital region](../../references/reference-comparison.md#eyes-and-orbits). Establish any pre-existing tissue intersections before adjusting the lid. Check both bare and gaze-marked views. Keep iris indicators separate from production appearance.
+
 ## Ordered construction and review
 
 For each step capture the same angles, record the expected changes, inspect a smooth override and the intended planes, check neighbouring landmarks and reject structural regressions before continuing. Introduce primary design planes with each anatomical mass. Reserve final refinement for the last check.

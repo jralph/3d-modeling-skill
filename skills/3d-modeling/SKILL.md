@@ -17,6 +17,8 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 Start by identifying the requested deliverable, active stage and existing evidence. Preserve narrower tasks. Read [involvement guidance](../../references/involvement.md) if the user's design decisions or constraints are unclear. Continue autonomously when project context resolves them.
 
+When considering spatial references, [compare calibrated views](../../references/reference-comparison.md). Suggest Pixal3D or SAM if already available locally. Skip any unavailable local step and continue with the standard workflow. Never wait for an install, a device handoff or a local result to approve an otherwise complete stage.
+
 ## Dispatch
 
 | Work | Load when relevant |
@@ -32,6 +34,8 @@ Start by identifying the requested deliverable, active stage and existing eviden
 | Bounded local grey edits after camera lock | 3d-constrained-optimisation |
 | All reference sets, including reused views | 3d-form-analysis |
 | Camera and target assessment | 3d-reference-reconstruction |
+| Optional masking and projection checks | 3d-reference-segmentation, 3d-camera-calibration |
+| Optional local generation and held-out comparisons | 3d-generative-reconstruction, 3d-surface-reprojection |
 | Signed fields and Gaussian appearance | 3d-sdf-modeling, 3d-gaussian-splatting |
 | Spatial comparison and exchange | 3d-volumetric-review, 3d-representation-conversion |
 | Reference hierarchy and interpretation | 3d-reference-consistency, 3d-reference-decomposition |

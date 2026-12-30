@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+For optional isolated garment reconstruction use [separate masks and temporary closures](../../references/reference-comparison.md#surface-and-material-decisions). Preserve interior faces needed for motion or unequipped views.
+
 For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.
 
 Use [separate quality decisions](../../references/findings.md) for standalone and fitted views. Distinguish plate thickness, overlap and contact shadows from painted trim and wear. Retest deferred appearance against every affected fit.

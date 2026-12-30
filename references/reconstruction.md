@@ -13,6 +13,10 @@ Use the [production contract](production.md) throughout. Every subject requires 
 
 A standalone analysis or conversion can stop at its requested scope. It confers no stage approval. When a user requests a specific deliverable, an unsupported method or failed export remains outstanding even if another representation passes.
 
+## Optional comparisons
+
+[Use masks, calibrated views and surface reprojection](reference-comparison.md) to compare a fixed guide, a single-view prediction or a multi-view prediction. If Pixal3D or SAM is already available, mention it as an option. These studies are supplemental. No extra record, software installation or local handoff is needed by the stage checker. Keep the standard assessment below.
+
 ## Reference ledger
 
 Add reconstruction_assessment to each reference.json subject. All paths below are relative to the project unless stated otherwise. Keep the textured reconstruction field for the separate independent likeness review. This is an example of a rejected proxy that may still inform investigation.

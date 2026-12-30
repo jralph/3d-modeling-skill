@@ -1,0 +1,4 @@
+interface:
+  display_name: "Camera calibration"
+  short_description: "Verify scale, pose and lens assumptions across fixed views"
+  default_prompt: "Use $3d-camera-calibration to verify scale, pose and lens assumptions across fixed views and report uncertainties."

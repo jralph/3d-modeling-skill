@@ -5,6 +5,8 @@ description: Select, mask, evaluate and roll back local sculpt filters for curve
 
 # Sculpt Refinement
 
+When inspecting imported proxy noise, [mask sharp and identity-bearing features](../../references/reference-comparison.md#surface-and-material-decisions). Compare a reversible local smoothing pass with the untouched input in the same views. Reject loss of silhouette or designed facets.
+
 Use the [production contract](../../references/production.md) and [construction guide](../../references/construction.md). Preserve the current stage and scope.
 
 Duplicate the working state or save a shape key before each change. Trace one defect to a view, cross-section and named surface. Mask its neighbours and mark a protected silhouette band. Work at the lowest level that can express the correction.

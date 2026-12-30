@@ -1,8 +1,12 @@
 # 3D modelling skills
 
-Fifty agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Fifty-four agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.9
+## What's new in 3.10
+
+[Compare a single view and multiple views](references/reference-comparison.md) with native component masks, recorded camera assumptions and a CPU depth test. Optionally test an existing local Pixal3D installation. SAM, external generators and GPU work are optional. The original acceptance criteria and project records are unchanged.
+
+## Added in 3.9
 
 Version 3.9.3 adds an optional [cheek and jaw lighting study](references/plane-study.md). Compare opposite lights and raw normals on the same surface before reshaping the face.
 
@@ -96,6 +100,10 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-metal](skills/3d-metal/SKILL.md) | Plate construction, highlight breaks and articulating fittings |
 | [3d-wood](skills/3d-wood/SKILL.md) | Grain direction, growth, carved forms and joins |
 | [3d-reference-reconstruction](skills/3d-reference-reconstruction/SKILL.md) | Assess camera registration and reconstruct 3D targets |
+| [3d-reference-segmentation](skills/3d-reference-segmentation/SKILL.md) | Isolate registered components without losing silhouette or depth cues |
+| [3d-camera-calibration](skills/3d-camera-calibration/SKILL.md) | Verify scale, pose and lens assumptions across fixed views |
+| [3d-generative-reconstruction](skills/3d-generative-reconstruction/SKILL.md) | Compare optional local 3D proxies against independent references |
+| [3d-surface-reprojection](skills/3d-surface-reprojection/SKILL.md) | Inspect occlusion, coverage and disagreement on a registered mesh |
 | [3d-gaussian-splatting](skills/3d-gaussian-splatting/SKILL.md) | Build and inspect Gaussian appearance proxies |
 | [3d-sdf-modeling](skills/3d-sdf-modeling/SKILL.md) | Construct and validate signed distance fields |
 | [3d-volumetric-review](skills/3d-volumetric-review/SKILL.md) | Review signed distances, normals and local curvature |

@@ -22,6 +22,8 @@ Start material creation only after grey passes for the entire set. Use the accep
 3. Inspect seams, transitions and wear at native resolution and at intended distance. Check texture paths in a clean import and compare the final assembly with the reference library. Run the independent reconstruction check through 3d-visual-review. Resolve source errors at grey.
 4. Preserve the approved textures, full-resolution model and capture evidence. No reduction jobs start within this module.
 
+After grey approval, give hero regions an explicit texel budget based on the closest intended camera. Use [surface evidence](../../references/reference-comparison.md#surface-and-material-decisions) to check seams, painted shadows and repeated details before packing. Recheck density, mip padding and the shared neck strip after packing.
+
 ## Character and equipment sheets
 
 Follow [the sheet guide](../../references/sheets.md).
