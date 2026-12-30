@@ -92,6 +92,23 @@ Record opening widths, vertical exposure, canthal slope, globe positions and act
 
 Compare the unchanged and edited head in matching grey, grazing and reversed light. Optional neutral markers should follow the real globe. Use them to judge exposure and gaze, then hide them and inspect the rims. Do not count a marker as finished iris work. Keep the iris partly behind the lid where the reference shows overlap. Report the difference between exposed-globe endpoints and anatomical canthi. Check inner-corner depth, brow height, folds and far-eye occlusion at intermediate angles. For a rigged asset test blinks and eye turns. A static exercise cannot clear motion.
 
+### Static socket contacts in Blender
+
+On a joined mesh, separate three faults before shaping the lids. A globe can cut through the skin, the wall can fold into itself behind a clear globe, and an unrelated part of the face can already intersect. Capture the whole mesh before a change so a local repair cannot hide a regression elsewhere.
+
+For a saved Blender scene with real units, select a head by name and supply two complete globe vertex groups in anatomical left and right order. Include disconnected eye surfaces you intend to measure. Every other triangle on the named mesh counts as tissue. Group weights of at least 0.5 count as membership. Inspect the groups first. Use the same settings and an unchanged polygon layout for each comparison.
+
+```sh
+blender -b -Y original.blend --python-exit-code 1 -P scripts/blender_orbit_contacts.py -- original.json --object Head --groups Eye.L Eye.R --radius-mm 20
+blender -b -Y revised.blend --python-exit-code 1 -P scripts/blender_orbit_contacts.py -- revised.json --object Head --groups Eye.L Eye.R --radius-mm 20 --baseline original.json
+```
+
+Choose the radius for the asset. It only labels tissue self-intersections by the nearer globe's mean vertex position. The example uses 20 mm. Every pair stays in the report, including pairs outside that radius. Inspect the two face triples at each finding. The reported position is the mean of their six corners. It approximates the location. Compare added, removed and retained pairs by their vertex identities. Investigate moved zones and changes to quad diagonals before inferring that the same defect persists. Rebuild the baseline after retopology.
+
+Use the evaluated viewport mesh in a clean scene with matched render settings. Select a pose with `--frame N`. The check covers only one named mesh. Separate objects, instances, render-only geometry or unsupported group layouts need equivalent checks on a verified evaluation copy. The overlap test skips faces sharing a vertex and can miss tangencies, coplanar overlap or a buried part with no surface crossing. A zero count cannot establish clearance, correspondence, good normals or an acceptable blink.
+
+If the rear wall is folded, preserve its intact boundary and reconstruct the affected patch separately from the visible lids. Validate winding towards the cavity, triangle quality, clearance, bilateral sections and surface contact on the evaluated model. Verify unchanged outer coordinates against the previous pose. Interpolating from a folded patch may reintroduce folds. Keep that repair active. Recheck every delivered pose. For the visible lids, try distributing a taper along the globe's curvature if a direct push compresses triangles. Test actual surfaces again because an anatomical globe can deviate from a sphere.
+
 ## Surface and material decisions
 
 * Segment components at their source resolution. If a generator invents deep interiors, try temporary closures on a disposable conditioning copy of the cuff, leg or waist. Label and remove any false cap before construction. Review the actual interior and rim in the unequipped and fitted states.

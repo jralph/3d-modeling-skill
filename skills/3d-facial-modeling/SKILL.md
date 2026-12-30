@@ -25,7 +25,7 @@ For a demanding likeness or a repeated anatomical failure, suggest [an optional 
 
 Record a [rigid eye baseline](../../references/head-study.md#measured-eye-integrity) before fitting. Recheck the evaluated globes and their attached irises at neutral and during motion. Review aperture, lid closure and seating independently.
 
-When eyelids or sockets are uncertain, [compare the orbital region](../../references/reference-comparison.md#eyes-and-orbits). Establish any pre-existing tissue intersections before adjusting the lid. Check both bare and gaze-marked views. Keep iris indicators separate from production appearance.
+When eyelids or sockets are uncertain, [compare the orbital region](../../references/reference-comparison.md#eyes-and-orbits). Establish any pre-existing tissue intersections before adjusting the lid. Check both bare and gaze-marked views. Keep iris indicators separate from production appearance. For a joined head, optionally [compare contacts by face pair](../../references/reference-comparison.md#static-socket-contacts-in-blender) before and after the edit. Inspect the rear walls independently of the visible lids.
 
 ## Ordered construction and review
 
