@@ -37,6 +37,24 @@ def outline_metrics(mask, crown, chin, reflected=False):
                 rear_arc_pct=float(rear-np.median(posterior[11:17])))
 
 
+def foreground(root, item, im, row):
+    """Read a native-size silhouette and bind any external mask to the report."""
+    method = item.get('method','mask')
+    if method == 'mask':
+        matte = local(root,item['mask'])
+        with Image.open(matte) as m:
+            need(im.size == m.size, 'Wrong mask size')
+            mask = np.asarray(m.convert('L')) >= 128
+        row['mask_sha256'] = sha(matte)
+    else:
+        need(method in ('red','red_minus_blue') and type(item['threshold']) is int,
+             'Document the edge separation')
+        pixel = np.asarray(im.convert('RGB'),dtype=np.int16)
+        field = pixel[:,:,0]-pixel[:,:,2] if method=='red_minus_blue' else pixel[:,:,0]
+        mask = field > item['threshold']
+    return mask
+
+
 def observe(root, item, view, a, b, eye):
     need(all(type(n) in (float,int) and np.isfinite(n) for n in (a,b,eye))
          and 0 <= a < eye < b, 'Invalid crown, eye or chin')
@@ -46,25 +64,20 @@ def observe(root, item, view, a, b, eye):
         row = dict(image_sha256=sha(path),eye_from_crown_pct=100*(eye-a)/(b-a))
         if view == 'front':
             return row
-        method = item.get('method','mask')
-        if method == 'mask':
-            matte = local(root,item['mask'])
-            with Image.open(matte) as m:
-                need(im.size == m.size, 'Wrong mask size')
-                mask = np.asarray(m.convert('L')) >= 128
-            row['mask_sha256'] = sha(matte)
-        else:
-            need(method in ('red','red_minus_blue') and type(item['threshold']) is int,
-                 'Document the edge separation')
-            pixel = np.asarray(im.convert('RGB'),dtype=np.int16)
-            field = pixel[:,:,0]-pixel[:,:,2] if method=='red_minus_blue' else pixel[:,:,0]
-            mask = field > item['threshold']
+        mask = foreground(root, item, im, row)
     row.update(outline_metrics(mask,a,b,view.startswith('right')))
     return row
 
 
 def fixed(control, current, down, tolerance):
     """Keep camera and head support fixed. Only the two named eye anchors may translate."""
+    need(type(down) in (float,int) and np.isfinite(down),'Declare signed eye movement in mm')
+    expected = np.array([[0,0,-down if k.startswith('eye_') else 0] for k in POINTS])
+    return fixed_anchors(control,current,expected,tolerance)
+
+
+def fixed_anchors(control, current, expected, tolerance):
+    """Test the declared displacements in posture.POINTS order with one camera rig."""
     a,x,_ = control
     b,y,_ = current
     need(all(a[k] == b[k] for k in ('projection','dimensions','engine','frame'))
@@ -72,8 +85,7 @@ def fixed(control, current, down, tolerance):
          and all(np.allclose(a[k],b[k],rtol=0,atol=1e-7) for k in ('pivot','distance','scale'))
          and all(np.allclose(a['shots'][k]['matrix'],b['shots'][k]['matrix'],rtol=0,atol=2e-6)
                  for k in HORIZONTAL), 'Changed cranial camera or units')
-    need(type(down) in (float,int) and np.isfinite(down),'Declare signed eye movement in mm')
-    expected = np.array([[0,0,-down if k.startswith('eye_') else 0] for k in POINTS])
+    need(expected.shape == x.shape and np.isfinite(expected).all(), 'Missing landmark displacements')
     drift = float(np.linalg.norm((y-x)-expected,axis=1).max())
     need(drift <= tolerance, 'Head, shoulder or eye landmark moved outside the trial')
     return drift
