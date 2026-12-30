@@ -7,6 +7,10 @@ description: Design, build, refine or critique 3D models from a brief, reference
 
 Own the modelling, inspection, correction and verification. Preserve the requested scope, including review-only, concept and blockout requests. Keep routine checks internal.
 
+## Character and equipment work
+
+For character bases, turnarounds, fitted gear or equipped characters, load [model-characters](https://github.com/jralph/character-modeling-skill) by installed name or sibling folder when available. Let it direct the base-first sequence, separate ImageGen references, fit variants and matched in-engine sheets. Apply the modelling and review stages below within that sequence. If it is already active, continue the current stage without calling it again. Preserve narrower requests and continue with this workflow if the companion is unavailable.
+
 ## Decide when to involve the user
 
 Read the current request, prior answers, drawings, existing model and project conventions first. **When the project already establishes the style, intent and constraints well enough, proceed without questions.** Infer missing choices from the closest relevant assets, style guide, companion parts, use case and target platform. For example, continue the edge radii, colour palette and proportions of a matching furniture set without asking the user to pick them again. Follow the user's latest direction over inferred conventions. A consistent style cannot establish an unknown mating dimension.
