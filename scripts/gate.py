@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-DIAGNOSTICS = ('matcap', 'normals', 'ao', 'wireframe', 'depth', 'ids')
+DIAGNOSTICS = ('matcap', 'normals', 'ao', 'wireframe', 'depth', 'ids', 'smooth')
 STAGES = ('reference', 'grey', 'textured', 'lod')
 FOLDERS = dict(reference='reference', grey='grey', textured='engine')
 VIEWS = [region + '-' + view for region in ('full', 'shins-feet', 'legs', 'torso', 'head')
@@ -91,6 +91,51 @@ def inspect_reviews(root, stage, subject, plan, row, views, hashes):
         require(metrics['landmarks'], f'{label}/{key}: missing landmarks')
 
 
+def surface_files(folder, inputs, outputs, hashes):
+    source = folder / 'surface.json'
+    report = json.loads(source.read_text('utf8'))
+    require(report['version'] == 1 and report['inputs'] == inputs,
+            f'{source}: surface analysis does not match current inputs')
+    require(set(report['outputs']) == outputs, f'{source}: missing diagnostic maps')
+    hashes.append(digest(source))
+    for name in sorted(outputs):
+        path = folder / name
+        actual = digest(path)
+        require(actual == report['outputs'][name], f'{path}: altered diagnostic')
+        if name.endswith('.png'):
+            from PIL import Image
+            with Image.open(path) as im:
+                require(im.format == 'PNG' and list(im.size) == report['size'],
+                        f'{path}: unexpected map dimensions or format')
+                im.verify()
+        hashes.append(actual)
+
+
+def inspect_surface(root, row, passes, hashes, label):
+    review = row['surface']
+    require(review['revision'] == row['revision'] and review['verdict'] == 'PASS'
+            and review['blockers'] == [], label + ': unresolved surface review')
+    require(set(review['views']) == set(passes['grey']), label + ': incomplete line reviews')
+    require(review['smooth_form'] == 'PASS' and review['topology'] == 'PASS',
+            label + ': underlying shape or topology failed')
+    hashes.append(digest(root / review['report']))
+    surface_files(root / review['mesh_maps'], {'obj': digest(root / review['obj'])},
+                  {'bend.ply', 'alignment.ply'}, hashes)
+    modes = ('straight', 'vertical', 'horizontal', 'grid', 'repetition')
+    names = {'reference', 'grey', 'smooth', 'matcap', 'normals'}
+    outputs = {name + '-' + mode + '.png' for name in names for mode in modes}
+    for key, finding in review['views'].items():
+        require(finding['verdict'] == 'PASS' and isinstance(finding['observation'], str)
+                and finding['observation'].strip(), f'{label}/{key}: line review required')
+        folder = root / row['analysis'][key]
+        metrics = json.loads((folder / 'measurements.json').read_text('utf8'))
+        inputs = {name: digest(root / passes[name][key]) for name in names - {'reference'}}
+        require(metrics['inputs'][1] == inputs['grey'], label + ': register to the native grey grid')
+        inputs.update(reference=metrics['inputs'][0], ref_mask=metrics['inputs'][2],
+                      mask=metrics['inputs'][3])
+        surface_files(folder / 'surface', inputs, outputs | {'curvature.png'}, hashes)
+
+
 def check(root, stage, plan, previous):
     report = root / (stage + '.json')
     review = json.loads(report.read_text('utf8'))
@@ -140,6 +185,7 @@ def check(root, stage, plan, previous):
                 require(isinstance(extra, dict) and set(extra) == set(views),
                         label + ': incomplete ' + colour)
                 passes[colour] = extra
+            inspect_surface(root, row, passes, hashes, label)
             for key in sorted(views):
                 size, seen = None, set()
                 for colour, files in passes.items():
@@ -150,7 +196,14 @@ def check(root, stage, plan, previous):
                                 f'{label}/{key}: inconsistent image dimensions or format')
                         size = im.size
                         pixels = hashlib.sha256(im.convert('RGB').tobytes()).digest()
-                        require(pixels not in seen, f'{label}/{key}: duplicate {colour} pass')
+                        if colour == 'smooth' and pixels == grey_pixels:
+                            reason = row['surface']['views'][key].get('identical_reason')
+                            require(isinstance(reason, str) and reason.strip(),
+                                    label + ': explain identical smooth and grey renders')
+                        else:
+                            require(pixels not in seen, f'{label}/{key}: duplicate {colour} pass')
+                        if colour == 'grey':
+                            grey_pixels = pixels
                         seen.add(pixels)
             continue
         for key, file in sorted(views.items()):
