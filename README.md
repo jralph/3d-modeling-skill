@@ -24,7 +24,7 @@ You can also give an agent [SKILL.md](SKILL.md) directly with the accompanying `
 
 The agent starts with the existing project. If its style and purpose settle a decision, work continues automatically. When you want to participate, the agent offers a small number of meaningful alternatives. If a missing measurement would change the fit, it asks about that measurement and continues independent work.
 
-The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → ten geometry passes → 1:1 textured master → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
+The agent checks proportions before detailing. It compares consistent views, measures evaluated geometry and tests corrections against the intended use. Production follows **full reference library → eleven geometry passes → 1:1 textured master → LODs**. Each stage has a visual comparison and correction loop. A material mismatch in one defining view blocks progression, even when technical tests pass. The [target checks](references/targets.md) distinguish visual, real-time and fabrication requirements.
 
 | Reviewer | Evidence | Typical finding |
 | --- | --- | --- |
@@ -62,3 +62,9 @@ Review every component before dependent work and the whole assembly before textu
 Aim for 1:1 design fidelity. Document harmless variation and correct conspicuous errors even in small regions. Change method after two ineffective attempts. A fresh independent reviewer must judge the complete textured master against the originals before reduction. A low-poly aesthetic alone sets no triangle budget.
 
 Check the entire silhouette in colour and greyscale for every view. Use matched dark and light backdrops if a single background loses edges. Preserve raw data passes and exclude backgrounds from deviation maps.
+
+## Required surface review
+
+Sculpt and inspect organic forms before deliberately introducing facets. Compare the smooth and intended surfaces under matched cameras. Use [surface.py](scripts/surface.py) for the mesh and every geometry view. Inspect straight lines, grids, repetition and curvature, starting with the normal pass. Review visible patterns against the reference and explain intentional edges. A missing map or unresolved finding blocks texturing and LODs.
+
+The [surface protocol](references/stages.md#mandatory-surface-checks) covers setup, commands, the interactive map viewer and required evidence. Use Python 3.9+, NumPy, SciPy and Pillow. Recheck older geometry approvals before proceeding.
