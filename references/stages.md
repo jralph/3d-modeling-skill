@@ -4,7 +4,7 @@ Use one project ledger across both skills. Keep it beside the work. The agent wr
 
 ## Freeze the scope before construction
 
-Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
+Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 33 planned PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids, smooth and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
 
 ```json
 {
@@ -32,9 +32,9 @@ Run `python3 scripts/gate.py PROJECT STAGE` from either skill folder. Use refere
 
 ## Geometry and textured evidence
 
-Keep the four existing stage names. The grey stage includes grey, red, blue, green, matcap, normals, ao, wireframe, depth and ids PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with the other nine pass maps keyed like views. Use equal dimensions and distinct native outputs for all ten modes.
+Keep the four existing stage names. The grey stage includes grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids and smooth PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with the other ten pass maps keyed like views. Use equal dimensions and distinct native outputs for all eleven modes except a documented identical smooth and grey pair.
 
-For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey judge form and construction across all ten passes. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
+For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey judge form and construction across all eleven passes. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
 
 ```json
 {
@@ -58,9 +58,50 @@ python3 scripts/compare.py ref.png model.png ref-mask.png model-mask.png points.
 
 Inspect pair.png, overlay.png (50%), silhouette.png (orange missing, cyan excess), measurements.json and heat.png. Black through purple, red and yellow to white means increasing distance to the other silhouette or nearest internal edge. White saturates at 3% of frame height by default. Keep --white fixed across comparisons. The separate finish.png measures mean absolute RGB difference within the shared foreground. Inspect landmarks, folds and thin boundaries even in dark areas. Lighting and edge density can mislead. Trace bright regions back to the native images before diagnosing geometry. Never set a universal pixel cutoff.
 
+## Mandatory surface checks
+
+This is part of grey. Use the same tools and ledger in either skill. Install Pillow, NumPy and SciPy in the modelling environment. Preserve the source topology. Export the evaluated unreduced mesh as a triangulated OBJ copy with consistent winding and shared position indices. Record export settings, revision, triangle count and the source file under evidence. Run once per subject revision from the project directory, using the installed script path.
+
+```sh
+python3 "$SKILL/scripts/surface.py" mesh base/master.obj base/mesh-maps
+```
+
+Inspect both coloured PLYs with vertex colours enabled. In bend.ply white begins at a maximum incident face angle of 45 degrees, excluding open or non-manifold edges. In alignment.ply intensity rises between 165 and 180 degrees for the straightest pair of incident edges. Confirm actual chains and genuine surface breaks in wireframe. Triangulation, seams, occlusion boundaries and split vertices can mislead. Review the degeneracy and boundary counts, which are flags for investigation.
+
+For each required camera register the reference to the native grey frame. Use the exact reference, grey and two white-on-black masks from compare.py. Keep all geometry captures on that grid. Set SKILL to either skill folder. Set D to the view's existing analysis directory from the subject record. For example, with the registered inputs beside that directory:
+
+```sh
+K=head-front
+D=review/head-front/maps
+python3 "$SKILL/scripts/surface.py" view "$D/surface" \
+  --reference "$D/../reference.png" --ref-mask "$D/../outline.png" --mask "$D/../mask.png" \
+  --grey "base/grey/$K.png" --smooth "base/smooth/$K.png" --matcap "base/matcap/$K.png" \
+  --normals "base/normals/$K.png" --normal-encoding linear
+```
+
+Use linear for directly encoded RGB unit normals and srgb for a standard sRGB transfer curve on that encoding. Disable tone mapping. Use a fresh output directory. The tool caps the analysis grid at 720 pixels on its long side. Capture closer detail when needed. Optional --roi LEFT TOP RIGHT BOTTOM restricts numerical profiles only. Add --angle DEGREES for a suspected off-axis direction. The default tests twelve orientations in 15-degree increments. Strength is based on sustained signed edge contrast across three run lengths.
+
+Open surface/index.html to switch maps and adjust display brightness without changing the analysis. Inspect the 26 thermal PNGs per camera. Each of reference, grey, smooth, matcap and normals has vertical, horizontal, straight (strongest sampled direction), grid (perpendicular edge density) and repetition (three approximately equally spaced parallel responses) maps. The curvature.png map shows local normal change, saturating at 20 degrees per sample. It approximates visible bending, not intrinsic mesh curvature. Brighter means stronger within each map type. No universal brightness cutoff certifies quality. Inspect the forehead, cheeks, eyelids, chin and neck independently. Compare neighbouring views to distinguish camera alignment, lighting and actual modelling defects. Preserve the raw maps and surface.json reports.
+
+Add a surface object to each grey subject. Its revision must match the current master. Include every camera ID under views. Put underlying form review images, paired comparisons, revision history, topology observations, repair and retest notes in evidence. For an intentionally planar object use the pre-facet form review and document why smooth and faceted results agree. If smooth and grey captures are pixel-identical, explain the reason in identical_reason for that view. Never duplicate a capture to satisfy the check.
+
+```json
+{
+  "surface": {
+    "revision":"r3", "verdict":"PASS", "blockers":[],
+    "smooth_form":"PASS", "topology":"PASS",
+    "obj":"base/master.obj", "mesh_maps":"base/mesh-maps",
+    "report":"base/surface-review.md",
+    "views":{"head-front":{"verdict":"PASS","observation":"The brow edge follows the arch. No repeated transverse bands remain across the cheeks."}}
+  }
+}
+```
+
+Old approvals lack the required evidence. Reinspect before proceeding. The checker verifies files and recorded decisions. Reviewers judge whether the visible pattern is faithful.
+
 ## Background checks
 
-In each grey and textured subject record set contrast to a project-relative JSON file. Key it by all ten geometry pass names for grey or by engine for textured. Include every view under each pass. Example of a single entry inside one pass below.
+In each grey and textured subject record set contrast to a project-relative JSON file. Key it by all eleven geometry pass names for grey or by engine for textured. Include every view under each pass. Example of a single entry inside one pass below.
 
 ```json
 {"head-front":{"backdrop":"charcoal and ivory","colour":true,"greyscale":true,"coverage":"complete","paired":true,"light":"checks/light.png","dark":"checks/dark.png"}}
@@ -99,7 +140,7 @@ Write PROJECT/STAGE.json. The example shows one subject only. Include every subj
       "revision":"grey-03",
       "reviewer":"form and construction reviewers",
       "comparison":"Front jaw taper and left profile now align with the reference. Rear plait crosses the right shoulder.",
-      "retest":"Repeated both profiles and the rear after reshaping the jaw. All 33 groups of ten inspected.",
+      "retest":"Repeated both profiles and the rear after reshaping the jaw. All 33 groups of eleven inspected.",
       "verdict":"PASS",
       "blockers":[],
       "evidence":["base/grey/source.blend","base/grey/findings.md"]
