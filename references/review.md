@@ -42,7 +42,7 @@ The runner stages only the specified inputs under neutral names in a temporary f
 
 ## Visual verdict at each stage
 
-Give reviewers the frozen references and current matched evidence. At the reference stage compare the proposed library with the brief, original anchors and other views. For later stages also supply the previous passing revision. Request PASS, REJECT or BLOCKED for each subject with view IDs, expected and observed features, severity and the test that would settle each discrepancy. Reject material visual drift even when measurements pass. Missing visual access leaves a visual review blocked. Recheck after fixes before recording a pass in [the review ledger](stages.md).
+Give reviewers the frozen references and current matched evidence. At the reference stage compare the proposed library with the brief, original anchors and other views. For later stages also supply the previous passing revision. Request PASS, REJECT or BLOCKED for each subject with view IDs, expected and observed features, severity and the test that would settle each discrepancy. Require a 1:1 visual match before reduction. Review all four geometry passes and reject any visible design drift even when measurements pass. Missing visual access leaves a visual review blocked. Recheck after fixes before recording a pass in [the review ledger](stages.md).
 
 ## Resolve and retest
 
