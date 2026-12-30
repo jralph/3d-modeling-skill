@@ -4,6 +4,8 @@ Fifty agent skills share one production workflow. Start with [3d-modeling](skill
 
 ## What's new in 3.9
 
+Version 3.9.1 adds an optional [cranial comparison](references/cranial-study.md). Isolate forehead slope, rear depth and eye height at fixed posture. Check the two profiles, intermediate turns and camera sensitivity before combining corrections.
+
 [Check posture before facial refinement](references/posture.md). Keep the shoulders visible and the camera at fixed scale. Isolate camera movement, neck length, head placement and the height of the eyes within the skull. Capture evaluated landmarks, review both profiles and seal the accepted blockout before refining the face. Recheck the final grey head against that placement.
 
 When upgrading character projects, retain the original references and add posture findings at reference. Review the existing foundation or recover a genuine blockout. Rerun affected facial work after any correction. The four production stages are unchanged. Equipment-only subjects need no posture record.

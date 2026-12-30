@@ -1,5 +1,7 @@
 # Fit and test a head guide
 
+For unresolved forehead, rear skull or eye-line differences, [test each region independently](cranial-study.md) before proposing another full fit.
+
 Use this branch of [reference reconciliation](reconciliation.md) for unexplained changes to the underlying skull between drawings. Stay at reference. Keep all source images. Use a neutral, independently sourced head or a simple authored proxy. Never read a production candidate or a derivative to construct, fit, render or choose the guide. Honour fixed-source requests. A fitted guide can fail even if the illustrations it inspired look convincing.
 
 ## Prepare the test before fitting

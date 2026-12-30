@@ -1,5 +1,7 @@
 # Bare head, eyes and width review
 
+When the same head reads differently across angles, [compare the vault, rear depth and eye line](cranial-study.md) with the shoulders fixed.
+
 Use this sequence for characters with faces. A bald character only needs bare evidence. A separate hair asset uses its own silhouette and fit review. Keep existing approved images immutable.
 
 For humanoids [check the skull against the shoulders](posture.md) before refining the face. Keep the fixed world scale and level profiles alongside the height-matched width and bilateral checks.

@@ -5,6 +5,8 @@ description: Construct skulls, eye sockets, eyelids and facial planes. Use for f
 
 # Facial modelling
 
+If cranial proportions remain doubtful at fixed posture, [separate forehead slope, rear depth and eye height](../../references/cranial-study.md). Review both profiles and the turn before combining changes.
+
 For humanoids run 3d-posture-review on the rough skull, eye line, neck and shoulder support before refining the sockets. Isolate the effect of placement before changing likeness. Follow the [posture protocol](../../references/posture.md).
 
 Inspect [paired bare views](../../references/reconciliation.md#paired-heads) in reference and grey. Match the vault, orbit placement and jaw through the turn. Preserve consistent individual differences. An unproven angle cannot dictate a new head shape.
