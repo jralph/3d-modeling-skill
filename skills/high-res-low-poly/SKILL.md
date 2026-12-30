@@ -5,6 +5,8 @@ description: Direct the high-resolution low-poly aesthetic for Soulbound or othe
 
 # High-resolution low-poly
 
+Use [the finding protocol](../../references/findings.md) to separate physical plane changes from normal boundaries and pigment. Recheck discontinuities on the smooth control before changing a sculpt. Preserve intentional edges supported by the design.
+
 Follow the [production contract](../../references/production.md) first. Set `"style":"high-res-low-poly"` in scope.json. Use the subject's own references and camera rules. A low-poly appearance does not impose a low triangle count.
 
 For [humanoid planes](../../references/blender-humanoid.md), use a planar head to understand light breaks. Design the actual planes from the character. Compare an identical smooth override before revising anatomy to fix a shading grid.

@@ -2,7 +2,13 @@
 
 Forty-seven agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.4
+## What's new in 3.5
+
+[Visual review](references/findings.md) now separates design fidelity, geometric quality and artistic quality. Classify each finding, resolve contradictory drawings against a canonical view and carry genuine material questions into a required textured retest. Geometry and shading defects still block grey. A separate material experiment cannot advance production.
+
+When upgrading, preserve your art and history. Supply a revision-bound visual_review for every subject at each stage. Recheck and seal in order, starting at reference. Earlier approvals lack these decisions.
+
+## Added in 3.4
 
 Use [creature modelling](references/creatures.md) for anatomy, motion and optional Globberator support. Plan [regional sources and real sculpting](references/sculpt-and-measure.md), test landmark stability and review the [assembly index](references/assembly-index.md). Existing multi-part projects must supply the new grey and textured index evidence before advancing. A single static component can use its ordinary views. The four stages and existing camera requirements remain in force.
 

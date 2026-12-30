@@ -39,6 +39,8 @@ Create scope.json in the project root. List every subject before starting. For a
 
 Add the [native detail, construction and neck records](construction.md#ledger-update). Give each swappable pairing its own test. List only LOD pair IDs during planning. Create the reduced geometry after the textured gate.
 
+Every subject at every stage requires [three decisions and classified findings](findings.md#evidence-format) in visual_review. Use a fresh stage and revision. Reconcile contradictory cues before they can excuse a deviation. Keep rejected attempts in history.
+
 Every subject row at every stage needs [blind evidence](review.md#first-visual-verdict), even for a small repair. Full character rows at reference, grey and textured also need [paired pose evidence](sheets.md#paired-poses). Preserve failed attempts separately.
 
 ## Before each stage
@@ -53,7 +55,7 @@ Generate [reference targets](specialists.md#reference-targets) for every view be
 
 Keep the four existing stage names. The grey stage includes grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids and smooth PNGs for every subject and camera. Use Pillow. For sheet subjects put each pass in its own sibling directory using identical filenames. For generic assets keep grey in views and add a passes object with the other ten pass maps keyed like views. Use equal dimensions and distinct native outputs for all eleven modes except a documented identical smooth and grey pair.
 
-For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey inspect structure across all eleven passes and judge 1:1 appearance on the styled grey master. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
+For BOTH grey and textured, include the following fields in each subject record in addition to the common example below. Expand matches to every planned ID. At grey inspect structure across all eleven passes and judge 1:1 form and shading on the styled grey master. Record any supported appearance-only question as a deferred finding with a mandatory texture retest. At textured judge the entire reference including finish. Only enter 1:1 after inspecting that view. Explain harmless differences in comparisons. Record each unresolved design mismatch under discrepancies and reject until fixed. Missing evidence blocks review.
 
 ```json
 {

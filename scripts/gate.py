@@ -503,6 +503,8 @@ def check(root, stage, plan, previous):
                     label + ': every view requires 1:1 review')
             require(row.get('discrepancies') == [], label + ': unresolved design differences')
             hashes.append(digest(root / row['comparisons']))
+        import findings
+        findings.check(root, stage, subject, row, views, hashes)
         from review import check_blind
         check_blind(root,stage,subject,row,views,sheet,hashes)
         if stage == 'grey':

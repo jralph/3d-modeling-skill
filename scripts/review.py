@@ -51,6 +51,8 @@ def instructions(role, files):
         "For each inspected image, give one concrete visual observation. "
         "Rank up to five real issues per view or report, with severity (blocker, major, "
         "minor), location, evidence, likely cause, smallest useful fix and verification. "
+        "Separate design fidelity, geometric quality and artistic quality. Classify each supported "
+        "finding as geometry, shading, texture-dependent, reference-inconsistency or artistic-improvement. "
         "Separate uncertainty from defects. Use 'unverified' for unsupported conclusions. "
         "Return concise findings only, including when there are no defects."
     )

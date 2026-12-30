@@ -5,6 +5,8 @@ description: Plan, sculpt, articulate and verify non-human animals, monsters and
 
 # Creature Modelling
 
+Use [separate quality decisions](../../references/findings.md) for anatomy, shell, features and assembly. Test joint clearances without surface colour. Retest any deferred pattern, contrast or material question on the unreduced textured creature.
+
 Follow the [production contract](../../references/production.md) in the active stage. Request a [fresh blind critic](../../references/review.md#first-visual-verdict) for every review and retest when possible.
 
 Identify how the creature supports itself, senses, moves and attacks. Plan the target cameras and action studies before construction. Read the [creature workflow](../../references/creatures.md), including the optional Globberator route. List this subject in creatures. Retain all existing gates.

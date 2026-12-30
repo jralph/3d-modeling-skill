@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+Use [separate quality decisions](../../references/findings.md) for standalone and fitted views. Distinguish plate thickness, overlap and contact shadows from painted trim and wear. Retest deferred appearance against every affected fit.
+
 At every review and retest, request a [fresh blind critic](../../references/review.md#first-visual-verdict) wherever possible. Record the images-only verdict before discussion or diagnostics. Disclose unavailable independent review and keep self-checks provisional.
 
 Follow the [production contract](../../references/production.md) first. Use one project ledger. Read only the modules needed for the active task.

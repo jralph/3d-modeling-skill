@@ -6,9 +6,11 @@ Apply the [reconstruction protocol](reconstruction.md) inside the four existing 
 
 Apply [composition and revision review](composition.md) inside each stage. Read project history first. Preserve the intended composition, identity and construction. Allow explained local variations. Maintain separate decisions for the artwork and the estimated volume.
 
+Use [finding classification and independent quality decisions](findings.md) at every stage. Record the blind verdict first. Preserve the difference between a verified design choice, an unsupported assumption and a defect.
+
 ## Mandatory production order
 
-**Full reference library → full-resolution geometry and mandatory surface review → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
+**Full reference library → full-resolution geometry and mandatory surface review → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work. An explicitly requested [material experiment](findings.md#controlled-material-experiment) stays on an isolated research copy outside production and cannot authorise any stage.
 
 For a full build, follow [the review ledger](stages.md) and run `python3 scripts/gate.py PROJECT STAGE` **before** starting each stage. Use one ledger for all modules. Validate the stage with `--pass-review` after visual review. For a scoped request, stop at the requested depth. Review-only work may inspect existing assets without rebuilding them. Reuse an existing stage only after verifying its evidence against the current brief and revision. Omit genuinely irrelevant deliverables such as LODs for a printed part. Never skip a required predecessor.
 
@@ -41,7 +43,7 @@ Request a [fresh blind critic](review.md#first-visual-verdict) whenever possible
 
 ## 1:1 recreation before reduction
 
-Use the approved original as the target. Check derived studies against it before relying on them. For original designs, freeze the approved design sheet first. Match the visible design at full resolution. Pixel equality across lighting or media is unnecessary. Document unseen details as inferred. Conflicting references or missing evidence needed to judge a feature mean BLOCKED. Never silently narrow the scope or edit the checker to obtain a pass.
+Use the approved original as the target. Check derived studies against it before relying on them. For original designs, freeze the approved design sheet first. Match the visible design at full resolution. Pixel equality across lighting or media is unnecessary. Document unseen details as inferred. Unresolved conflicting references or missing evidence needed to judge a feature mean BLOCKED. Document supported resolutions against canonical views and preserve the original art. Never silently narrow the scope or edit the checker to obtain a pass.
 
 At grey, register the neutral view against the reference with a single camera, scale and position adjustment. Inspect overlays and paired crops without local warping. For each required view record the reference ID, observed contours, landmark positions, spacing and construction. At textured repeat against the original at native size including colour, surface finish and style. Aim for 1:1 design fidelity. Allow small, explained variations that preserve identity, proportions, construction and style. Reject large errors and subtle but conspicuous ones, even if hidden at gameplay distance. Preserve the comparisons. A failed form check returns the whole affected revision to grey. Only the accepted 1:1 textured master with a fresh final reconstruction review unlocks LODs.
 

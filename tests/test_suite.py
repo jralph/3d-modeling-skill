@@ -144,6 +144,10 @@ class Suite(unittest.TestCase):
         row['history']='records/00000.json'
         from detail import sha
         def blind(stage,origin,current):
+            row['visual_review']=dict(stage=stage,revision='v1',findings=[],
+                design_fidelity='PASS',geometric_quality='PASS',artistic_quality='PASS',
+                reasons=dict(design_fidelity='Square outline',geometric_quality='Flat plane',
+                             artistic_quality='Clear planar style'))
             row['blind']=dict(passed,stage=stage,reviewer='test-critic',independent=True,
                  images_only=True,before_feedback=True,fresh_context=True,
                  views=dict(front=dict(pair_id='1',reference=origin,reference_sha256=sha(d/origin),
@@ -171,6 +175,10 @@ class Suite(unittest.TestCase):
                                 views={'front':dict(verdict='PASS',observation='flat plane', relative_lines='edges match', relative_form='flat centre')}))
         def record():
             write('grey.json',dict(parent=parent,subjects={'tile':row}))
+        decisions = row.pop('visual_review')
+        record()
+        gate('grey','--pass-review',fail='visual_review')
+        row['visual_review'] = decisions
         record()
         gate('grey','--pass-review',fail='facets')
         run('facets.py','tile.obj','regions.json','facets.json')
