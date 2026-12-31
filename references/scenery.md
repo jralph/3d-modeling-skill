@@ -19,3 +19,5 @@ Use this at the light level for paths, terrain pieces, cliffs, rocks, trees and 
 **Materials.** [Choose the techniques](techniques.md). Ground, rock and bark usually need normal and roughness maps with mipmaps. Drift their colour slowly over many metres to hide repeats. Copies should share instances, and swaying plants can use vertex animation.
 
 **Order.** Review one patch at the play camera before making variations. Then make the fewest variations that hide the repeat. Check wind, distant versions and frame rate with the real number of copies.
+
+**Ground against objects. Provisional** until pictures of it are approved. Where sand, snow, soil or leaves bank up against a wall or rock, raise and shape the ground itself. Never add the drift as a separate piece, which shows a seam and looks placed. Let the ground's own material run up to the object with a soft, uneven edge.

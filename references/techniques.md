@@ -48,6 +48,17 @@ It lists the maps each used material carries. Name the materials that need maps 
 - **Mipmaps.** Smaller copies stop distant surfaces sparkling. Many loaders do not make them from PNG or JPEG. Ship compressed textures with mipmaps, or make them when the picture loads. As an example, Bevy 0.17 makes missing tangents for a glTF material with a normal map, but loads a PNG with a single level.
 - **The faceted style.** Maps add grain inside a plane. Never paint or bake fake facets into them. On a planed model a normal map taken from the smooth master can soften the planes. That blend is still being tested.
 
+## Ageing and weather by sliders
+
+Drive ageing from a few shared values instead of placing marks by hand. Temperature, moisture, wind and wear decide **which** marks appear and change the material. Age decides **how much**. Wet places gain moss, damp and streaks. Hot, dry ones gain bleaching, dust and split timber. Wind wears the exposed side.
+
+- **One shared set of values** for land, buildings and props. No asset defines its own.
+- **Place each mark by cause**, such as shade, shelter, slope, open sky or passing feet.
+- **Keep long-term age apart from season and weather.** Age is baked into the model or its maps. Snow, damp and leaf colour come and go, so they must be live. A season never mends a slate or restores bleached wood.
+- **Put big changes in the shape and small ones in the material**, so the planes still read. Keep the structure sound.
+
+The direction is agreed. The links between values and marks are **provisional** and only partly built.
+
 ## Free textures
 
 Free sets are fine if their licence clearly allows the use. Read the licence on the source page each time. Keep a `SOURCE.txt` beside each set with its name, page address, licence and download date. Take only the maps and sizes the asset needs. Match the project's colours, and remove broad light and dark areas so repeats are harder to spot.

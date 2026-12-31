@@ -6,9 +6,24 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 
 | Route | Use it when |
 | --- | --- |
+| [Adaptive planes](#adaptive-planes) | **The standard for characters and clothing.** You have a finished smooth model |
 | [Guided Decimate](#guided-decimate), provisional | You have a finished smooth model and want planes rebuilt by script |
 | [Drawn by hand, full](#full) | The guided planes fail review, or the design needs exact placement |
 | [Drawn straight into the game mesh](#standard-and-light) | Simple gear, buildings, scenery and clutter |
+
+## Adaptive planes
+
+**The agreed standard for characters and clothing.** It replaces guided Decimate as the way to cut planes. The smooth master, the painted groups and the saved layout stay. The skill does not include the cutter yet. `blender_facets.py` still cuts by guided Decimate, and its `--apply` step can put on an adaptive layout saved in the same form. The stage checker has not been tried on such a layout. Props, hard gear and buildings are still being compared.
+
+- **Follow the form.** Planes are large where the surface is flat and small where it bends, at features, joints and folds. They may run longer along a limb or fold.
+- **Keep the flow irregular**, as if cut by hand. It should break up straight lines. A face matches left to right, but its planes do not line up in a straight row down the middle.
+- **Fail any visible square grid, neat ring or row** on skin, cloth or leather, including cuffs, belts and hems. These often start as plain rings, so round them and make them slightly uneven before cutting. Hard metal such as a buckle may keep clean flat faces.
+- **Cut once, use many times.** Cut one layout on the shared smooth head and store it as places on that surface. Every face on that mesh reuses it. Cut again if the mesh's points or their order change.
+- **Start from the smooth master**, never from a mesh that already has planes. Limit how far a plane may sit from the smooth shape. Protect [openings and thin rims](#guided-decimate).
+- **Make strength a dial for each kind of asset**, separate from the cut. Faces sit halfway between the subtle and strong settings. Use the same value on the body so the neck matches.
+- **Let planes give the shape and real material give the surface.** Keep weave, grain and stitching on clothing, inside the planes. Flat planes with a believable cloth texture give the style its modern feel. Never paint planes into the texture.
+
+Before review, check every face that uses the layout for planes that have turned over, and look for slivers. Check points across each plane, not only its corners, for a lower layer poking through. Then look in the target engine from the front, an angle, the side and the back, and in motion.
 
 ## Guided Decimate
 

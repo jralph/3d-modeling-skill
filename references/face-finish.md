@@ -11,6 +11,9 @@ This adds to the [portrait protocol](portrait.md) and [head study](head-study.md
 
 Use at least a front, an angled and a **true side** drawing of the same bald head. Without the side view the nose profile is a guess. Check the smooth head beside all three, whole and close up on the eyes, nose and mouth. Show it to the owner before cutting any planes.
 
+- **Measure against the drawing, not against averages.** A fit to average proportions came out too wide. Put both at one scale, using the distance between the pupils, and overlay the outlines. Tabulate widths and heights at the same levels for drawing and model.
+- **Check the jaw width on every face.** Read the half width at regular steps below the eyes, once on any guide model and again after the fit. A chin that looked small turned out to be a jaw that was too narrow.
+- **If the front and back drawings disagree, choose one** as the authority, and record which and why. Do not average them.
 - **Match the light first.** Light direction, softness, exposure and lens change how a face reads. Set them to match the reference before you compare, and before you reshape anything.
 - **Keep drawn facets out of the smooth shape.** If the reference is already faceted, its planes can leak into the sculpt as ridges. Trace outlines and feature lines, not plane edges. Keep the skull one continuous curve, then shine a low light across it to find ridges.
 
@@ -22,7 +25,7 @@ Use at least a front, an angled and a **true side** drawing of the same bald hea
 
 ## 3. Cut the planes
 
-Faceting is a step after the sculpt. The planes are always rebuilt from the smooth master. Follow [guided Decimate](same-planes.md#guided-decimate) and [choose how strong they are](same-planes.md#choose-the-strength), area by area.
+Faceting is a step after the sculpt. The planes are always rebuilt from the smooth master. Follow [adaptive planes](same-planes.md#adaptive-planes) and [choose how strong they are](same-planes.md#choose-the-strength), area by area.
 
 ## 4. Add brows and lashes as separate pieces
 

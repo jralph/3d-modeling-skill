@@ -52,3 +52,7 @@ blender --background --factory-startup --disable-autoexec revision-2.blend \
 - Inspect `metrics.json` and the object list. Bounds are world-axis aligned in Blender units. Multiply by `metres_per_unit` for metres where defined. Counts include evaluated visible instances in the active view layer at the current frame. Omit `--collection` only when the entire visible scene is the subject.
 - These are viewport dependency graph measurements. Check differences in modifier visibility, subdivision, render-only geometry, instances, simulations, disabled drivers and exporter behaviour separately. Check winding and edge flags alongside intersections, interior faces, normals, disconnected shells and process-specific tests. Zero flags alone cannot certify a mesh.
 - The four diagnostic clay images use a disposable scene with the front camera on negative Y, right on positive X and top on positive Z. Check framing for clipping when using `--match`. Reframe both revisions together if necessary. Capture reference-specific, wireframe, material or animation evidence separately.
+
+## Measure against the drawing
+
+Overlay the model's outline on the drawing at one scale, and tabulate widths and heights at the same levels. Average proportions are only a sense check. If front and back drawings disagree, choose one as the authority and record it. See [the face checks](face-finish.md#1-get-the-likeness-on-a-smooth-master).
