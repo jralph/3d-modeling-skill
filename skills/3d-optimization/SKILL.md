@@ -13,7 +13,7 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 Only after the full textured review passes may any LOD work begin. Preserve the textured master and derive each level from it. Compare each level against the references and textured master at its intended distance. Inspect matched views and motion across each switch in both directions. Check silhouette, defining details, shading, UVs, deformation, seams, popping and budgets. Reject and rebuild failing levels or tune transitions, then retest neighbouring levels. Return source defects to their earliest stage. Verify the complete chain before handoff.
 
-For the faceted style [rebuild from the approved planes](../../references/same-planes.md) and compare their borders. Whole-mesh Decimate is never a finished level.
+For the faceted style [rebuild from the approved planes](../../references/same-planes.md) and compare their borders. Unguided whole-mesh Decimate is never a finished level.
 
 ## Reduction loop
 

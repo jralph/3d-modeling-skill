@@ -6,7 +6,7 @@ Sixty-one agent skills share one production workflow. Start with [3d-modeling](s
 
 [Scale the evidence to the asset](references/levels.md). Main characters, base bodies and bosses keep the complete protocol. Everyday gear, creatures and buildings use a standard sheet. Scenery and clutter use a light one. Every level keeps references first, a work sheet, the same stages, a fresh images-only reviewer and one ledger. The stage checker enforces the level and rejects one that is too low for the kind of asset.
 
-New sheets cover [animation](references/animation.md), [buildings](references/buildings.md), [scenery](references/scenery.md) and [clutter](references/clutter.md). Animation clips are measured for wrist bend, foot slide, grip, contact and joint timing on male and female bodies. [Same planes](references/same-planes.md) explains how a detailed model and its game version keep one faceted design, with an optional check for full subjects.
+New sheets cover [animation](references/animation.md), [buildings](references/buildings.md), [scenery](references/scenery.md) and [clutter](references/clutter.md). Animation clips are measured for wrist bend, foot slide, grip, contact and joint timing on male and female bodies. [Same planes](references/same-planes.md) explains how a detailed model and its game version keep one faceted design, with an optional check for full subjects. A provisional [guided Decimate](references/same-planes.md#guided-decimate) script turns a finished smooth model into planes and can be rerun with saved settings.
 
 **Migration.** None needed. Existing scope files, ledgers and approvals keep their meaning and fingerprints. New limits are working values to test.
 

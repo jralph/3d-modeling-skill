@@ -192,7 +192,7 @@ Include the following object in each grey subject record and add the actual over
 {"facets":{"revision":"r3","labels":"base/regions.json","measurements":"base/facets.json","report":"base/facet-review.md","verdict":"PASS","blockers":[]}}
 ```
 
-A disposable Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. Production reduction still requires textured approval.
+An unguided Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. The provisional [guided route](same-planes.md#guided-decimate) can supply the styled grey master when declared in scope.json, and is the only full route that accepts single-triangle planes. Production reduction still requires textured approval.
 
 ## Reference-relative review
 

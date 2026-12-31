@@ -186,13 +186,16 @@ def planes(root, plan, subject, row, hashes, label):
         with mesh.open(encoding='utf8') as lines:
             count = sum(max(len(line.split('#')[0].split())-3, 0) for line in lines if line.startswith('f '))
     else:
-        from facets import analyse
+        from facets import analyse, guided
         result = analyse(mesh, local(root, record['labels']))
         saved = local(root, record['measurements'])
         need(json.loads(saved.read_text('utf8')) == result, label + ': stale facet measurements')
         need(all(g['connected'] for g in result['groups'].values()), label + ': disconnected visual facets')
         single = sum(g['triangles'] == 1 for g in result['groups'].values())
-        need(single*2 <= len(result['groups']) or text(record.get('single_reason')),
+        routed = subject in plan.get('facet_routes', {})
+        if routed:
+            guided(root, record, mesh, hashes)
+        need(routed or single*2 <= len(result['groups']) or text(record.get('single_reason')),
              label + ': most planes are single triangles. Design the planes or explain single_reason')
         need(text(record.get('plane_finding')), label + ': describe the designed planes')
         hashes.extend([sha(local(root, record['labels'])), sha(saved)])

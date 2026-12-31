@@ -76,6 +76,37 @@ def analyse(obj, labels):
                 median_boundary_bend_deg=float(np.median(across)) if across else None)
 
 
+def check_routes(plan):
+    """Optional provisional route. Subjects without an entry keep the original facet rules."""
+    routes = plan.get('facet_routes', {})
+    if not isinstance(routes, dict) or not set(routes) <= set(plan['subjects']) - set(plan.get('clips', {})):
+        raise ValueError('Unknown facet route subject')
+    if routes and (plan.get('style') != 'high-res-low-poly' or set(routes.values()) != {'guided-decimate'}):
+        raise ValueError('Use the guided-decimate route with the high-res-low-poly style')
+
+
+def guided(root, record, mesh, hashes):
+    """Bind generated planes to the smooth master, the saved layout and the settings that made them."""
+    from assembly_index import local
+    from decisions import note
+    from detail import need, sha
+    item = record['guided']
+    path = local(root, item['report'])
+    run = json.loads(path.read_text('utf8'))
+    need(run['version'] == 1 and run['method'] == 'guided-decimate', 'Unknown facet run')
+    source, start = local(root, item['source']), local(root, item['start'])
+    need(run['source'] == sha(source), 'The smooth master changed. Run the facet step again')
+    need(run['obj'] == sha(start), 'Keep the untouched facet output')
+    need(sha(start) == sha(mesh) or note(item.get('touch_ups')),
+         'Describe hand touch-ups made after the facet step')
+    need(run['route'] in ('layout', 'cloth'), 'Unknown facet route')
+    if run['route'] == 'layout':
+        layout = local(root, item['layout'])
+        need(run['layout'] == sha(layout), 'The facet layout changed')
+        hashes.append(sha(layout))
+    hashes.extend([sha(path), sha(source), sha(start), sha(local(root, item['smooth_review']))])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('obj','labels','output'):

@@ -2,7 +2,59 @@
 
 The faceted style is a design, not a side effect of a low triangle count. Decide where each visible plane goes, then keep those planes in the detailed model, the game model and every distance version.
 
+## Choose how to make the planes
+
+| Route | Use it when |
+| --- | --- |
+| [Guided Decimate](#guided-decimate), provisional | You have a finished smooth model and want planes rebuilt by script |
+| [Drawn by hand, full](#full) | The guided planes fail review, or the design needs exact placement |
+| [Drawn straight into the game mesh](#standard-and-light) | Simple gear, buildings, scenery and clutter |
+
+## Guided Decimate
+
+**Provisional.** The owner chose this look for faces from test heads. It has not yet been proved on a finished likeness, hair, hands, a full body in motion or the middle and far versions. Keep the other routes available.
+
+Treat faceting as a repeatable post-processing step. The smooth model is the master. The planes are rebuilt from it with saved settings, so plane size can change late without another sculpt. Put every fix you can in the smooth model or the painted groups, because a new run replaces hand edits on the result.
+
+1. **Finish the smooth model on the shared base mesh.** Approve its likeness with a blind review first. Planes cannot rescue a weak likeness. Keep the report as `smooth_review`.
+2. **Paint two vertex groups, once per base mesh.** `Smooth` is 1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. `Detail` sets plane size: 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm. Around the nose paint Smooth for about 10 mm round each nostril and ask for no plane smaller than that.
+3. **Run the script.** Blender 5.3, no add-ons. Every output must be new.
+
+```sh
+blender -b head.blend --python-exit-code 1 -P scripts/blender_facets.py -- --object Head --save head-layout.npz --out head.glb --evidence head-r1
+```
+
+4. **Review front, three-quarter, side and from below**, at rest and in the strongest expression. If a plane crosses a form, repaint the groups and run again.
+5. **Reuse the layout** on every other face that shares the base mesh, with `--apply head-layout.npz` instead of `--save`. Shape keys, bone weights and the skeleton follow. Start each face from a copy of the base file. A different base mesh, or one with its faces reordered, is refused. Repeat the likeness review for each face.
+6. **Clothing and props** use `--cloth` and a plane size in metres, with no painting. Start with 0.03 for a bodice and 0.045 for a skirt. Leave out buckles, cords and other tiny parts and add them back afterwards. One small part moved about 35 mm in testing.
+
+The defaults ask for 1,050 planes and thin the smooth areas to about 4,500 triangles. Change them with `--planes` and `--smooth-tris`. `--flat` is the angle, 5° by default, within which neighbours join into one plane.
+
+**Check by hand.** Look for dents under the eyes, zigzags under the jaw, slivers and folded planes beside a wide open mouth. Touch up the output only when repainting cannot fix it, and list each touch-up so it can be repeated.
+
+**Texture coordinates.** A head or body result has none, because its mesh is new. Unwrap it once per layout and carry that unwrap to the other faces. Clothing keeps its coordinates, which need checking for stretch.
+
+What did not work on the test heads: unguided Decimate broke eyes, lips and ears. Planar mode left ragged borders. Un-Subdivide followed the old polygon grid. Voxel Remesh lost the eyes and lips. QuadriFlow refused open head meshes.
+
+### Record it
+
+Set `"facet_routes":{"hero":"guided-decimate"}` in scope.json before the reference stage. At grey the planed mesh is the styled master and the smooth model is its foundation. It is not an LOD. Use mesh.obj and regions.json from the evidence folder, and run `facets.py` on them with `--direct`. Then add this to `facets` for a full subject or `mesh` for a standard or light one:
+
+```json
+"guided": {
+  "report":"head-r1/facets-run.json", "source":"head.blend", "start":"head-r1/mesh.obj",
+  "layout":"head-layout.npz", "smooth_review":"reviews/head-smooth.md",
+  "touch_ups":"Flattened one sliver under the left jaw"
+}
+```
+
+Omit layout for clothing. Omit touch_ups if the mesh is untouched. The checker ties the planes to the exact smooth model, layout and settings. If the smooth model changes, run the step again and repeat the reviews. Single-triangle planes are allowed on this route only. Every other full check still applies.
+
+For the middle and far versions keep the approved planes as the master and [compare the borders](#check-the-game-model).
+
 ## Full
+
+This is the original route, with planes placed by hand.
 
 1. **Design the planes on the dense master.** Name each visible plane as a patch in the region labels used by [the facet check](stages.md#facet-comparison). Every plane still has many supporting polygons here. Approve the look at grey and textured.
 2. **Build the game model on those patches** after textured approval. Keep every patch's corners and borders. Inside a border use as few triangles as the shape allows and give the patch one shading direction. Keep eyes, lids, lips and joints smoother, with enough loops to bend.
@@ -15,9 +67,9 @@ There is no separate sculpt. Draw the patches straight into the game mesh. A pla
 
 Label every triangle with its plane, using `smooth` for areas meant to be smooth, and run `python3 scripts/facets.py mesh.obj regions.json facets.json --direct`. Record `labels`, `measurements` and `plane_finding`, which describes the planes you designed. If most planes are single triangles, the mesh is probably a raw reduction. Design the planes, or give `single_reason` for a genuinely simple shape. The triangle count must be within the asset's budget.
 
-## Never use automatic reduction as the finished model
+## Never use unguided reduction as the finished model
 
-Decimate and similar tools choose their own planes. Use them on a throwaway copy to explore, then draw the planes you want.
+Left alone, Decimate and similar tools choose their own planes and damage small features. Use [the guided route](#guided-decimate), or use them on a throwaway copy to explore and then draw the planes you want.
 
 ## Check the game model
 

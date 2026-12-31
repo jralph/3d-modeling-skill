@@ -568,7 +568,11 @@ def check(root, stage, plan, previous):
                 result = json.loads((root / check['measurements']).read_text('utf8'))
                 computed = analyse(root / row['surface']['obj'], root / check['labels'])
                 require(result == computed, label + ': stale facet measurements')
-                require(all(g['connected'] and g['triangles'] > 1 for g in result['groups'].values()),
+                routed = subject in plan.get('facet_routes', {})
+                if routed:
+                    from facets import guided
+                    guided(root, check, root / row['surface']['obj'], hashes)
+                require(all(g['connected'] and (routed or g['triangles'] > 1) for g in result['groups'].values()),
                         label + ': single-triangle or disconnected visual facets')
             specialist_checks(root, plan, subject, row, views, hashes)
             volumetric(root,subject,row,hashes)
@@ -621,6 +625,9 @@ def main():
         plan = json.loads(source.read_text('utf8'))
         require(isinstance(plan['subjects'], dict) and plan['subjects'], 'Empty scope')
         full = levels.check_plan(plan)
+        if 'facet_routes' in plan:
+            from facets import check_routes
+            check_routes(plan)
         if 'sheet' in full.values() or plan.get('character'):
             require(all(v == 'sheet' for v in full.values()),
                     'Use complete character and equipment sheets. Keep generic assets separate.')

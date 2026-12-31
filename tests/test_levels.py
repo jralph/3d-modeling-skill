@@ -410,6 +410,45 @@ class Gate(unittest.TestCase):
         self.write('grey', rows)
         self.gate('grey', '--pass-review', fail='3 triangles, budget 2')
 
+    def test_guided_planes(self):
+        """Generated single-triangle planes pass only with their smooth master, layout and settings."""
+        self.scope['facet_routes'] = {'barrel': 'guided-decimate'}
+        self.save('scope.json', self.scope)
+        self.write('reference', self.reference())
+        self.gate('reference', '--pass-review')
+        rows = self.model('grey')
+        from facets import analyse
+        self.save('barrel/regions.json', ['a', 'b', 'c'])
+        self.save('barrel/facets.json', analyse(self.root/'barrel/mesh.obj', self.root/'barrel/regions.json'))
+        self.save('barrel/start.obj', (self.root/'barrel/mesh.obj').read_text())
+        for name in ('smooth.blend', 'layout.npz'):
+            self.save('barrel/'+name, name)
+        run = dict(version=1, method='guided-decimate', route='layout', source=sha(self.root/'barrel/smooth.blend'),
+                   layout=sha(self.root/'barrel/layout.npz'), obj=sha(self.root/'barrel/start.obj'))
+        self.save('barrel/run.json', run)
+        rows['barrel']['mesh']['guided'] = dict(report='barrel/run.json', source='barrel/smooth.blend',
+            start='barrel/start.obj', layout='barrel/layout.npz', smooth_review='note.md')
+        for change, fail in ((lambda r: r['barrel']['mesh'].pop('guided'), 'guided'),
+                             (lambda r: r['barrel']['mesh']['guided'].pop('smooth_review'), 'smooth_review'),
+                             (lambda r: r['barrel']['mesh']['guided'].update(layout='note.md'), 'layout changed'),
+                             (lambda r: r['barrel']['mesh']['guided'].update(source='note.md'), 'smooth master changed'),
+                             (lambda r: r['barrel']['mesh']['guided'].update(start='note.md'), 'untouched facet output')):
+            with self.subTest(fail):
+                self.broken('grey', rows, change, fail)
+        self.write('grey', rows)
+        self.gate('grey', '--pass-review')
+        self.save('barrel/start.obj', '# before\n'+(self.root/'barrel/mesh.obj').read_text())
+        self.save('barrel/run.json', dict(run, obj=sha(self.root/'barrel/start.obj')))
+        self.gate('grey', '--pass-review', fail='touch-ups')
+        rows['barrel']['mesh']['guided']['touch_ups'] = 'Removed a sliver'
+        self.write('grey', rows)
+        self.gate('grey', '--pass-review')
+        self.save('barrel/smooth.blend', 'edited')
+        self.gate('textured', fail='smooth master changed')
+        self.scope['facet_routes'] = {'cut': 'guided-decimate'}
+        self.save('scope.json', self.scope)
+        self.gate('reference', fail='facet route')
+
     def test_no_shortcut_for_people_or_bosses(self):
         def check(change, fail):
             plan = copy.deepcopy(self.scope)
