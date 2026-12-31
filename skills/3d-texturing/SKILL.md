@@ -17,9 +17,11 @@ Start material creation only after grey passes for the entire set. Use the accep
 
 ## Material loop
 
+[Choose the techniques the asset needs](../../references/techniques.md) first: surface maps, noise, skin scattering, instancing, sway, glow. Leave out the rest. For a face follow [the finishing order](../../references/face-finish.md).
+
 1. Record the accepted geometry fingerprint, intended surface families and material references. Verify UV seams, texel density, overlap intent, padding, tangent convention, map channels, colour space and export settings.
 2. Author materials on the unreduced master. Inspect neutral illumination, grazing light and target lighting. Compare relief with the approved geometry and verify the artistically intended planes. Reject baked-in lighting that breaks in motion.
-3. Inspect seams, transitions and wear at native resolution and at intended distance. Check texture paths in a clean import and compare the final assembly with the reference library. Run the independent reconstruction check through 3d-visual-review. Resolve source errors at grey.
+3. Inspect seams, transitions and wear at native resolution and at intended distance. Check texture paths in a clean import, confirm the maps with `scripts/glb_maps.py`, judge the result in the target engine and compare the final assembly with the reference library. Run the independent reconstruction check through 3d-visual-review. Resolve source errors at grey.
 4. Preserve the approved textures, full-resolution model and capture evidence. No reduction jobs start within this module.
 
 After grey approval, give hero regions an explicit texel budget based on the closest intended camera. Use [surface evidence](../../references/reference-comparison.md#surface-and-material-decisions) to check seams, painted shadows and repeated details before packing. Recheck density, mip padding and the shared neck strip after packing.

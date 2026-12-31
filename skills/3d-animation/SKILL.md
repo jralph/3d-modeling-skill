@@ -7,6 +7,8 @@ description: Plan, transfer, build and review character, creature and weapon ani
 
 Follow the [production contract](../../references/production.md) and one ledger. Fill in the [animation sheet](../../references/animation.md) for each clip. Request a [fresh blind critic](../../references/review.md#first-visual-verdict) at every review and retest.
 
+Check that the hands pass [the closed fist test](../../references/animation.md#closed-fist) before fitting any grip.
+
 1. Freeze the reference clip, its licence and one still for each key pose. State what you are taking from it.
 2. Confirm the approved bodies, shared skeleton, weapon and the game's hit time. Prove the grip and wrist in a still pose before any swing.
 3. Block the key poses with the hips and feet first, then the chest, shoulder, elbow, wrist and fingers together. Keep the weapon's edge or face on its path. Let joints lead and follow without taking turns.

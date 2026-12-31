@@ -28,6 +28,8 @@ SHEETS = dict(
     scenery=('left54', 'back', 'ground', 'repeat', 'play'),
     clutter=('left54', 'back', 'group', 'play'))
 WORN = ('front', 'side', 'back', 'move')
+TECHNIQUES = ('normal map', 'roughness, metal and occlusion maps', 'procedural noise', 'subsurface scattering',
+              'instancing', 'vertex animation', 'emissive', 'bloom')
 CORE = ('front', 'left54', 'left', 'back')
 ANCHORS = dict(standard=('front', 'left54', 'left', 'back'), light=())
 CHECKS = dict(
@@ -313,6 +315,7 @@ def sheet(plan, subject):
         block('Extra grey passes', [f'{k}: {", ".join(v)}' for k, v in passes(plan, subject).items()])
         block('Components', plan['components'][subject])
         block('Checks', CHECKS[plan['assets'][subject]['kind']])
+        block('Techniques: use, later or not needed, and why', TECHNIQUES)
     block('Every stage', ['fresh images-only review', 'three quality decisions and findings',
                           'pass or repair recorded in the ledger'])
     return '\n'.join(lines)+'\n'

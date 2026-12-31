@@ -18,7 +18,7 @@ For the faceted style [rebuild from the approved planes](../../references/same-p
 ## Reduction loop
 
 1. Confirm the textured stage and independent reconstruction pass through the ledger. Define target screen coverage, budgets and transition distances from the project. Preserve the master and record a baseline.
-2. For each requested level preserve functional interfaces, silhouette breaks, intentional shading boundaries, deformation loops and material seams. Check triangles, vertices, draw calls and actual target performance separately. Avoid treating triangle reduction alone as a performance result.
+2. For each requested level preserve functional interfaces, silhouette breaks, intentional shading boundaries, deformation loops and material seams. Check triangles, vertices, draw calls and actual target performance separately. Avoid treating triangle reduction alone as a performance result. A viewer without a window must [wait for the graphics card](../../references/techniques.md#time-it-honestly), or its times are false.
 3. Run both forced-level matched captures and live bidirectional switches. Test movement, neighbouring LODs, lighting, animation, attachments and camera speed. Record switch conditions and any fade or hysteresis. Static comparisons cannot verify live transitions.
 4. Repair a failing level at its source. Return master defects to the appropriate earlier stage, rebuild affected levels and retest. Preserve the originals. Use [target checks](../../references/targets.md) before delivery.
 

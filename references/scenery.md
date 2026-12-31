@@ -16,4 +16,6 @@ Use this at the light level for paths, terrain pieces, cliffs, rocks, trees and 
 
 **Planes.** Use broad, quiet breaks on cliffs and rocks, with fine texture between them. Leaves and grass can be simple shapes. Judge the whole patch of world, not one rock.
 
+**Materials.** [Choose the techniques](techniques.md). Ground, rock and bark usually need normal and roughness maps with mipmaps. Drift their colour slowly over many metres to hide repeats. Copies should share instances, and swaying plants can use vertex animation.
+
 **Order.** Review one patch at the play camera before making variations. Then make the fewest variations that hide the repeat. Check wind, distant versions and frame rate with the real number of copies.

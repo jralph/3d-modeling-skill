@@ -8,6 +8,8 @@ Sixty-one agent skills share one production workflow. Start with [3d-modeling](s
 
 New sheets cover [animation](references/animation.md), [buildings](references/buildings.md), [scenery](references/scenery.md) and [clutter](references/clutter.md). Animation clips are measured for wrist bend, foot slide, grip, contact and joint timing on male and female bodies. [Same planes](references/same-planes.md) explains how a detailed model and its game version keep one faceted design, with an optional check for full subjects. A provisional [guided Decimate](references/same-planes.md#guided-decimate) script turns a finished smooth model into planes and can be rerun with saved settings.
 
+[Finish a face](references/face-finish.md) sets the order from smooth likeness to expressions, planes, brows and makeup. [Choose the techniques an asset needs](references/techniques.md) covers surface maps, skin scattering, instancing, sway and glow, with checks in the target engine and a script that lists the maps in an exported file. Recipes still being tested are marked provisional.
+
 **Migration.** None needed. Existing scope files, ledgers and approvals keep their meaning and fingerprints. New limits are working values to test.
 
 ## Added in 3.12

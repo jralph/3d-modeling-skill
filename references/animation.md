@@ -7,8 +7,20 @@ Measurements catch joint, contact and timing faults. They cannot tell you that a
 ## Before you start
 
 - The bodies, skeleton and weapon in use are approved at the stage you need. Record the exact files under `bodies`.
-- Prove the grip in one still pose first. If the wrist or fingers look wrong standing still, no swing will fix them.
+- Prove the grip in one still pose first. If the wrist or fingers look wrong standing still, no swing will fix them. Fit grips only to finished hands that pass [the closed fist test](#closed-fist). Work fitted to temporary hands is lost.
 - Give the game's hit moment to the animator. Change the clip to meet it, never the reverse, unless the owner changes the design.
+
+- Expect a library or captured clip to need correction. Raw clips can slide the feet and bend the wrist past its limit. Keep the body movement, and let the engine set the feet, aim, wrist limits and hit time. Then measure the corrected result.
+
+### Closed fist
+
+Do this on each body before planes, clothing or export. Close the hand around a plain cylinder as thick as a typical handle in the project.
+
+- Finger bones have real adult proportions, scaled to the body. Check them against a published source. A short little finger cannot hold anything.
+- Each joint sits inside the finger at its crease, with a mesh ring on both sides. Each segment follows mostly its own joint.
+- The thumb has a base joint near the wrist and enough skin at the web to cross the palm.
+- All four fingertips come back towards the palm, the thumb rests over the index or middle finger, and no skin crosses.
+- Left and right match.
 
 ## Plan the clip
 

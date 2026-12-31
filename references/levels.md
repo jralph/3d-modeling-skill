@@ -23,7 +23,7 @@ An ordinary human in a crowd reuses an approved full-level base with standard ge
 ## What every level keeps
 
 1. **References first.** Freeze the target images before building. Record where each came from.
-2. **One work sheet per asset.** Print it with `python3 scripts/levels.py PROJECT SUBJECT`, save it in the project and fill it in.
+2. **One work sheet per asset.** Print it with `python3 scripts/levels.py PROJECT SUBJECT`, save it in the project and fill it in. Write down [which techniques the asset needs](techniques.md).
 3. **The same four stages.** reference, grey, textured, lod. Each ends in pass or repair. Repair at the earliest faulty stage and repeat what depends on it. Omit lod if the asset has no distance versions.
 4. **A fresh reviewer who sees only the images**, at every stage and retest. Follow [the first visual verdict](review.md#first-visual-verdict). Self-review stays provisional.
 5. **One ledger.** Use `scripts/gate.py` exactly as for full subjects. Subjects of different levels can share a project.
@@ -71,7 +71,7 @@ Each subject row keeps the common fields in [the ledger](stages.md#after-each-re
 - `components`, a finding for each named part, and `checks`, an answer to each check on the sheet.
 - `mesh`, with revision and a triangulated `obj`. For the faceted style add labels, measurements and plane_finding as described in [same planes](same-planes.md#standard-and-light).
 - `passes` at grey only, mapping each extra pass to its images.
-- `native_engine` true and a `capture_log` at textured. Capture the finished asset in the game.
+- `native_engine` true and a `capture_log` at textured. Capture the finished asset in the game and [judge it there](techniques.md#judge-it-in-the-target-engine).
 - `discrepancies`, empty once repaired.
 
 **lod.** Supply every image planned in lod_views, compared with the textured master, and [plane_match](same-planes.md#check-the-game-model) for the views in plane_views. Test switches in motion both ways.

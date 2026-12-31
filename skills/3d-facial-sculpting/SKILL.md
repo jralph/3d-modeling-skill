@@ -15,6 +15,8 @@ For resting lips and similar folds, optionally [test sight lines in section](../
 
 For a reusable head preserve the native cage, levels, masks and rigid parts. Use [bounded transfer and local reconstruction](../../references/blender-humanoid.md#transfer-and-refine) and check the uncovered neck against the body before adding hair.
 
+For the order from smooth likeness to expressions, planes, brows and makeup, follow [finish a face](../../references/face-finish.md). Keep facets drawn in a reference out of the smooth sculpt.
+
 1. Lock the reference library and classify observed, inferred and contradictory features. For a fresh rebuild, start empty. Keep old controls, prior meshes and derived volumes outside construction. Open prior output only for a separate retrospective after independent review.
 2. Mark forehead, orbital rims, zygoma, muzzle, mandibular angle and chin. Block primary masses, neck insertion and skull depth. Lay out the intended plane hierarchy immediately. Compare all ten angles and sections before detailing.
 3. Use a connected high-resolution surface. Multiresolution sculpting, local remeshing, implicit fusion or a sampled surface with adaptive topology are viable. Preserve landmarks through each resample. Join the brow shelf to the frontal bone, roll the cheek into the muzzle and build an actual nasal base. Separate the alar groove from the nostril. Resolve the philtrum, paired peaks, oral seam and corner insertion without gluing tubes to skin.

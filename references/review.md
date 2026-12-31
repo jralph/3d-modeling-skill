@@ -4,6 +4,8 @@ For anatomical subjects at grey and textured, first run the [unaided rotation](r
 
 Preserve the [first visual verdict](#first-visual-verdict) before sharing hypotheses or controls. Then [classify each observation](findings.md) and record design fidelity, geometric quality and artistic quality separately. Ask which version the critic would prefer and why, even where the artwork and a plausible 3D interpretation disagree.
 
+Match the light before comparing with a reference: direction, softness, exposure and lens. A difference in lighting can look like a difference in shape.
+
 Give each reviewer a bounded question about one revision. Keep the lead modeller as the only writer. A reviewer returns evidence and proposed corrections and stops. Never spawn nested reviewers.
 
 ## First visual verdict

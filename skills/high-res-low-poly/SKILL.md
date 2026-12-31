@@ -15,7 +15,7 @@ For [humanoid planes](../../references/blender-humanoid.md), use a planar head t
 
 ## Facet size
 
-Take plane sizes from the project's references. As a starting point use the smallest planes on faces, hands and bodies, slightly larger ones on fitted clothing and equipment depending on shape, and the largest on broad areas such as skirts. Apply the same rule to every person, creature and monster. Buildings and landscape use a grander, quieter version that is still noticeable. Eyes, eyelids and lips stay smooth.
+Take plane sizes from the project's references. As a starting point use the smallest planes on faces, hands and bodies, slightly larger ones on fitted clothing and equipment depending on shape, and the largest on broad areas such as skirts. Apply the same rule to every person, creature and monster. Buildings and landscape use a grander, quieter version that is still noticeable. Eyes, eyelids and lips stay smooth. [Choose the strength](../../references/same-planes.md#choose-the-strength) on the real asset, area by area.
 
 After textured approval [carry the same planes](../../references/same-planes.md) into the game model and every distance version. Never let an unguided reduction tool choose them.
 

@@ -12,11 +12,11 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 
 ## Guided Decimate
 
-**Provisional.** The owner chose this look for faces from test heads. It has not yet been proved on a finished likeness, hair, hands, a full body in motion or the middle and far versions. Keep the other routes available.
+**Provisional.** One finished likeness has been through this route and kept its likeness, in a bold and a soft version. It has not yet been proved in the target engine, on hair or hands, on a full body in motion or in the middle and far versions. Keep the other routes available.
 
 Treat faceting as a repeatable post-processing step. The smooth model is the master. The planes are rebuilt from it with saved settings, so plane size can change late without another sculpt. Put every fix you can in the smooth model or the painted groups, because a new run replaces hand edits on the result.
 
-1. **Finish the smooth model on the shared base mesh.** Approve its likeness with a blind review first. Planes cannot rescue a weak likeness. Keep the report as `smooth_review`.
+1. **Finish the smooth model on the shared base mesh.** Follow [the face order](face-finish.md) for a head. Approve its likeness from the front, an angle and the true side with a blind review first. Planes cannot rescue a weak likeness. Keep the report as `smooth_review`.
 2. **Paint two vertex groups, once per base mesh.** `Smooth` is 1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. `Detail` sets plane size: 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm. Around the nose paint Smooth for about 10 mm round each nostril and ask for no plane smaller than that.
 3. **Run the script.** Blender 5.3, no add-ons. Every output must be new.
 
@@ -30,9 +30,18 @@ blender -b head.blend --python-exit-code 1 -P scripts/blender_facets.py -- --obj
 
 The defaults ask for 1,050 planes and thin the smooth areas to about 4,500 triangles. Change them with `--planes` and `--smooth-tris`. `--flat` is the angle, 5° by default, within which neighbours join into one plane.
 
+### Choose the strength
+
+Strength can differ between areas of one model. Show the owner at least a bold and a softer version of the real asset, because a choice made on a test head may not hold. Two separate things set it:
+
+- **Plane size** comes from the `Detail` group. Smaller planes read as softer. Use smaller ones where a face expresses itself, such as the chin, mouth, nose and between the brows, and larger ones on the skull and other areas that hair or clothing will cover. A change needs another run.
+- **Flat lighting** is how far each plane is lit as flat instead of round. It can be changed without cutting new planes. The script writes a mask in the alpha of the `Facet` colour attribute, 0 for smooth and 1 for faceted. A small shader blends the round and flat normals by that mask and a strength. Add a painted mask for each area that needs its own strength, such as slightly stronger cheeks. **Provisional:** this has not been joined to a finished skin material in a game.
+
+Save the chosen settings with the asset.
+
 **Check by hand.** Look for dents under the eyes, zigzags under the jaw, slivers and folded planes beside a wide open mouth. Touch up the output only when repainting cannot fix it, and list each touch-up so it can be repeated.
 
-**Texture coordinates.** A head or body result has none, because its mesh is new. Unwrap it once per layout and carry that unwrap to the other faces. Clothing keeps its coordinates, which need checking for stretch.
+**Texture coordinates.** A head or body result has none, because its mesh is new. Take them from the smooth master: for each corner, find the nearest point on the smooth surface and copy its coordinates. Choose the patch of the layout from the middle of each triangle and keep all three corners in it, or the picture smears across a seam. This worked by script on one finished head. The skill's script does not do it yet. Paint on the smooth master's layout, so a new run needs no new painting. Check with [the UV test](hybrid-construction.md#uv-test). Clothing keeps its coordinates, which need checking for stretch.
 
 What did not work on the test heads: unguided Decimate broke eyes, lips and ears. Planar mode left ragged borders. Un-Subdivide followed the old polygon grid. Voxel Remesh lost the eyes and lips. QuadriFlow refused open head meshes.
 

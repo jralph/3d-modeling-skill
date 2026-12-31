@@ -16,4 +16,6 @@ Use this at the light level for barrels, crates, pots, lanterns, tools and marke
 
 **Planes.** Draw each visible plane straight into the game mesh. Spend triangles on the outline. A good item reads at a glance.
 
+**Materials.** [Choose the techniques](techniques.md). Most clutter needs only the shared material set and instancing.
+
 **Order.** Make a family together, such as barrel, crate and bucket, from one reference sheet. Finish the first one through every stage before starting the rest.

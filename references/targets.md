@@ -6,8 +6,9 @@ Combine the applicable sections. Derive thresholds from the brief, actual proces
 
 - Judge the silhouette at gameplay scale and inspect close-ups for shading. Check normals, tangents, winding, unwanted openings, z-fighting, duplicate faces and degenerate triangles. Separate intended open surfaces from defects.
 - Measure the requested budget after relevant modifiers and triangulation. Compare against the exported vertex and triangle counts, including UV or normal splits. State how repeated instances and levels of detail were counted.
-- Check consistent texel density, padding and deliberate UV sharing. Test lightmap UVs separately if required. Bake unsupported procedural features. Verify colour spaces, channel packing, texture paths and material slots after import.
+- Check consistent texel density, padding and deliberate UV sharing. Test lightmap UVs separately if required. Bake unsupported procedural features. Verify colour spaces, channel packing, texture paths and material slots after import. [Check that the export carries the maps it needs](techniques.md#surface-maps).
 - Test pivots, scale, collision, level transitions and named components in the intended engine if available. Check the intended camera distance and lighting there.
+- Look for gaps that let light through walls, joints and layered parts. Rays from inside find holes that pictures miss.
 
 ## Characters, animation and organic forms
 
