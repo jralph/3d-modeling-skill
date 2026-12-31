@@ -1,17 +1,13 @@
-# Optional humanoid foundations
+# Humanoid foundations
 
-The character base is the individual in opaque modesty garments. A base mesh is a reusable anatomical starting point. The first is required for a full character project. The second is optional. Base selection adds no mandatory fields. Follow the [Blender fitting guide](blender-humanoid.md) and [eye checks](head-study.md#measured-eye-integrity) for facial work. Keep the [same four stages](production.md) and one ledger.
+Use a suitable authorised neutral base mesh wherever possible when building or rebuilding a humanoid. Decide separately for the head and the body. The unequipped character in opaque modesty garments is a delivery state. Its filename cannot establish how the anatomy was made. Preserve the [same four stages](production.md) and [record each decision](stages.md#record-humanoid-anatomy).
 
-## Decide whether it helps
+## Choose each region
 
-| Situation | Sensible route |
-| --- | --- |
-| Direct build requested, unusual anatomy, strong existing result or quick study | Continue direct construction. Preserve the best existing revision. |
-| High likeness target, repeated anatomical failures or difficult joints | Suggest testing a suitable existing mesh against the direct build. State the actual issue and how to judge improvement. |
-| Several characters sharing a skeleton, heads or clothing | Look for an approved project family first. Consider investing in a house mesh when reuse offsets the work. |
-| No usable candidate | Continue directly or author a reusable neutral master if appropriate. Test the result on its merits. |
-
-Respect named sources, opt-outs and restrictions. Look in the authorised project asset library, manifest and supplied files. Ask about a missing source when it changes the decision. Never interrupt a direct build to demand a template. For a requested specific comparison report an inaccessible arm separately. Do not pass off an alternative as the missing asset.
+1. Start with the original artwork. Locate the strongest relevant earlier fit, even if a later version exists. Trace the head and body back to their original anatomical sources. Check project records, supplied files, hidden source collections and authorised libraries. Verify neutrality in the authoring tool. Inspect the basis, keys, modifiers and transforms against the original. A hidden mesh can contain prior edits.
+2. For a fresh build, including “from scratch”, fit new working copies of clean sources after reference approval. Keep previous character geometry, fitted deltas and surface maps out of the new build. Preserve those earlier results as read-only comparison evidence. A repair may retain the specified geometry within the requested scope.
+3. Only build a region directly if the user explicitly excludes anatomical bases or no suitable permitted source is accessible after checking. Record the instruction or the specific compatibility, availability or rights issue. A missing body never disqualifies a suitable head. Where a particular source is required and inaccessible, report that gap and continue independent work.
+4. Verify the lineage of the working objects in the saved scene before accepting the result. Follow the [Blender fitting guide](blender-humanoid.md) and [measured eye checks](head-study.md#measured-eye-integrity). A plausible neutral source is no guarantee of likeness.
 
 ## Source and scope
 
@@ -45,7 +41,7 @@ For a pinned comparison supply one record per source file and object. Paths are 
 ]
 ```
 
-Verify a candidate's exact object and contents in the authoring tool. A missing source, digest mismatch or undeclared use excludes that candidate. Retain the other results. A changed source needs fresh verification. The direct path never calls this helper.
+Verify a candidate's exact object and contents in the authoring tool. A missing source, digest mismatch or undeclared use excludes that candidate. Retain the other results. A changed source needs fresh verification. The inventory tool is optional. The source decision is required.
 
 ## Fit and test
 
@@ -56,6 +52,8 @@ Verify a candidate's exact object and contents in the authoring tool. A missing 
 
 ## Compare without bias
 
-Keep the current direct version as a control where available. For each candidate keep the registered source, comparable first fit and latest revision separately. Use the same references, subject scale, cameras, lighting, presentation, poses, fitting goals and opportunity to correct. Record any unequal work or historical differences. Never compare a first attempt to a refined one as if effort were equal.
+Retain the strongest relevant earlier likeness as a control. Compare the current bald head through the shoulders and the minimally clothed body separately with the art and the control. Use front, both 54° views and profiles at matched scale and eye line. Check lid coverage, eye depth, cheek and jaw width, lips, chin, ear roots and the skull-to-neck transition. Review body proportions, joints and posture. Repair regressions before fitting gear and repeat on the textured export. Keep the original art authoritative if a control is flawed.
 
-Give each candidate a separate [blind review](review.md#first-visual-verdict) against the canonical references. Log the independent findings before unblinding, checking maps or considering cost. Include a withheld profile or oblique. Distinguish silhouette, likeness, anatomical integrity, style, deformation, rig and equipment compatibility. Report missing evidence explicitly. Prefer the direct build if no alternative demonstrates a useful gain. A better candidate can still fail production.
+For each candidate keep the registered source, comparable first fit and latest revision separately. Use the same references, subject scale, cameras, lighting, presentation, poses, fitting goals and opportunity to correct. Record any unequal work or historical differences. Never compare a first attempt to a refined one as if effort were equal.
+
+Give each candidate a separate [blind review](review.md#first-visual-verdict) against the canonical references. Log the independent findings before unblinding, checking maps or considering cost. Include a withheld profile or oblique. Distinguish silhouette, likeness, anatomical integrity, style, deformation, rig and equipment compatibility. Report missing evidence explicitly. Document demonstrated incompatibility and test other permitted sources before falling back to direct construction. A better candidate can still fail production.

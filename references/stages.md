@@ -12,6 +12,8 @@ Apply [composition and revision review](composition.md) inside each stage. Read 
 
 ## Freeze the scope before construction
 
+For each humanoid base, add the [anatomy decisions](#record-humanoid-anatomy) to the example below. Record both regions for full builds. Verify the corresponding comparison evidence within grey and textured reviews.
+
 Plan [two reference passes and independent validation](reconciliation.md) inside the reference stage. Include the reconciliation record for sheet and rotation subjects and the paired evidence for complete bare heads.
 
 Create scope.json in the project root. List every subject before starting. For a character use the subject directory relative to that root and the literal value "sheet". This requires all 55 character PNGs or 53 standalone equipment PNGs per subject in each of reference, grey, red, blue, green, matcap, normals, ao, wireframe, depth, ids, smooth and engine. Include each connected state and fit. Declare character projects with "character": true. Keep generic projects separate. List every component per subject. For sheets give every subject a fits list. An empty list requires a written unfitted reason for a base or non-wearable prop. Never exempt a wearable. Expand the illustrative item list to the actual parts and list every required worn fit under fits. For other assets substitute an array of required view IDs. Set lod_views to the planned evidence IDs for each subject, including every level and transition. Omit lod_views if no LOD is in scope.
@@ -206,3 +208,49 @@ Apply the [geometry fitting and head evidence rules](shape-fitting.md) at grey r
 For facial work apply the [head study protocol](head-study.md) at both reference and grey review. Lock reference evidence before modelling. Require a bare head verdict before fitting hair.
 
 Apply the [portrait protocol](portrait.md) to facial subjects from reference capture through grey review.
+
+## Record humanoid anatomy
+
+For new humanoids and rebuilds, use an authorised, compatible neutral base mesh for each region where one is available. Record each unequipped character once in `scope.json` under `anatomy`, keyed by subject. A full humanoid requires both `head` and `body`. A scoped study records its own region. Omit equipment. Reuse the same anatomy for equipped variants. Preserve existing approved ledgers. Add these fields on the next relevant revision and renew affected reviews.
+
+For example, include this entry in the scope. Substitute real values and the 64-character lowercase SHA-256 of the actual source file.
+
+```json
+"anatomy": {
+  "base": {
+    "head": {
+      "route": "neutral", "source": "Studio collection", "version": "2",
+      "object": "Head", "sha256": "<source digest>", "allowed_use": "Internal study",
+      "verified_neutral": true, "control": "Portrait study 4"
+    },
+    "body": {
+      "route": "direct", "exception": "incompatible", "suitable_available": false,
+      "checked": "Project, supplied files and permitted library",
+      "reason": "Only a fused seated torso was available. It lacks limbs for the required rig.",
+      "control": "First body study, use original drawings"
+    }
+  }
+}
+```
+
+Identify the best prior comparison for each region in `control`, or state why only the original art is available. Verify neutrality in the authoring tool. Keep source files and licences in the authorised asset store. For a direct build record the checked locations and a concrete reason under `unavailable`, `rights` or `incompatible`. For an explicit user prohibition instead use `exception: opt-out`, `instruction` with the actual request, `explicit_no_base: true` and `reason`. A fresh build alone does not qualify. Only for an existing repair use `route: repair` with the same source identifiers as neutral, `rebuild: false` and `repair_scope` in place of `verified_neutral`.
+
+Include an `anatomy_review` entry in the corresponding subject row of both grey.json and textured.json. Supply one entry per declared region. For a neutral source or repair, verify the source recorded in the working scene and copy its actual digest to `source_sha256`. Omit that field for direct work.
+
+```json
+"anatomy_review": {
+  "head": {
+    "working_object": "Head fit 02", "source_sha256": "<verified source digest>",
+    "comparison": "reviews/grey-head.png", "verdict": "PASS", "regression": false,
+    "findings": "Upper lids cover the iris as drawn. Earlier cheek width is retained in profile."
+  },
+  "body": {
+    "working_object": "Body fit 03", "comparison": "reviews/grey-body.png",
+    "verdict": "PASS", "regression": false, "findings": "Shoulder height agrees in front and side views."
+  }
+}
+```
+
+Use actual findings and new renders for each stage. The PNG can be an existing comparison sheet covering the original target, prior control where available and the current revision at matched scale, front, both 54° views and both profiles. Inspect the bald head through the shoulders and the minimally clothed body separately. Recheck the textured export. A single combined sheet may serve both if it shows sufficient detail.
+
+Within grey, after verifying the reference pass, run `python3 scripts/anatomy_start.py PROJECT base` with the actual subject ID before fitting gear. Correct any failed comparison first. The ordinary stage checker also verifies records, source consistency and comparison files and fingerprints the evidence. These checks cannot verify a licence, prove scene ancestry or judge likeness. Inspect the scene and images directly. No additional approval stage is created.

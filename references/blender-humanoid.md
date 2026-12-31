@@ -1,6 +1,6 @@
 # Fitting an existing human base in Blender
 
-Use this route for a focused comparison or a demanding likeness. [Base selection and rights](humanoid-bases.md) come first. A template is optional. The same [eye check](head-study.md#measured-eye-integrity) applies to direct construction. Preserve the four stages, the same evidence ledger and the latest accepted control.
+For new or rebuilt humanoids check [base selection and rights](humanoid-bases.md) first. Use a fresh copy of each suitable authorised neutral source. Verify a hidden source against the original, including its basis, keys, modifiers and transforms. A hidden object may already be fitted. The same [eye check](head-study.md#measured-eye-integrity) applies to direct construction. Preserve the four stages, the same evidence ledger and the latest accepted control.
 
 ## Assign each source one job
 

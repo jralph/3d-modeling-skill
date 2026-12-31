@@ -1,5 +1,6 @@
 """Check a project's review evidence. A file check cannot judge likeness."""
 import argparse
+import anatomy_start
 import hashlib
 import json
 from pathlib import Path
@@ -450,6 +451,7 @@ def check(root, stage, plan, previous):
             require(row.get('form_study'), label + ': missing annotated form study')
             hashes.append(digest(root / row['form_study']))
         hashes.extend(digest(root / file) for file in evidence)
+        anatomy_start.check_review(root, plan, subject, row, stage, hashes)
         if stage == 'lod':
             views = plan['lod_views'][subject]
         elif views == 'sheet':
@@ -610,6 +612,7 @@ def main():
                 require(isinstance(fits, list) and (fits or name in plan.get('unfitted', {})),
                         name + ': specify body fits or justify non-wearable status')
         require(set(plan['components']) == set(plan['subjects']), 'Plan components for every subject')
+        anatomy_start.check_plan(plan)
         require(isinstance(plan.get('shape_fit',[]),list) and
                 set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
         require(set(plan.get('face_views', {})) <= set(plan['subjects']), 'Unknown facial subject')

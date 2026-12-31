@@ -5,7 +5,7 @@ description: Orchestrate 3D modelling projects from a brief, reference or existi
 
 # 3D modelling process
 
-For humanoids route the first skull and shoulder blockout to 3d-posture-review. Require the placement record before facial refinement and confirm it on the grey master. Follow the [posture protocol](../../references/posture.md).
+For humanoid builds and rebuilds, select [neutral anatomical bases](../../references/humanoid-bases.md) before construction. Use each suitable authorised source for its region. Record any exceptions. Route the first skull and shoulder blockout to 3d-posture-review. Require the placement record before facial refinement and confirm it on the grey master. Follow the [posture protocol](../../references/posture.md).
 
 Plan [regional identity and rotation](../../references/rotation.md) for characters, heads, bodies and creatures. Require a complete independent turn before the paired design review in grey and textured work.
 
@@ -31,7 +31,7 @@ When considering spatial references, [compare calibrated views](../../references
 | Mechanisms, motion dependencies and interlocks | 3d-mechanical-assembly |
 | Whole, assembly and feature scale | 3d-hierarchical-modeling, 3d-detail-refinement |
 | Blender geometry | 3d-blender-modeling, 3d-sculpt-refinement, 3d-procedural-construction |
-| Optional high-fidelity humanoid starts, reuse and comparisons | 3d-humanoid-base-mesh |
+| Humanoid base selection, source verification and comparison | 3d-humanoid-base-mesh |
 | Head and body interchange | 3d-anatomical-assembly |
 | Geometry audit and export | 3d-geometry-verification |
 | Bounded local grey edits after camera lock | 3d-constrained-optimisation |
