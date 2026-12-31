@@ -18,7 +18,7 @@ For a full build, follow [the review ledger](stages.md) and run `python3 scripts
 
 The 3d-modeling module owns sequencing. Specialists operate inside the current stage. Never re-enter the coordinator recursively or start a second ledger. In this repository the tool root is the directory containing scripts and references. In an installed bundle it is the installed skill directory. Resolve a module by name in the suite, or read its bundled references/modules/NAME.md if no matching entry point is installed. For a partial task do only the requested work. Report missing evidence without treating a provisional analysis as approval.
 
-For character and equipment work mark character true in scope.json and use sheet for every subject. Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
+For non-humanoid creatures and their removable gear follow [creature hosts](creatures.md#armour-and-hosts). For humanoid character and equipment work mark character true in scope.json and use sheet for every subject. Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
 
 For humanoids [review posture](posture.md) during reference assessment and again at grey blockout. Seal the accepted placement before refining the face, then recheck it against the grey master. This is a dependency within grey.
 
@@ -29,6 +29,10 @@ Run [spatial reference review](reconciliation.md) on sheet and rotation subjects
 Every subject requires 3d-form-analysis before geometry, including reused references. Preserve supported straight lines, flat planes, curves and sharp changes. Remove unsupported features only when adjacent views corroborate a geometric error. Reject lost definition as well as invented detail. Never introduce curvature, irregularity, asymmetry or surface noise to reduce a diagnostic response. Smooth shading and surface shape are independent. Prepare and inspect [fixed targets](specialists.md#reference-targets) as each view arrives. Use them for blockout and every correction. The editable foundation and smooth override diagnose structure. Judge visual fidelity on the intended styled grey master.
 
 For high-fidelity or reusable humanoids, suggest the [optional base mesh routes](humanoid-bases.md) when useful. Direct construction remains valid. Assess available sources in planning. Perform all anatomical edits in grey and keep the same review requirements for every route.
+
+## Construction choice
+
+Use [hybrid construction](hybrid-construction.md) per part during planning and review. Keep the distinction between authoring controls, the high-resolution model and runtime meshes. Re-run the affected contact, motion and visual tests after any change to a modifier or representation.
 
 ## Routing
 

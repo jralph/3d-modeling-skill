@@ -1,8 +1,12 @@
 # 3D modelling skills
 
-Fifty-four agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Fifty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.10
+## What's new in 3.11
+
+Choose [how to construct each part](references/hybrid-construction.md) before committing to a dense surface. Five specialisms cover subdivision, retopology, engineered surfaces, components and mechanisms. Compare shape, interfaces and motion after each change. Audit actual texture coordinates on the exported triangles. Keep the existing review order and keep optional local tools optional.
+
+## Added in 3.10
 
 Version 3.10.2 adds an optional [fold visibility check](references/fold-visibility.md). Test a closed mouth in section and from above and below, then compare the result with whole-mesh intersections.
 
@@ -81,6 +85,11 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-creature-features](skills/3d-creature-features/SKILL.md) | Construct eyes, sensory structures, teeth, horns, wings and jaws at feature scale. |
 | [3d-organic-sculpting](skills/3d-organic-sculpting/SKILL.md) | Construct organic volumes using masked, reversible, surface-local sculpt strokes in grey. |
 | [3d-articulation-review](skills/3d-articulation-review/SKILL.md) | Probe joint range, contact, interference and restoration on assembled characters and creatures. |
+| [3d-subdivision-modeling](skills/3d-subdivision-modeling/SKILL.md) | Plan, build and test light control cages, Catmull-Clark surfaces and multiresolution sculpts. |
+| [3d-retopology](skills/3d-retopology/SKILL.md) | Build new surface flow against an existing shape. |
+| [3d-hard-surface-modeling](skills/3d-hard-surface-modeling/SKILL.md) | Build engineered shells, armour, hard props and panelled surfaces. |
+| [3d-component-modeling](skills/3d-component-modeling/SKILL.md) | Author individual reusable parts with explicit interfaces, attachment surfaces, geometry ownership and isolated and assembled tests. |
+| [3d-mechanical-assembly](skills/3d-mechanical-assembly/SKILL.md) | Construct interacting mechanisms, nested equipment, pivots, stops and linked parts. |
 | [3d-assembly-review](skills/3d-assembly-review/SKILL.md) | Index isolated components, their attachments, triangle counts and assembled views, and review interfaces. |
 | [character-modeling](skills/character-modeling/SKILL.md) | Identity, anatomy, base garments, poses and equipped states |
 | [3d-humanoid-base-mesh](skills/3d-humanoid-base-mesh/SKILL.md) | Suggest, compare or build optional reusable humanoid foundations |

@@ -2,6 +2,10 @@
 
 Use creature-modeling for a non-human body plan. The [production contract](production.md) and [shared ledger](stages.md) apply throughout. Use an ordinary list of view IDs for a non-humanoid in a generic project. Declare the subject in creatures and its named parts in components. Use character sheets for humanoid characters. Keep dependent ledgers in step if the scopes must be separate.
 
+## Armour and hosts
+
+Treat a growing shell as anatomy. For a removable harness or guard, start from the actual creature and register the attachment, host ID and fit in the same generic ledger. For example, use two view lists for burrower and claw_guard with `"fits":{"claw_guard":["burrower"]}`. Record the corresponding fit checks at grey and textured review. Include the empty guard, guard on the host and flexed host. A humanoid size pair cannot establish that fit. Keep all subjects on one compatible view scheme. Where a separate humanoid sheet project is required, link the ledgers by revision and wait for both to meet each dependency. The checker rejects mixed list and sheet records.
+
 ## Body plan
 
 1. **References.** Establish size, weight distribution, habitat, gait, behaviour, signature pose and camera distance. Collect front, back, sides, both sides at 35°, 54° and 72°, top, low and high 54°, underside where visible, isolated features, sockets and action keys. Include the actual play camera. Use appropriate biological analogues and label inventions. Resolve duplicate limbs, impossible roots or contradictory occlusion in a topology sketch before modelling.

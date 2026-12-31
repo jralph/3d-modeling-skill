@@ -16,3 +16,5 @@ Follow the [production contract](../../references/production.md) and [specialist
 Deliver separate component names, units, pivot and socket transforms, fit findings and the empty item views. No automatic simplification at import.
 
 For each failed check record the expected and observed form, view, likely cause and correction. Rebuild at source and recapture the same and adjacent views. After two ineffective attempts change technique. A specialist verdict cannot advance production on its own.
+
+Use the hard-surface route for engineered faces and the component route for interfaces. Preserve pivots and assembly dependencies. See [construction choices](../../references/hybrid-construction.md).

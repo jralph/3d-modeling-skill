@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Retopology"
+  short_description: "Build new surface flow against an existing shape"
+  default_prompt: "Use $3d-retopology to build new surface flow against an existing shape."

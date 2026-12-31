@@ -70,3 +70,5 @@ Require independent nose, mouth and anatomical ear studies. Route the bare head 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
 
 For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.
+
+Use the control cage and the sculpt separately to isolate identity, expression and gaze. Test half blinks, speech openings, eye rotations and the uncovered neck before committing to dependent detail. See [construction choices](../../references/hybrid-construction.md).

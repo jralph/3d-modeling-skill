@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Subdivision modelling"
+  short_description: "Compare cages, subdivision levels and sculpted detail"
+  default_prompt: "Use $3d-subdivision-modeling to plan, build and test light control cages, Catmull-Clark surfaces and multiresolution sculpts."

@@ -33,3 +33,7 @@ Only after all grey reviews pass, create and apply materials and textures. Keep 
 ## Spatial evidence
 
 Follow the [reconstruction protocol](../../references/reconstruction.md). Assess each subject during reference preparation. Compare against supported regions throughout construction and at grey review. Verify that appearance and any later conversion or reduction preserve the approved shape. Resolve conflicts against the original views.
+
+Check UV area, unintended overlaps, padding and map conventions against reimported triangles. Palette samples can reproduce a colour while offering no usable paint space. See [construction choices](../../references/hybrid-construction.md).
+
+On a scoped repair of an existing UV set, preserve the source and report changes to the exported triangles, seam splits, material assignments and map channels. Use the [per-corner atlas tests](../../references/hybrid-construction.md#uv-test) on a fresh import and inspect the checker in motion. Reopen geometry defects separately. This repair cannot approve the source or advance an unfinished build.

@@ -56,3 +56,5 @@ For local grey corrections use 3d-constrained-optimisation and the [fitting and 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
 
 For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.
+
+Choose the [construction route](../../references/hybrid-construction.md) for each region. Test directed edge flow on one moving or contacting region before repeating it. Compare the actual evaluated surface across levels and after transfer.

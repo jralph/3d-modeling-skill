@@ -11,6 +11,12 @@ Apply [composition and revision review](composition.md) inside each stage. Read 
 | Component | Lead | Additional guidance |
 | --- | --- | --- |
 | Character, likeness, assembly | character-modeling | 3d-facial-modeling, 3d-body-modeling, 3d-hair-modeling |
+| Cage, folds or sculpt levels | 3d-subdivision-modeling | 3d-retopology for animated loops and directed recovery |
+| New topology on a retained surface | 3d-retopology | 3d-articulation-review for transfer in motion |
+| Engineered shell or fabricated armour | 3d-hard-surface-modeling | 3d-component-modeling for fittings and supports |
+| Reusable part or attachment | 3d-component-modeling | 3d-assembly-review for host and assembly |
+| Hinge, linkage or moving group | 3d-mechanical-assembly | 3d-assembly-review for clearance through travel |
+| Creature armour | creature-modeling | 3d-exoskeleton for natural plates, equipment-modeling for removable gear fitted to named hosts |
 | Base garments, outfits and armour | 3d-clothing-modeling | equipment-modeling coordinates detachable pieces and male and female fits |
 | Prop, staff, tool or accessory | 3d-item-modeling | equipment-modeling for worn and carried states |
 | Draped fabric or lining | 3d-cloth | folds, seam and collision checks |

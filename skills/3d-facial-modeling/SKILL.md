@@ -60,3 +60,5 @@ Include source-matched standalone eye studies, the front pair and individual eye
 Use 3d-facial-sculpting to build a connected face and check every dedicated close-up in context. Follow the [portrait protocol](../../references/portrait.md).
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
+
+Choose the [construction route](../../references/hybrid-construction.md) for each region. Test directed edge flow on one moving or contacting region before repeating it. Compare the actual evaluated surface across levels and after transfer.

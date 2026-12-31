@@ -43,3 +43,5 @@ Follow the [reconstruction protocol](../../references/reconstruction.md). Assess
 Lay out and review facial plane groups on the first blockout, before detail sculpting. Follow the [portrait protocol](../../references/portrait.md).
 
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
+
+Choose support geometry, visible facets and runtime cost independently. Keep a smooth comparison at the same scale. See [construction choices](../../references/hybrid-construction.md).

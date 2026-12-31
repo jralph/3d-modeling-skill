@@ -17,6 +17,8 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 Plan [body-constrained references](../../references/blender-humanoid.md#equipment-and-iteration) from approved measurements or an existing authorised guide. Keep the wearer out of standalone views. Bind each fit to the actual grey body and retest dependencies after body edits.
 
+For removable gear on non-humanoid creatures, follow [creature hosts](../../references/creatures.md#armour-and-hosts). Use actual body plans, named hosts and per-host fit evidence. The paired male and female requirement below applies to humanoid equipment.
+
 Use [the sheet guide](../../references/sheets.md) for camera plans, gallery links and the complete set of matched captures. Establish the interface to each approved base through character-modeling. Preserve item IDs and revision links. Record which body, pose, sockets and dimensions each variant uses.
 
 ## Standalone equipment
@@ -43,3 +45,5 @@ Follow the [reconstruction protocol](../../references/reconstruction.md). Assess
 ## Composition and revision checks
 
 Read [composition and revision review](../../references/composition.md) and the project history first. Establish canonical views and intended relationships, document harmless variation and flag changes to protected features. Test dependent regions before accepting a revision. Keep failed trials in the journal.
+
+Prototype the attachment against its real wearer before repeating components. Recheck seam continuity, grip, clearances and pivots for every size. See [construction choices](../../references/hybrid-construction.md).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Hard surface modelling"
+  short_description: "Build panels, rigid props and shells with controlled edges"
+  default_prompt: "Use $3d-hard-surface-modeling to build engineered shells, armour, hard props and panelled surfaces."

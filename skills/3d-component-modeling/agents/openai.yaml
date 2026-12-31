@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Component modelling"
+  short_description: "Author individual reusable parts with explicit interfaces"
+  default_prompt: "Use $3d-component-modeling to author individual reusable parts with explicit interfaces, attachment surfaces, geometry ownership and isolated and assembled tests."

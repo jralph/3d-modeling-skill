@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Mechanical assembly"
+  short_description: "Test mechanisms, clearances, stops and linked motion"
+  default_prompt: "Use $3d-mechanical-assembly to construct interacting mechanisms, nested equipment, pivots, stops and linked parts."

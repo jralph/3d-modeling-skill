@@ -22,3 +22,5 @@ Example of a moving assembly. In a static one omit motion. Use the same subject 
 ```
 
 Run `python3 scripts/assembly_index.py PROJECT g07.json g07.html`. In the subject row of grey.json set `"assembly_index":{"manifest":"g07.json","sheet":"g07.html"}`. Use new filenames and revision at textured review. The gate rebuilds the sheet in memory and seals the captures, sheet, manifest and motion report. Validation checks consistency. Reviewers must verify the scene, recorded counts, real isolation, attachment, [motion](creatures.md#motion-review) and visual match themselves. Keep rejected attempts in the project history.
+
+The three motion thumbnails summarise the action. In the motion report also preserve the intermediate pose with least clearance or most distortion, the value, the neighbouring samples and the return check. Keep a separate exploded view on reversible parent-relative controls. Confirm that restoring it leaves the evaluated assembly unchanged.

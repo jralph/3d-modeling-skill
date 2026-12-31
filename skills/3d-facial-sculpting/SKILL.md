@@ -25,3 +25,5 @@ For a reusable head preserve the native cage, levels, masks and rigid parts. Use
 Apply the [construction guide](../../references/construction.md) at the relevant scale. Keep native detail studies independent and check modular character joins uncovered before fitting equipment.
 
 For organic work use 3d-organic-sculpting and the [sculpt and measurement protocol](../../references/sculpt-and-measure.md). Validate reference landmarks under uncertainty before fitting. Inspect the actual mesh across lighting changes. Use [component and motion evidence](../../references/assembly-index.md) for assembled work.
+
+Do not automatically subdivide a repaired fold. Compare the original and revised section sweep, clearances and expression on the evaluated surface. See [construction choices](../../references/hybrid-construction.md).
