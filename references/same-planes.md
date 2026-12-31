@@ -18,12 +18,30 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 - **Follow the form.** Planes are large where the surface is flat and small where it bends, at features, joints and folds. They may run longer along a limb or fold.
 - **Keep the flow irregular**, as if cut by hand. It should break up straight lines. A face matches left to right, but its planes do not line up in a straight row down the middle.
 - **Fail any visible square grid, neat ring or row** on skin, cloth or leather, including cuffs, belts and hems. These often start as plain rings, so round them and make them slightly uneven before cutting. Hard metal such as a buckle may keep clean flat faces.
+- **Annotate first.** Draw [hint lines](#hint-lines) on the base model before cutting, so planes follow its forms.
 - **Cut once, use many times.** Cut one layout on the shared smooth head and store it as places on that surface. Every face on that mesh reuses it. Cut again if the mesh's points or their order change.
 - **Start from the smooth master**, never from a mesh that already has planes. Limit how far a plane may sit from the smooth shape. Protect [openings and thin rims](#guided-decimate).
 - **Make strength a dial for each kind of asset**, separate from the cut. Faces sit halfway between the subtle and strong settings. Use the same value on the body so the neck matches.
 - **Let planes give the shape and real material give the surface.** Keep weave, grain and stitching on clothing, inside the planes. Flat planes with a believable cloth texture give the style its modern feel. Never paint planes into the texture.
 
-Before review, check every face that uses the layout for planes that have turned over, and look for slivers. Check points across each plane, not only its corners, for a lower layer poking through. Then look in the target engine from the front, an angle, the side and the back, and in motion.
+### Hint lines
+
+**Annotating the base model is an agreed step. The method that cuts planes along the lines is provisional**, and its settings are still being tested. The skill has no script for it yet.
+
+1. **Finish the smooth master** and approve its form. Hints steer the planes. They do not repair a weak shape.
+2. **Annotate it with two kinds of line.**
+   - **Edge lines** go where two forms meet, such as a crease or the border of a muscle. Planes stop at the line and never cross it.
+   - **Flip lines** run along a form, such as the length of a muscle. Planes on one side are mirrored across the line on the other.
+3. **Cut the planes** with the lines as a guide.
+4. **Check in motion.** Bend the nearby joints through their full range. Look for planes that fold, stretch or cross an edge line, as well as how it looks at rest.
+
+Draw only the lines that explain the form. If a result looks wrong, change the lines or the master and cut again. Do not repair the planes by hand.
+
+**Store the hints with the base model**, as places on its surface and not as fixed positions in space. Anything that shares its layout, meaning the same points in the same order, then inherits them, whatever its shape. Clothes, creatures and props with their own mesh need their own lines. If the base mesh's points or their order change, place the hints again.
+
+### Before review
+
+Check every face that uses the layout for planes that have turned over, and look for slivers. Check points across each plane, not only its corners, for a lower layer poking through. Then look in the target engine from the front, an angle, the side and the back, and in motion.
 
 ## Guided Decimate
 
