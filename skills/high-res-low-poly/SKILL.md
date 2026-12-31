@@ -11,7 +11,13 @@ Follow the [production contract](../../references/production.md) first. Set `"st
 
 For [humanoid planes](../../references/blender-humanoid.md), use a planar head to understand light breaks. Design the actual planes from the character. Compare an identical smooth override before revising anatomy to fix a shading grid.
 
-**The viewer should see designed planes, never the underlying tessellation.** Build each visible facet from a connected group of supporting polygons. Prefer many small faces per plane. Preserve continuous silhouettes, especially eyelids, lips, jaw, fingers and joints. A triangle-shaped artistic plane may itself contain hundreds of triangles. Reject an exposed regular grid, unrelated shading seams or one visible facet per mesh face. Judge deliberate straight edges against the subject, especially armour, blades and architectural elements.
+**The viewer should see designed planes, never the underlying tessellation.** At full level build each visible facet from a connected group of supporting polygons. Prefer many small faces per plane there. At standard and light [draw each plane straight into the game mesh](../../references/same-planes.md#standard-and-light). Preserve continuous silhouettes, especially eyelids, lips, jaw, fingers and joints. A triangle-shaped artistic plane may itself contain hundreds of triangles. Reject an exposed regular grid, unrelated shading seams and, at full level, one visible facet per mesh face. Judge deliberate straight edges against the subject, especially armour, blades and architectural elements.
+
+## Facet size
+
+Take plane sizes from the project's references. As a starting point use the smallest planes on faces, hands and bodies, slightly larger ones on fitted clothing and equipment depending on shape, and the largest on broad areas such as skirts. Apply the same rule to every person, creature and monster. Buildings and landscape use a grander, quieter version that is still noticeable. Eyes, eyelids and lips stay smooth.
+
+After textured approval [carry the same planes](../../references/same-planes.md) into the game model and every distance version. Never let a reduction tool choose them.
 
 ## Work within grey
 

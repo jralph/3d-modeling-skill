@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation"
+  short_description: "Natural movement measured on every body"
+  default_prompt: "Use $3d-animation to carry out this stage and review the result."

@@ -80,12 +80,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('obj','labels','output'):
         p.add_argument(key, type=Path)
+    p.add_argument('--direct', action='store_true',
+                   help='Planes drawn straight into a standard or light game mesh may be single triangles')
     args = p.parse_args()
     try:
         report = analyse(args.obj, args.labels)
         with args.output.open('x', encoding='utf8') as f:
             json.dump(report, f, indent=2)
-        if any(g['triangles'] < 2 or not g['connected'] for g in report['groups'].values()):
+        if any((g['triangles'] < 2 and not args.direct) or not g['connected'] for g in report['groups'].values()):
             p.error('REJECT single-triangle or disconnected visual facets. See report.')
     except (ValueError, OSError) as e:
         p.error(str(e))

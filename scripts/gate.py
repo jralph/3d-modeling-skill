@@ -3,6 +3,7 @@ import argparse
 import anatomy_start
 import hashlib
 import json
+import levels
 from pathlib import Path
 import poses
 from cameras import HORIZONTAL, VIEWS
@@ -447,6 +448,18 @@ def check(root, stage, plan, previous):
             require(isinstance(row[field], str) and row[field].strip(), label + ': missing ' + field)
         evidence = row['evidence']
         require(isinstance(evidence, list) and evidence, label + ': no evidence')
+        if subject in levels.scaled(plan):
+            hashes.extend(digest(root / file) for file in evidence)
+            current = levels.check(root, stage, plan, subject, row, hashes)
+            if 'history' in row:
+                from decisions import check_history
+                check_history(root,row,stage,subject,hashes)
+            import findings
+            findings.check(root, stage, subject, row, current, hashes)
+            if stage == 'lod':
+                import plane_match
+                plane_match.check(root, plan, subject, row, hashes)
+            continue
         if stage == 'reference':
             require(row.get('form_study'), label + ': missing annotated form study')
             hashes.append(digest(root / row['form_study']))
@@ -581,6 +594,9 @@ def check(root, stage, plan, previous):
                             grey_pixels = pixels
                         seen.add(pixels)
             continue
+        if stage == 'lod' and subject in plan.get('plane_views', {}):
+            import plane_match
+            plane_match.check(root, plan, subject, row, hashes)
         for key, file in sorted(views.items()):
             if plan['subjects'][subject] == 'sheet' and stage != 'lod':
                 from PIL import Image
@@ -604,14 +620,16 @@ def main():
         source = args.project / 'scope.json'
         plan = json.loads(source.read_text('utf8'))
         require(isinstance(plan['subjects'], dict) and plan['subjects'], 'Empty scope')
-        if 'sheet' in plan['subjects'].values() or plan.get('character'):
-            require(all(v == 'sheet' for v in plan['subjects'].values()),
+        full = levels.check_plan(plan)
+        if 'sheet' in full.values() or plan.get('character'):
+            require(all(v == 'sheet' for v in full.values()),
                     'Use complete character and equipment sheets. Keep generic assets separate.')
-            require(set(plan['fits']) == set(plan['subjects']), 'Declare fits for every subject')
-            for name, fits in plan['fits'].items():
+            require(set(plan['fits']) - set(levels.scaled(plan)) == set(full), 'Declare fits for every subject')
+            for name in full:
+                fits = plan['fits'][name]
                 require(isinstance(fits, list) and (fits or name in plan.get('unfitted', {})),
                         name + ': specify body fits or justify non-wearable status')
-        require(set(plan['components']) == set(plan['subjects']), 'Plan components for every subject')
+        require(set(plan.get('components', {})) == set(plan['subjects']) - set(plan.get('clips', {})), 'Plan components for every subject')
         anatomy_start.check_plan(plan)
         require(isinstance(plan.get('shape_fit',[]),list) and
                 set(plan.get('shape_fit',[]))<=set(plan['subjects']),'Unknown shape fitting subject')
@@ -624,7 +642,7 @@ def main():
         if args.posture is not None:
             require(args.posture in posture_subjects and args.stage=='grey' and not args.pass_review,
                     'Use grey --posture SUBJECT for a declared posture subject')
-        for subject, keys in plan['subjects'].items():
+        for subject, keys in full.items():
             facial=face_views(plan, subject, VIEWS if keys == 'sheet' else keys)
             require(subject not in posture_subjects or facial,'Declare facial views for posture review')
             if keys=='sheet':
@@ -633,6 +651,8 @@ def main():
             require(set(plan['lod_views']) == set(plan['subjects']) and
                     all(isinstance(v, list) and v for v in plan['lod_views'].values()),
                     'Plan all LOD views before reduction')
+            import plane_match
+            plane_match.check_plan(plan)
         previous = digest(source)
         for stage in STAGES[:STAGES.index(args.stage) + int(args.pass_review)]:
             previous = check(args.project, stage, plan, previous)

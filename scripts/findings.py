@@ -67,8 +67,9 @@ def check(root, stage, subject, row, views, hashes):
                 need(note(item.get('result')), where + 'record the observed result')
         if kind == 'reference-inconsistency':
             source = row if stage == 'reference' else load(root / 'reference.json')['subjects'][subject]
-            cfg = load(root / source['composition']['config'])
-            need(item.get('authority') in cfg['canonical'] and note(item.get('conflict')),
+            canonical = (load(root / source['composition']['config'])['canonical']
+                         if 'composition' in source else source['views'])
+            need(item.get('authority') in canonical and note(item.get('conflict')),
                  where + 'identify conflicting cues and a locked canonical view')
         if kind == 'artistic-improvement':
             need(item.get('identity_preserved') is True and note(item.get('benefit'))

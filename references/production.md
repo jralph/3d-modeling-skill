@@ -1,5 +1,7 @@
 # Production contract
 
+[Set the level of evidence per subject](levels.md) first. This contract, its order and its review loop apply to every level. References below to full sheets, target maps, reconstruction, heatmaps, posture and portrait studies apply to full subjects. Standard, light and clip subjects use their own sheets. Never lower a level to avoid a failed check.
+
 For heads, bodies, characters and creatures, [set regional authority and review a full turn](rotation.md). A strong hero view cannot compensate for inconsistent anatomy elsewhere. Keep the original art throughout production.
 
 For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
@@ -18,7 +20,7 @@ For a full build, follow [the review ledger](stages.md) and run `python3 scripts
 
 The 3d-modeling module owns sequencing. Specialists operate inside the current stage. Never re-enter the coordinator recursively or start a second ledger. In this repository the tool root is the directory containing scripts and references. In an installed bundle it is the installed skill directory. Resolve a module by name in the suite, or read its bundled references/modules/NAME.md if no matching entry point is installed. For a partial task do only the requested work. Report missing evidence without treating a provisional analysis as approval.
 
-For non-humanoid creatures and their removable gear follow [creature hosts](creatures.md#armour-and-hosts). For humanoid character and equipment work mark character true in scope.json and use sheet for every subject. Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
+For non-humanoid creatures and their removable gear follow [creature hosts](creatures.md#armour-and-hosts). For humanoid characters and hero equipment mark character true in scope.json and use sheet for every full subject. Everyday gear can use [standard](levels.md#gear). Never replace required sheets with a single concept. A request to skip generation authorises reuse of approved inputs. Missing views still prevent a complete production pass. For high-resolution low-poly work set style to high-res-low-poly before recording the reference stage. A production LOD or budget experiment cannot be relabelled as styling.
 
 For humanoids [review posture](posture.md) during reference assessment and again at grey blockout. Seal the accepted placement before refining the face, then recheck it against the grey master. This is a dependency within grey.
 

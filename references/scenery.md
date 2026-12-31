@@ -1,0 +1,19 @@
+# Scenery sheet
+
+Use this at the light level for paths, terrain pieces, cliffs, rocks, trees and plants. Follow [the shared records](levels.md#stage-records). Raise a landmark to standard.
+
+**Images.** left54, back, a close view of where it meets the ground, repeat, which shows many copies or tiles together, and the play camera with a character standing in it.
+
+**Checks to answer**
+
+| Check | Look for |
+| --- | --- |
+| scale | Believable beside a person, a door and neighbouring scenery |
+| ground | Soil, grass and stone blend. No hard edge, floating root or buried base |
+| repeats | No obvious tile, row or copied rotation from the play camera |
+| collision | Players can tell what blocks them, and the path stays clear |
+| readability | Characters stand out against it in the usual light |
+
+**Planes.** Use broad, quiet breaks on cliffs and rocks, with fine texture between them. Leaves and grass can be simple shapes. Judge the whole patch of world, not one rock.
+
+**Order.** Review one patch at the play camera before making variations. Then make the fewest variations that hide the repeat. Check wind, distant versions and frame rate with the real number of copies.
