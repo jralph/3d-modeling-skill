@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+Keep independent findings for the portrait, minimal opaque body, empty clothing, mounted items and dressed character. Carry the same opening, silhouette and transfer checks from the face to anatomical joints and clothing. Use the [body and wearable checks](../../references/wearable-fit.md).
+
 Use 3d-posture-review before facial refinement. Include shoulders at a fixed scale. Resolve camera uncertainty, head placement and neck height first. Retest the bare foundation and the fitted character separately. Follow the [posture protocol](../../references/posture.md).
 
 For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.

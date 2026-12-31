@@ -2,7 +2,11 @@
 
 Fifty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.11
+## What's new in 3.11.1
+
+[Measure body and wearable fit](references/wearable-fit.md) relative to the supporting joint and inspect radial gaps through selected garment layers. The optional diagnostic records missing and ambiguous samples. Existing stage requirements are unchanged.
+
+## Added in 3.11
 
 Choose [how to construct each part](references/hybrid-construction.md) before committing to a dense surface. Five specialisms cover subdivision, retopology, engineered surfaces, components and mechanisms. Compare shape, interfaces and motion after each change. Audit actual texture coordinates on the exported triangles. Keep the existing review order and keep optional local tools optional.
 

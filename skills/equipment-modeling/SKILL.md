@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+Measure item placement relative to the supporting hand, foot or belt as well as against the whole image. Check contact, intentional clearance, layer order and intermediate motion independently. Use the [body and wearable checks](../../references/wearable-fit.md).
+
 For optional isolated garment reconstruction use [separate masks and temporary closures](../../references/reference-comparison.md#surface-and-material-decisions). Preserve interior faces needed for motion or unequipped views.
 
 For sheets and rotation subjects use 3d-reference-reconciliation for the [spatial review](../../references/reconciliation.md) inside the reference stage. Preserve originals, check the selected set independently and keep the model under evaluation out of reference generation.

@@ -5,6 +5,8 @@ description: Build character anatomy, skeletal proportions, hands, feet and defo
 
 # Body modelling
 
+Check joint contours with the same camera and subdivision comparisons used for facial openings. Preserve the neutral body, register its posed duplicate and measure each host landmark before placing equipment. Use the [body and wearable checks](../../references/wearable-fit.md).
+
 Check the head over the shoulder girdle with 3d-posture-review before refining a humanoid face. Preserve the body anchors while testing head placement. Follow the [posture protocol](../../references/posture.md).
 
 Test the assembled [body in rotation](../../references/rotation.md). Check how the neck, shoulder girdle, pelvis and joints read between the standard views.

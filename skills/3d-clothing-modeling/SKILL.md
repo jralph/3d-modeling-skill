@@ -5,6 +5,8 @@ description: Construct garment patterns, layered outfits and wearable panels. Us
 
 # Clothing modelling
 
+Separate the wearer’s joint shape from garment ease. Check each nested layer in section and inspect both the empty garment and the complete outfit after evaluating the modifier stack. Use the [body and wearable checks](../../references/wearable-fit.md).
+
 Follow the [production contract](../../references/production.md) and [specialist routing](../../references/specialists.md). Work within the active stage and return evidence to the same ledger. Apply the selected style from the first blockout.
 
 1. Mark seam paths, necklines, armholes, closure direction and hem heights on each actual target body. Define inner to outer layers and where each carries weight. Preserve body geometry as a separate revision.
