@@ -30,6 +30,8 @@ blender -b head.blend --python-exit-code 1 -P scripts/blender_facets.py -- --obj
 
 The defaults ask for 1,050 planes and thin the smooth areas to about 4,500 triangles. Change them with `--planes` and `--smooth-tris`. `--flat` is the angle, 5° by default, within which neighbours join into one plane.
 
+**Known limit.** Areas painted `Smooth` get no planes, but they are still thinned. On the first finished head almost none of their triangles stayed identical to the smooth master, and the nostril rims and lid folds came out ragged. Compare both close up with the smooth head before accepting a result. `--smooth-tris 0` skips the thinning pass and costs more triangles. It has not been tried as a cure on a finished head, and a better method is being worked out.
+
 ### Choose the strength
 
 Strength can differ between areas of one model. Show the owner at least a bold and a softer version of the real asset, because a choice made on a test head may not hold. Two separate things set it:

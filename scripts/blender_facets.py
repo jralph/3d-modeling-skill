@@ -10,7 +10,8 @@ Provisional. Finish and approve the smooth likeness first. Run in background Ble
     blender -b outfit.blend -P scripts/blender_facets.py -- --object Skirt --cloth 0.045 --out skirt.glb
 
 Vertex groups, painted once per base mesh:
-  Smooth  1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. Never faceted.
+  Smooth  1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. Never faceted,
+          but still thinned to --smooth-tris, which can leave nostril rims and lid folds ragged. Known limit.
   Detail  plane size. 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm.
 """
 import argparse
