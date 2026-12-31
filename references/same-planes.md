@@ -17,7 +17,7 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 Treat faceting as a repeatable post-processing step. The smooth model is the master. The planes are rebuilt from it with saved settings, so plane size can change late without another sculpt. Put every fix you can in the smooth model or the painted groups, because a new run replaces hand edits on the result.
 
 1. **Finish the smooth model on the shared base mesh.** Follow [the face order](face-finish.md) for a head. Approve its likeness from the front, an angle and the true side with a blind review first. Planes cannot rescue a weak likeness. Keep the report as `smooth_review`.
-2. **Paint two vertex groups, once per base mesh.** `Smooth` is 1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. `Detail` sets plane size: 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm. Around the nose paint Smooth for about 10 mm round each nostril and ask for no plane smaller than that.
+2. **Paint the vertex groups, once per base mesh.** Two are needed, and a third, `Whole`, protects thin rims, as described below. `Smooth` is 1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. `Detail` sets plane size: 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm. Around the nose paint Smooth for about 10 mm round each nostril and ask for no plane smaller than that.
 3. **Run the script.** Blender 5.3, no add-ons. Every output must be new.
 
 ```sh
@@ -30,7 +30,7 @@ blender -b head.blend --python-exit-code 1 -P scripts/blender_facets.py -- --obj
 
 The defaults ask for 1,050 planes and thin the smooth areas to about 4,500 triangles. Change them with `--planes` and `--smooth-tris`. `--flat` is the angle, 5° by default, within which neighbours join into one plane.
 
-**Known limit.** Areas painted `Smooth` get no planes, but they are still thinned. On the first finished head almost none of their triangles stayed identical to the smooth master, and the nostril rims and lid folds came out ragged. Compare both close up with the smooth head before accepting a result. `--smooth-tris 0` skips the thinning pass and costs more triangles. It has not been tried as a cure on a finished head, and a better method is being worked out.
+**Protect openings and thin rims before thinning.** Areas painted `Smooth` get no planes, but they are still thinned, which left the nostril rims and lid folds ragged on the first finished head. Paint a third group, `Whole`, at 1 on the edges where skin meets the lining of a nostril, eyelid or mouth, with one ring on each side, on the whole nostril passage and on the tight fold above the eye. The script keeps those points exactly and stops if one is lost. Keep the group to thin areas. If it needs more triangles than `--smooth-tris` allows, the script says so. On that head 6,000 kept clean rims at 7,248 triangles in all. Compare the rims close up with the smooth head before accepting a result.
 
 ### Choose the strength
 

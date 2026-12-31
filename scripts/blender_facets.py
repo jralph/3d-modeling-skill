@@ -11,7 +11,9 @@ Provisional. Finish and approve the smooth likeness first. Run in background Ble
 
 Vertex groups, painted once per base mesh:
   Smooth  1 on eyes, lids, lips, ears, nostrils and the inside of the mouth. Never faceted,
-          but still thinned to --smooth-tris, which can leave nostril rims and lid folds ragged. Known limit.
+          but thinned to --smooth-tris.
+  Whole   1 on thin rims and folds that must not be thinned either: the edges of the nostrils, eyelids and mouth with
+          one ring on each side, and the tight fold above the eye. Optional, and always treated as Smooth.
   Detail  plane size. 1 is about 9 mm, 0.5 is 17 mm and 0.25 is 34 mm.
 """
 import argparse
@@ -27,7 +29,7 @@ from mathutils import Vector, kdtree
 from mathutils.bvhtree import BVHTree
 import numpy as np
 
-PAINTED = ('Smooth', 'Detail')
+PAINTED = ('Smooth', 'Detail', 'Whole')
 
 
 def fail(message):
@@ -71,9 +73,11 @@ def edge_faces(tris):
     return edges
 
 
-def weights(o, name):
+def weights(o, name, optional=False):
     group = o.vertex_groups.get(name)
     if not group:
+        if optional:
+            return np.zeros(len(o.data.vertices))
         fail(f'paint a vertex group called {name}')
     return np.array([sum(g.weight for g in v.groups if g.group == group.index) for v in o.data.vertices])
 
@@ -117,7 +121,18 @@ def group_planes(points, tris, keep, flat):
     return planes
 
 
-def make_layout(co, faces, smooth, detail, planes, smooth_tris, flat):
+def same_points(o, points):
+    """Vertices of o that still sit exactly on one of these points."""
+    if not len(points):
+        return []
+    tree = kdtree.KDTree(len(points))
+    for i, c in enumerate(points):
+        tree.insert(c, i)
+    tree.balance()
+    return [v.index for v in o.data.vertices if tree.find(v.co)[2] < 1e-6]
+
+
+def make_layout(co, faces, smooth, detail, whole, planes, smooth_tris, flat):
     tris = fan(faces)
     # Even out left and right so the planes mirror. Vertices without a twin stay put.
     tree = kdtree.KDTree(len(co))
@@ -130,9 +145,14 @@ def make_layout(co, faces, smooth, detail, planes, smooth_tris, flat):
     even = co.copy()
     even[paired] = (co[paired]+co[twin[paired]]*[-1, 1, 1])/2
     even[(twin == here) & paired, 0] = 0
+    whole = np.where(paired, np.maximum(whole, whole[twin]), whole) > .5
     smooth = np.where(paired, np.maximum(smooth, smooth[twin]), smooth)
+    smooth[whole] = 1
     detail = np.where(paired, (detail+detail[twin])/2, detail)
     protected = int((smooth[tris].mean(1) > .5).sum())
+    fixed = int(whole[tris].all(1).sum())
+    if smooth_tris and fixed >= smooth_tris:
+        fail(f'the Whole areas alone have {fixed} triangles. Raise --smooth-tris or paint less')
 
     mesh = bpy.data.meshes.new('Facet work')
     mesh.from_pydata([tuple(c) for c in even], [], [tuple(t) for t in faces])
@@ -145,9 +165,14 @@ def make_layout(co, faces, smooth, detail, planes, smooth_tris, flat):
         faceted.add([i], 1.-float(smooth[i]), 'REPLACE')
     # Planes first, then thin only the parts kept smooth. The other order gives worse planes.
     collapse(work, 'protect', protected+planes, 1.)
-    faceted.add([int(i) for i in np.flatnonzero(weights(work, 'planes') > .02)], 1., 'REPLACE')
     if smooth_tris:
+        # Applying a modifier leaves the old group handle dead, and writing to it does nothing. Fetch it again.
+        locked = np.flatnonzero(weights(work, 'planes') > .02).tolist()+same_points(work, even[whole])
+        work.vertex_groups['planes'].add(locked, 1., 'REPLACE')
         collapse(work, 'planes', count(work.data)-protected+smooth_tris, 1000.)
+    kept = len(same_points(work, even[whole]))
+    if kept < whole.sum():
+        fail(f'only {kept} of {whole.sum()} Whole points survived')
     points = np.array([v.co[:] for v in work.data.vertices])
     result = fan([tuple(p.vertices) for p in work.data.polygons])
     bpy.data.objects.remove(work)
@@ -167,7 +192,7 @@ def make_layout(co, faces, smooth, detail, planes, smooth_tris, flat):
         lift.append((p-hit) @ normals[i])
     corners, share = np.array(corners), np.array(share)
     keep = ((share*smooth[corners]).sum(1)[result] > .45).all(1)
-    return dict(tris=result, bi=corners, bw=share, bo=np.array(lift), src=tris,
+    return dict(tris=result, bi=corners, bw=share, bo=np.array(lift), src=tris, whole=np.array(kept),
                 plane=group_planes(points, result, keep, flat))
 
 
@@ -267,7 +292,7 @@ def cloth(o, size, merge=1e-5):
     return o
 
 
-def evidence(folder, o, planes, args, before):
+def evidence(folder, o, planes, args, before, whole):
     """Write the OBJ, plane labels and settings used by the stage checker."""
     folder.mkdir(parents=True)
     points = np.array([v.co[:] for v in o.data.vertices])
@@ -286,7 +311,7 @@ def evidence(folder, o, planes, args, before):
                   settings=dict(cloth=args.cloth) if args.cloth else
                   dict(reused=bool(args.apply)) if args.apply else
                   dict(planes=args.planes, smooth_tris=args.smooth_tris, flat=args.flat),
-                  before=before, triangles=len(tris), planes=len(set(planes.tolist())-{-1}),
+                  before=before, whole=whole, triangles=len(tris), planes=len(set(planes.tolist())-{-1}),
                   obj=sha(folder/'mesh.obj'), labels=sha(folder/'regions.json'))
     (folder/'facets-run.json').write_text(json.dumps(report, indent=2), encoding='utf8')
 
@@ -320,7 +345,7 @@ def main():
         fail('apply the object scale and work in metres')
     if args.cloth is not None and not 0 < args.cloth < 10 or args.planes < 1 or args.smooth_tris < 0 or args.flat <= 0:
         fail('check the plane settings')
-    before, planes = count(src.data), None
+    before, planes, kept = count(src.data), None, 0
     if args.cloth:
         o = cloth(src, args.cloth)
     else:
@@ -336,15 +361,16 @@ def main():
             if not np.array_equal(fan(faces), layout['src']):
                 fail("this mesh does not share the layout's base mesh")
         else:
-            layout = make_layout(co, faces, *(weights(src, k) for k in PAINTED),
+            layout = make_layout(co, faces, *(weights(src, k, k == 'Whole') for k in PAINTED),
                                  args.planes, args.smooth_tris, args.flat)
             np.savez_compressed(args.save, **layout)
+        kept = int(layout.get('whole', 0))
         o, planes = build(args.object+'_facets', layout, co, keys, src), layout['plane']
         print('planes', len(set(planes.tolist())-{-1}), 'smooth triangles', int((planes < 0).sum()),
-              'expressions', len(keys))
+              'expressions', len(keys), 'whole points kept', kept)
     print(o.name, before, '->', count(o.data), 'triangles')
     if args.evidence:
-        evidence(args.evidence, o, planes, args, before)
+        evidence(args.evidence, o, planes, args, before, kept)
     if args.blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(args.blend.resolve()), copy=True)
     if args.out:

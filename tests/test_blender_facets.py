@@ -1,4 +1,5 @@
 """Facet a painted, rigged test head and a skirt in Blender, then reopen the exports."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ from facets import analyse
 
 BLENDER = shutil.which('blender') or os.environ.get('BLENDER')
 SCENES = '''
-import bpy, sys, numpy as np
+import bpy, json, sys, numpy as np
 folder = sys.argv[-1]
 def head(name, stretch, rings):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,6 +53,20 @@ for key in bpy.context.object.data.shape_keys.key_blocks:
     for v in key.data:
         v.co.z *= .9
 bpy.ops.wm.save_as_mainfile(filepath=folder+'/two.blend')
+# A wide smooth area with a thin rim that must survive thinning on both sides.
+o = bpy.context.object
+whole, rim = o.vertex_groups.new(name='Whole'), []
+for v, p in zip(o.data.vertices, o.data.shape_keys.reference_key.data):
+    away = np.hypot(abs(p.co.x)-.045, p.co.z-.03)
+    if p.co.y < 0 and away < .035:
+        o.vertex_groups['Smooth'].add([v.index], 1., 'REPLACE')
+        if .01 < away < .028:
+            whole.add([v.index], 1., 'REPLACE')
+            rim.append(list(p.co))
+json.dump(rim, open(folder+'/rim.json', 'w'))
+bpy.ops.wm.save_as_mainfile(filepath=folder+'/rim.blend')
+o.vertex_groups.remove(o.vertex_groups['Whole'])
+bpy.ops.wm.save_as_mainfile(filepath=folder+'/plain.blend')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.mesh.primitive_cone_add(vertices=96, radius1=.4, radius2=.2, depth=.6, end_fill_type='NOTHING')
 o = bpy.context.object
@@ -100,6 +115,23 @@ class Facets(unittest.TestCase):
             facet('skirt', '--object', 'Skirt', '--cloth', '.08', '--evidence', d/'skirt')
             facet('other', '--object', 'Head', '--apply', d/'layout.npz', fail='base mesh')
             facet('one', '--object', 'Head', '--save', d/'layout.npz', fail='fresh output')
+
+            with ThreadPoolExecutor(3) as pool:
+                jobs = [pool.submit(facet, name, '--object', 'Head', '--save', d/(name+'.npz'), '--planes', '300',
+                                    '--smooth-tris', '90', '--evidence', d/name) for name in ('rim', 'plain')]
+                jobs.append(pool.submit(facet, 'rim', '--object', 'Head', '--save', d/'few.npz', '--smooth-tris', '20',
+                                        fail='Raise --smooth-tris'))
+                for job in jobs:
+                    job.result()
+            rim, left = np.array(json.loads((d/'rim.json').read_text())), {}
+            for name in ('rim', 'plain'):
+                points = np.array([s.split()[1:] for s in (d/name/'mesh.obj').read_text().splitlines() if s[0] == 'v'],
+                                  float)
+                left[name] = int((np.linalg.norm(rim[:, None]-points[None], axis=-1).min(1) < 1e-5).sum())
+                run = json.loads((d/name/'facets-run.json').read_text())
+                self.assertEqual(run['whole'], len(rim) if name == 'rim' else 0)
+            self.assertEqual(left['rim'], len(rim))
+            self.assertLess(left['plain'], len(rim)/2)
 
             runs = {k: json.loads((d/k/'facets-run.json').read_text()) for k in ('one', 'two', 'skirt')}
             for name, run in runs.items():
