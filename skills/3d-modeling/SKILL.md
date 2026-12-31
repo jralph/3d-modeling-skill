@@ -65,7 +65,7 @@ Keep one writer responsible for the asset. Give independent reviewers clean evid
 ## Define what success looks like
 
 - Read the brief and inspect the actual references or source model. Record the use, viewing distance or physical process, output formats, required style, measurable limits and explicit exclusions. Distinguish binding requirements from targets and estimates. Preserve existing work in an editable revision.
-- Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Follow any tool or sourcing restrictions in the brief.
+- Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Before settling a method that is new to the project, [research current practice and prove the choice with a small test](../../references/techniques.md#research-then-prove-it). Follow any tool or sourcing restrictions in the brief.
 - Establish units, axes, origin, datums, real or relative scale and acceptable tolerances. Rank explicit dimensions and functional interfaces above apparent photographic proportions. Flag mutually incompatible hard requirements. State consequential assumptions and proceed on reversible decisions.
 - Read the relevant sections of [target checks](../../references/targets.md) to choose tests before building. Use [independent review](../../references/review.md) for reviewer assignments, prompts, external tools and resolving disagreements.
 

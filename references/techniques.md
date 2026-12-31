@@ -19,6 +19,17 @@ Go down the table for each asset and write **use**, **later** or **not needed** 
 | Emissive | The thing really gives off light | It is only bright or pale |
 | Bloom | A light source should glow slightly past its edge | It would blur planes or wash out nearby detail |
 
+### Research, then prove it
+
+Before settling how to do something, look up current best practice and promising newer methods. Do this for modelling and animation methods as well as materials and effects.
+
+1. **Search first.** Read the engine's and tool's own documentation for the version in use, then recent talks, papers and working examples. Note the source and date of each. Do not rely on memory for anything that changes between versions.
+2. **Shortlist two or three**, including the simplest one that could work. Check the licence, the cost and whether the engine version supports it.
+3. **Prove the choice with a small test** on one real piece, against what the project does now.
+4. **Write down the result**, including what was rejected and why, so nobody repeats the search. Look again when the engine version changes or the method falls short.
+
+If a method has already been proved for this kind of asset, reuse it. Keep the search in proportion to the asset.
+
 Test one technique at a time. Take a before and after picture from the play camera in the target engine, with the same light, exposure and frame. Keep it only if the difference is visible and wanted, and record its cost in frame time and memory.
 
 ## Surface maps
