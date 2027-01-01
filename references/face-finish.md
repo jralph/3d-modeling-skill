@@ -25,7 +25,7 @@ Use at least a front, an angled and a **true side** drawing of the same bald hea
 
 ## 3. Cut the planes
 
-Faceting is a step after the sculpt. The planes are always rebuilt from the smooth master. [Annotate hint lines](same-planes.md#hint-lines) on the base head first, once for every face that shares it. Then follow [adaptive planes](same-planes.md#adaptive-planes) and [choose how strong they are](same-planes.md#choose-the-strength), area by area.
+Faceting is a step after the sculpt. The planes are always rebuilt from the smooth master. [Annotate hint lines](same-planes.md#hint-lines) on the base head first, once for every face that shares it. Then follow [adaptive planes](same-planes.md#adaptive-planes) and [choose how strong they are](same-planes.md#choose-the-strength), area by area. Split large panels such as the cheeks into at least two shapes. Drawn panels on a face are [still provisional](same-planes.md#drawn-panels).
 
 ## 4. Add brows and lashes as separate pieces
 

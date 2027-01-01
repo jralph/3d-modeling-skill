@@ -6,19 +6,21 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 
 | Route | Use it when |
 | --- | --- |
-| [Adaptive planes](#adaptive-planes) | **The standard for characters and clothing.** You have a finished smooth model |
+| [Drawn panels](#drawn-panels) | **The standard for a character's body.** Planes must follow the anatomy |
+| [Adaptive planes](#adaptive-planes) | **The standard for clothing**, boots and anything where the exact line does not matter. Much quicker to set up |
 | [Guided Decimate](#guided-decimate), provisional | You have a finished smooth model and want planes rebuilt by script |
-| [Drawn by hand, full](#full) | The guided planes fail review, or the design needs exact placement |
+| [Drawn by hand, full](#full) | The routes above fail review, or the design needs exact placement |
 | [Drawn straight into the game mesh](#standard-and-light) | Simple gear, buildings, scenery and clutter |
 
 ## Adaptive planes
 
-**The agreed standard for characters and clothing.** It replaces guided Decimate as the way to cut planes. The smooth master, the painted groups and the saved layout stay. The skill does not include the cutter yet. `blender_facets.py` still cuts by guided Decimate, and its `--apply` step can put on an adaptive layout saved in the same form. The stage checker has not been tried on such a layout. Props, hard gear and buildings are still being compared.
+**The agreed standard for characters and clothing.** On a body, [drawn panels](#drawn-panels) guide the cut. This replaces guided Decimate as the way to cut planes. The smooth master, the painted groups and the saved layout stay. The skill does not include the cutter yet. `blender_facets.py` still cuts by guided Decimate, and its `--apply` step can put on an adaptive layout saved in the same form. The stage checker has not been tried on such a layout. Props, hard gear and buildings are still being compared.
 
 - **Follow the form.** Planes are large where the surface is flat and small where it bends, at features, joints and folds. They may run longer along a limb or fold.
 - **Keep the flow irregular**, as if cut by hand. It should break up straight lines. A face matches left to right, but its planes do not line up in a straight row down the middle.
 - **Fail any visible square grid, neat ring or row** on skin, cloth or leather, including cuffs, belts and hems. These often start as plain rings, so round them and make them slightly uneven before cutting. Hard metal such as a buckle may keep clean flat faces.
 - **Annotate first.** Draw [hint lines](#hint-lines) on the base model before cutting, so planes follow its forms.
+- **Split every large panel into at least two shapes.** One big piece, such as a whole cheek, looks unfinished. Give the two shapes slightly different directions, or the split will not show. This is a working rule from the owner's review of a face.
 - **Cut once, use many times.** Cut one layout on the shared smooth head and store it as places on that surface. Every face on that mesh reuses it. Cut again if the mesh's points or their order change.
 - **Start from the smooth master**, never from a mesh that already has planes. Limit how far a plane may sit from the smooth shape. Protect [openings and thin rims](#guided-decimate).
 - **Make strength a dial for each kind of asset**, separate from the cut. Faces sit halfway between the subtle and strong settings. Use the same value on the body so the neck matches.
@@ -26,7 +28,7 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 
 ### Hint lines
 
-**Annotating the base model is an agreed step. The method that cuts planes along the lines is provisional**, and its settings are still being tested. The skill has no script for it yet.
+Annotate the base model before cutting any planes. On a body, go on to draw the [panels](#drawn-panels) themselves.
 
 1. **Finish the smooth master** and approve its form. Hints steer the planes. They do not repair a weak shape.
 2. **Annotate it with two kinds of line.**
@@ -38,6 +40,54 @@ The faceted style is a design, not a side effect of a low triangle count. Decide
 Draw only the lines that explain the form. If a result looks wrong, change the lines or the master and cut again. Do not repair the planes by hand.
 
 **Store the hints with the base model**, as places on its surface and not as fixed positions in space. Anything that shares its layout, meaning the same points in the same order, then inherits them, whatever its shape. Clothes, creatures and props with their own mesh need their own lines. If the base mesh's points or their order change, place the hints again.
+
+### Drawn panels
+
+**Proven on one body at rest.** The owner approved a finished woman's body made this way. Only still poses have been checked. [What is still untested](#not-proven-yet) is listed below. The look is a few large flat panels, mirrored shapes such as diamonds and trapezoids, and an outline that stays round from every angle.
+
+The skill does not include these scripts yet. They are still written for that one body. The steps and settings are here so the method can be repeated.
+
+1. **Draw** the panel corners and the panels between them on one side of the smooth master, and mirror them.
+   - **Torso:** mostly four-sided panels, with corners where the form turns.
+   - **Arms and legs:** long unbroken lines down the limb, crossed by leaning breaks at uneven heights. Rows of equal diamonds look like a harlequin costume.
+   - **Fingers and toes:** do not draw them. They are sliced in step 4.
+2. **Check the drawing** before cutting. Every inner side must belong to exactly two panels, with no gaps, unknown corners or unused corners.
+3. **Cut, then round.** Cut the planes on the drawn lines. Then split the small triangles inside each panel and move their points onto the smooth body. The outline becomes round while each panel is still lit as one plane.
+4. **Finish the small parts.** Slice fingers, toes and feet into one plane for each side of each segment. Join leftover strips and straighten ragged borders. After rounding, a panel is only a label on its triangles, so borders can change without changing the shape.
+5. **Break up panels that fold**, tested at rest and with the arms out.
+6. **Measure** how far the outline sits from the smooth body.
+7. **Look** in the target engine, whole and close up, in the real clothes.
+
+**Settings that worked.** They come from one adult body, so treat them as a starting point.
+
+| Setting | Value | What it does |
+| --- | --- | --- |
+| Size | 4 | How much further apart the largest and smallest planes may be |
+| Stretch | 4 | How many times longer than wide a plane may run |
+| Merge | 20° | Neighbours this close become one plane, but never across a drawn line |
+| Step | 14° | How clearly the surface turns at a drawn line |
+| Shift | 4 mm | The furthest a corner may move to make that step |
+| Round | 1 | 0 keeps an angular outline, 1 follows the smooth body |
+| Round tolerance | 1 mm | How closely the rounded outline follows |
+| Bend | 0.25 | Where joint weights change by more than this, a panel gets extra points |
+| Fold limit | 0.86 | A panel less flat than this in either test pose is broken up. 1 is perfectly flat |
+
+That body came to 21,868 triangles in 2,262 panels. Its outline was 0.8 mm off on average and 1.8 mm at the 95th percentile.
+
+**Light each panel in one direction.** Add up the area vectors of its small triangles and store the result in the normals of all of them. Working out flatness for each small triangle in a shader shows thin lines like scratches.
+
+**Ray traced shadows.** A large rounded panel can shadow itself and show dark blotches. Starting the sun's rays 10 mm off the surface cured it, where 4 mm did not. Lamps are untested.
+
+**What failed.** Wrapping panels round a torso or leg automatically looked too regular, and it left spikes on the legs. Blender showed crumples in a raised armpit that the target engine did not, so judge poses in the engine.
+
+**Faces. Provisional.** Slice the smooth head along the panel sides instead of cutting and rounding it. No point moves, so the likeness, eyes and lips stay exact, and anything undrawn stays smooth. Merging more did not give a face fewer panels. They need drawing. The first trial took 27,180 triangles against 10,100, so it still needs thinning inside each panel. Its look was liked, apart from the cheeks, which need the split described above.
+
+#### Not proven yet
+
+- Movement in a clip, sitting and deep bends. [Check in motion](#hint-lines) before approving a body for animation.
+- Frame cost, distance versions, and a man's body.
+- Texture coordinates and shape keys through the cut.
+- The stage checker on a body made this way, and an independent review.
 
 ### Before review
 
