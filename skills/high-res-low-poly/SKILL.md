@@ -11,9 +11,17 @@ Follow the [production contract](../../references/production.md) first. Set `"st
 
 For [humanoid planes](../../references/blender-humanoid.md), use a planar head to understand light breaks. Design the actual planes from the character. Compare an identical smooth override before revising anatomy to fix a shading grid.
 
-**The viewer should see designed planes, never the underlying tessellation.** Build each visible facet from a connected group of supporting polygons. Prefer many small faces per plane. Preserve continuous silhouettes, especially eyelids, lips, jaw, fingers and joints. A triangle-shaped artistic plane may itself contain hundreds of triangles. Reject an exposed regular grid, unrelated shading seams or one visible facet per mesh face. Judge deliberate straight edges against the subject, especially armour, blades and architectural elements.
+**The viewer should see designed planes, never the underlying tessellation.** At full level build each visible facet from a connected group of supporting polygons. Prefer many small faces per plane there. At standard and light [draw each plane straight into the game mesh](../../references/same-planes.md#standard-and-light). Preserve continuous silhouettes, especially eyelids, lips, jaw, fingers and joints. A triangle-shaped artistic plane may itself contain hundreds of triangles. Reject an exposed regular grid, unrelated shading seams and, at full level, one visible facet per mesh face. Judge deliberate straight edges against the subject, especially armour, blades and architectural elements.
+
+## Facet size
+
+Take plane sizes from the project's references. As a starting point use the smallest planes on faces, hands and bodies, slightly larger ones on fitted clothing and equipment depending on shape, and the largest on broad areas such as skirts. Apply the same rule to every person, creature and monster. Buildings and landscape use a grander, quieter version that is still noticeable. Eyes, eyelids and lips stay smooth. [Choose the strength](../../references/same-planes.md#choose-the-strength) on the real asset, area by area.
+
+After textured approval [carry the same planes](../../references/same-planes.md) into the game model and every distance version. Never let an unguided reduction tool choose them.
 
 ## Work within grey
+
+On the guided route, approve the smooth foundation first, then review the generated primary and secondary planes in the same order below.
 
 Begin with the [target maps and ordered evidence](../../references/specialists.md). Plan quiet areas, facet scale, direction and contrast per region while studying the artwork. Capture and review each step. Repair failures and retest adjacent regions.
 
@@ -31,7 +39,9 @@ Choose tools for the observed problem. There is no compulsory modifier stack.
 - Try coarse Dyntopo for broad masses. Preview actual brush density and refine locally before facial detail. Keep a recoverable source because changing topology affects downstream UVs and weights.
 - Flatten and Scrape brushes can establish a visual plane across many faces. Check the contour before and after every major plane change.
 - Use bevels for highlight width, sharp edges for selected breaks, smooth shading inside curved groups and custom split normals to unify broad planes. Try Weighted Normal with Keep Sharp on suitable regions. Verify shading after export. Avoid indiscriminate flat shading or weighting across soft anatomy.
-- Test Decimate, including Planar mode, only on a disposable copy to explore plane direction. Never replace the approved dense master with the reduced result or count it as a production LOD. Transfer the useful plane design back to the full-resolution mesh.
+- For characters and clothing, annotate the smooth model with [hint lines](../../references/same-planes.md#hint-lines), then cut the planes. Use [drawn panels](../../references/same-planes.md#drawn-panels) on a body and [adaptive planes](../../references/same-planes.md#adaptive-planes) on clothing. Split every large panel into at least two shapes.
+- The skill's own script for planes from a finished smooth model is the provisional [guided Decimate](../../references/same-planes.md#guided-decimate). It protects painted features, saves its layout and can be run again after any change to the smooth model.
+- Otherwise test Decimate, including Planar mode, only on a disposable copy to explore plane direction. Never replace the approved dense master with the reduced result or count it as a production LOD. Transfer the useful plane design back to the full-resolution mesh.
 - Use Triangulate to check actual export diagonals and their effect on normals. Changing triangle orientation alone cannot establish an artistic plane. Compare evaluated results before baking and after reimport.
 
 At textured and LOD reviews preserve the design through motion, lighting changes and actual viewing distances. Reopen grey if material work exposes construction defects.

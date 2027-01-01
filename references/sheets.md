@@ -1,5 +1,7 @@
 # Character and equipment sheets
 
+These are the full sheets for main characters, base bodies, bosses and hero equipment. Other assets use [a scaled sheet](levels.md).
+
 ## Plan thirteen sheets across three editions
 
 Run these examples from the tool root with project output paths. Python 3.9+ produces the plan. Assembly also requires Pillow.

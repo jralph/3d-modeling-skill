@@ -32,3 +32,14 @@ Route local fitting to 3d-constrained-optimisation only when the correct underly
 Require a current bare head pass and a registered isolated hair library before building locks. Follow the [head study protocol](../../references/head-study.md).
 
 Measure multiview hair thickness against registered bare and complete head silhouettes before and after fitting. Follow the [portrait protocol](../../references/portrait.md).
+
+## Build a style from a settings file
+
+Keep each style as a settings file in parts, such as front, crown, back and loose hair, so it can be rebuilt, adjusted and fitted to another head.
+
+1. **Big locks first.** Get the mass, flow and outline right with broad locks that have a few long planes each. Many small planes read as noise.
+2. **Then loose strands** that leave a lock and rejoin it. Strands rooted at one end only can look like floating strips.
+3. **Vary the breaks between locks.** Breaks at one height draw bands round the head.
+4. **Judge from behind and the side as well as the front**, on the finished head in the target engine. One plait looked right from the front and fell apart from behind.
+
+Parts from different styles only mix if they agree on where the hair flows.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Environment Modeling"
+  short_description: "Buildings, scenery and clutter at the right level"
+  default_prompt: "Use $environment-modeling to carry out this stage and review the result."

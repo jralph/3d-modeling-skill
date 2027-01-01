@@ -5,6 +5,8 @@ description: Orchestrate 3D modelling projects from a brief, reference or existi
 
 # 3D modelling process
 
+[Choose a level for each subject](../../references/levels.md) before planning its evidence. Main characters, human heads, base bodies and bosses are always full, and the requirements below apply to them in complete form. Standard, light and clip subjects follow their own sheet in the same ledger.
+
 For humanoid builds and rebuilds, select [neutral anatomical bases](../../references/humanoid-bases.md) before construction. Use each suitable authorised source for its region. Record any exceptions. Route the first skull and shoulder blockout to 3d-posture-review. Require the placement record before facial refinement and confirm it on the grey master. Follow the [posture protocol](../../references/posture.md).
 
 Plan [regional identity and rotation](../../references/rotation.md) for characters, heads, bodies and creatures. Require a complete independent turn before the paired design review in grey and textured work.
@@ -23,6 +25,8 @@ When considering spatial references, [compare calibrated views](../../references
 
 | Work | Load when relevant |
 | --- | --- |
+| Animation, motion capture, attacks, idles and grips | 3d-animation |
+| Buildings, scenery and clutter | environment-modeling |
 | Creatures, animals, bosses | creature-modeling, 3d-creature-anatomy, 3d-exoskeleton, 3d-creature-features |
 | Organic forms, local volumes | 3d-organic-sculpting, 3d-sculpt-refinement |
 | Moving interfaces and component sheets | 3d-articulation-review, 3d-assembly-review |
@@ -61,7 +65,7 @@ Keep one writer responsible for the asset. Give independent reviewers clean evid
 ## Define what success looks like
 
 - Read the brief and inspect the actual references or source model. Record the use, viewing distance or physical process, output formats, required style, measurable limits and explicit exclusions. Distinguish binding requirements from targets and estimates. Preserve existing work in an editable revision.
-- Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Follow any tool or sourcing restrictions in the brief.
+- Choose a suitable tool and representation. Prefer editable solids and constraints for fitted parts, meshes for sculpted or real-time assets, and reusable instances for repeated features. Before settling a method that is new to the project, [research current practice and prove the choice with a small test](../../references/techniques.md#research-then-prove-it). Follow any tool or sourcing restrictions in the brief.
 - Establish units, axes, origin, datums, real or relative scale and acceptable tolerances. Rank explicit dimensions and functional interfaces above apparent photographic proportions. Flag mutually incompatible hard requirements. State consequential assumptions and proceed on reversible decisions.
 - Read the relevant sections of [target checks](../../references/targets.md) to choose tests before building. Use [independent review](../../references/review.md) for reviewer assignments, prompts, external tools and resolving disagreements.
 

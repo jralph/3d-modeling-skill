@@ -1,8 +1,18 @@
 # 3D modelling skills
 
-Fifty-nine agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
+Sixty-one agent skills share one production workflow. Start with [3d-modeling](skills/3d-modeling/SKILL.md) for a complete build or select a specialist for a narrower job. Model a character, an equipment set, a game prop or a manufactured part using the same approval rules.
 
-## What's new in 3.12
+## What's new in 3.13
+
+[Scale the evidence to the asset](references/levels.md). Main characters, base bodies and bosses keep the complete protocol. Everyday gear, creatures and buildings use a standard sheet. Scenery and clutter use a light one. Every level keeps references first, a work sheet, the same stages, a fresh images-only reviewer and one ledger. The stage checker enforces the level and rejects one that is too low for the kind of asset.
+
+New sheets cover [animation](references/animation.md), [buildings](references/buildings.md), [scenery](references/scenery.md) and [clutter](references/clutter.md). Animation clips are measured for wrist bend, foot slide, grip, contact and joint timing on male and female bodies. [Same planes](references/same-planes.md) explains how a detailed model and its game version keep one faceted design, with an optional check for full subjects. A provisional [guided Decimate](references/same-planes.md#guided-decimate) script turns a finished smooth model into planes and can be rerun with saved settings.
+
+[Finish a face](references/face-finish.md) sets the order from smooth likeness to expressions, planes, brows and makeup. [Choose the techniques an asset needs](references/techniques.md) covers surface maps, skin scattering, instancing, sway and glow, with checks in the target engine and a script that lists the maps in an exported file. Recipes still being tested are marked provisional.
+
+**Migration.** None needed. Existing scope files, ledgers and approvals keep their meaning and fingerprints. New limits are working values to test.
+
+## Added in 3.12
 
 Use an available, suitable and authorised [neutral base mesh](references/humanoid-bases.md) for each humanoid head and body. A fresh build starts a new fit. Preserve earlier fitted characters for visual comparison. Record any exception. Compare the uncovered anatomy before equipment, then recheck the textured export.
 
@@ -103,6 +113,8 @@ The installer refuses to overwrite a directory. For upgrades build into a fresh 
 | [3d-assembly-review](skills/3d-assembly-review/SKILL.md) | Index isolated components, their attachments, triangle counts and assembled views, and review interfaces. |
 | [character-modeling](skills/character-modeling/SKILL.md) | Identity, anatomy, base garments, poses and equipped states |
 | [3d-humanoid-base-mesh](skills/3d-humanoid-base-mesh/SKILL.md) | Select a verified neutral head and body or document why a region needs direct construction |
+| [3d-animation](skills/3d-animation/SKILL.md) | Attacks, idles, walks, grips, foot planting and hit timing on every body |
+| [environment-modeling](skills/environment-modeling/SKILL.md) | Buildings, modular kits, scenery and clutter |
 | [equipment-modeling](skills/equipment-modeling/SKILL.md) | Clothing, armour, weapons, attachments and fit |
 | [high-res-low-poly](skills/high-res-low-poly/SKILL.md) | Shape visual planes across many underlying polygons |
 | [3d-reference-generation](skills/3d-reference-generation/SKILL.md) | Plan cameras, generate or reuse references and check coverage |
@@ -185,7 +197,7 @@ The [coordinator's contract](references/production.md) controls one ledger acros
 3. Review the **textured master**. Reimport it, compare against the original and obtain a fresh independent reconstruction verdict before reduction.
 4. Generate **LODs** only after approval. Inspect each level and both directions of each live transition.
 
-The [sheet requirements](references/sheets.md) cover 55 views per character state and 53 per standalone equipment fit. With eleven geometry passes, reference and engine sheets, this gives 715 and 689 selected images respectively, excluding extra trials and guides. Both include the 35°, 54° and 72° pairs. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
+For full subjects the [sheet requirements](references/sheets.md) cover 55 views per character state and 53 per standalone equipment fit. With eleven geometry passes, reference and engine sheets, this gives 715 and 689 selected images respectively, excluding extra trials and guides. Both include the 35°, 54° and 72° pairs. The [surface protocol](references/stages.md#mandatory-surface-checks) also requires 26 absolute maps and two reference-relative maps per view. Use the normal pass to distinguish visible mesh grids from lighting artefacts. Every reviewer must assess the effect on the actual design.
 
 ## Migration and maintenance
 

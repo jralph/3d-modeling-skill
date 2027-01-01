@@ -5,6 +5,8 @@ description: Use for character identity, anatomy, proportion, base garments, hai
 
 # Character modelling
 
+Main characters, base bodies and every new human head use the full protocol. A background person can combine an approved base with [standard gear](../../references/levels.md#gear). Route movement to 3d-animation.
+
 Keep independent findings for the portrait, minimal opaque body, empty clothing, mounted items and dressed character. Carry the same opening, silhouette and transfer checks from the face to anatomical joints and clothing. Use the [body and wearable checks](../../references/wearable-fit.md).
 
 Use 3d-posture-review before facial refinement. Include shoulders at a fixed scale. Resolve camera uncertainty, head placement and neck height first. Retest the bare foundation and the fitted character separately. Follow the [posture protocol](../../references/posture.md).

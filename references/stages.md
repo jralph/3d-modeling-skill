@@ -1,5 +1,7 @@
 # Record visual reviews
 
+This page describes full subjects. For gear, creatures, buildings, scenery, clutter and animation at another level use [the scaled records](levels.md#stage-records). The commands, stage order and ledger are the same.
+
 Apply the [rotation evidence rules](rotation.md) for anatomical subjects. Include identity in reference.json and turntables in grey.json and textured.json. Keep the required stills, poses, heatmaps and matched reviews.
 
 For animals and monsters use [creature modelling](creatures.md). For living forms apply [regional fitting, sculpting and evidence checks](sculpt-and-measure.md). All multi-part or moving builds require a revision-bound [component index](assembly-index.md) at grey and textured review. Declare moving subjects and creatures at planning. Apply these checks alongside the existing stage evidence.
@@ -190,7 +192,7 @@ Include the following object in each grey subject record and add the actual over
 {"facets":{"revision":"r3","labels":"base/regions.json","measurements":"base/facets.json","report":"base/facet-review.md","verdict":"PASS","blockers":[]}}
 ```
 
-A disposable Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. Production reduction still requires textured approval.
+An unguided Decimate experiment may guide plane placement. It cannot supply master evidence or a production LOD. The provisional [guided route](same-planes.md#guided-decimate) can supply the styled grey master when declared in scope.json, and is the only full route that accepts single-triangle planes. Production reduction still requires textured approval.
 
 ## Reference-relative review
 

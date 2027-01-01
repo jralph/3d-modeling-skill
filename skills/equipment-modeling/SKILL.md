@@ -5,6 +5,8 @@ description: Model standalone equipment, clothing, armour, weapons and accessori
 
 # Equipment modelling
 
+[Choose the level first](../../references/levels.md#gear). Everyday gear uses the standard sheet, with slot, neighbour and movement checks on both bodies. Hero equipment keeps the full sheets described below.
+
 Measure item placement relative to the supporting hand, foot or belt as well as against the whole image. Check contact, intentional clearance, layer order and intermediate motion independently. Use the [body and wearable checks](../../references/wearable-fit.md).
 
 For optional isolated garment reconstruction use [separate masks and temporary closures](../../references/reference-comparison.md#surface-and-material-decisions). Preserve interior faces needed for motion or unequipped views.

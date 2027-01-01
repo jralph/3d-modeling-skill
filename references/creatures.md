@@ -1,5 +1,7 @@
 # Creature workflow
 
+Ordinary creatures and non-human people can use the [standard level](levels.md#creatures). Bosses need full evidence.
+
 Use creature-modeling for a non-human body plan. The [production contract](production.md) and [shared ledger](stages.md) apply throughout. Use an ordinary list of view IDs for a non-humanoid in a generic project. Declare the subject in creatures and its named parts in components. Use character sheets for humanoid characters. Keep dependent ledgers in step if the scopes must be separate.
 
 ## Armour and hosts

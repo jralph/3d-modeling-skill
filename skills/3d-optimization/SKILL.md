@@ -13,10 +13,12 @@ Follow the [production contract](../../references/production.md) first. Use one 
 
 Only after the full textured review passes may any LOD work begin. Preserve the textured master and derive each level from it. Compare each level against the references and textured master at its intended distance. Inspect matched views and motion across each switch in both directions. Check silhouette, defining details, shading, UVs, deformation, seams, popping and budgets. Reject and rebuild failing levels or tune transitions, then retest neighbouring levels. Return source defects to their earliest stage. Verify the complete chain before handoff.
 
+For the faceted style [rebuild from the approved planes](../../references/same-planes.md) and compare their borders. Unguided whole-mesh Decimate is never a finished level.
+
 ## Reduction loop
 
 1. Confirm the textured stage and independent reconstruction pass through the ledger. Define target screen coverage, budgets and transition distances from the project. Preserve the master and record a baseline.
-2. For each requested level preserve functional interfaces, silhouette breaks, intentional shading boundaries, deformation loops and material seams. Check triangles, vertices, draw calls and actual target performance separately. Avoid treating triangle reduction alone as a performance result.
+2. For each requested level preserve functional interfaces, silhouette breaks, intentional shading boundaries, deformation loops and material seams. Check triangles, vertices, draw calls and actual target performance separately. Avoid treating triangle reduction alone as a performance result. A viewer without a window must [wait for the graphics card](../../references/techniques.md#time-it-honestly), or its times are false.
 3. Run both forced-level matched captures and live bidirectional switches. Test movement, neighbouring LODs, lighting, animation, attachments and camera speed. Record switch conditions and any fade or hysteresis. Static comparisons cannot verify live transitions.
 4. Repair a failing level at its source. Return master defects to the appropriate earlier stage, rebuild affected levels and retest. Preserve the originals. Use [target checks](../../references/targets.md) before delivery.
 

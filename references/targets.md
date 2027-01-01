@@ -6,8 +6,9 @@ Combine the applicable sections. Derive thresholds from the brief, actual proces
 
 - Judge the silhouette at gameplay scale and inspect close-ups for shading. Check normals, tangents, winding, unwanted openings, z-fighting, duplicate faces and degenerate triangles. Separate intended open surfaces from defects.
 - Measure the requested budget after relevant modifiers and triangulation. Compare against the exported vertex and triangle counts, including UV or normal splits. State how repeated instances and levels of detail were counted.
-- Check consistent texel density, padding and deliberate UV sharing. Test lightmap UVs separately if required. Bake unsupported procedural features. Verify colour spaces, channel packing, texture paths and material slots after import.
+- Check consistent texel density, padding and deliberate UV sharing. Test lightmap UVs separately if required. Bake unsupported procedural features. Verify colour spaces, channel packing, texture paths and material slots after import. [Check that the export carries the maps it needs](techniques.md#surface-maps).
 - Test pivots, scale, collision, level transitions and named components in the intended engine if available. Check the intended camera distance and lighting there.
+- Look for gaps that let light through walls, joints and layered parts. Rays from inside find holes that pictures miss.
 
 ## Characters, animation and organic forms
 
@@ -51,3 +52,7 @@ blender --background --factory-startup --disable-autoexec revision-2.blend \
 - Inspect `metrics.json` and the object list. Bounds are world-axis aligned in Blender units. Multiply by `metres_per_unit` for metres where defined. Counts include evaluated visible instances in the active view layer at the current frame. Omit `--collection` only when the entire visible scene is the subject.
 - These are viewport dependency graph measurements. Check differences in modifier visibility, subdivision, render-only geometry, instances, simulations, disabled drivers and exporter behaviour separately. Check winding and edge flags alongside intersections, interior faces, normals, disconnected shells and process-specific tests. Zero flags alone cannot certify a mesh.
 - The four diagnostic clay images use a disposable scene with the front camera on negative Y, right on positive X and top on positive Z. Check framing for clipping when using `--match`. Reframe both revisions together if necessary. Capture reference-specific, wireframe, material or animation evidence separately.
+
+## Measure against the drawing
+
+Overlay the model's outline on the drawing at one scale, and tabulate widths and heights at the same levels. Average proportions are only a sense check. If front and back drawings disagree, choose one as the authority and record it. See [the face checks](face-finish.md#1-get-the-likeness-on-a-smooth-master).
